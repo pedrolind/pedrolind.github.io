@@ -1,0 +1,3843 @@
+%!PS-Adobe-3.0 EPSF-3.0
+%%Title: 1. comm4.net (291)
+%%Creator: Pajek: http://vlado.fmf.uni-lj.si/pub/networks/pajek/
+%%CreationDate: 10-22-2007, 21:42:04
+%%BoundingBox: 20 32 424 422
+%
+%!PS
+% Color Dictionary / adapted from color.pro
+% Graph Dictionary / drawing graphs
+% --------------------------------------------
+% Vladimir Batagelj
+% version 0: 27 mar 1994 experimental version
+% version 1: 12 nov 1994 basic set (color, a, e, ... )
+% version 2: 25 dec 1994 extensions
+% version 3:  5 jan 1995 arct/arcto - level2/level1 --> *arct
+% version 4: 12 jan 1995 ce, empty
+% version  : 28 dec 1997 pajkec, tri
+%
+
+/ColorDict 150 dict def
+
+ColorDict begin
+ /B {bind def} def
+ /GreenYellow   {0.15 0    0.69 0    }def
+ /Yellow        {0    0    1    0    }def
+ /Goldenrod     {0    0.10 0.84 0    }def
+ /Dandelion     {0    0.29 0.84 0    }def
+ /Apricot       {0    0.32 0.52 0    }def
+ /Peach         {0    0.50 0.70 0    }def
+ /Melon         {0    0.46 0.50 0    }def
+ /YellowOrange  {0    0.42 1    0    }def
+ /Orange        {0    0.61 0.87 0    }def
+ /BurntOrange   {0    0.51 1    0    }def
+ /Bittersweet   {0    0.75 1    0.24 }def
+ /RedOrange     {0    0.77 0.87 0    }def
+ /Mahogany      {0    0.85 0.87 0.35 }def
+ /Maroon        {0    0.87 0.68 0.32 }def
+ /BrickRed      {0    0.89 0.94 0.28 }def
+ /Red           {0    1    1    0    }def
+ /OrangeRed     {0    1    0.50 0    }def
+ /RubineRed     {0    1    0.13 0    }def
+ /WildStrawberry{0    0.96 0.39 0    }def
+ /Salmon        {0    0.53 0.38 0    }def
+ /CarnationPink {0    0.63 0    0    }def
+ /Magenta       {0    1    0    0    }def
+ /VioletRed     {0    0.81 0    0    }def
+ /Rhodamine     {0    0.82 0    0    }def
+ /Mulberry      {0.34 0.90 0    0.02 }def
+ /RedViolet     {0.07 0.90 0    0.34 }def
+ /Fuchsia       {0.47 0.91 0    0.08 }def
+ /Lavender      {0    0.48 0    0    }def
+ /Thistle       {0.12 0.59 0    0    }def
+ /Orchid        {0.32 0.64 0    0    }def
+ /DarkOrchid    {0.40 0.80 0.20 0    }def
+ /Purple        {0.45 0.86 0    0    }def
+ /Plum          {0.50 1    0    0    }def
+ /Violet        {0.79 0.88 0    0    }def
+ /RoyalPurple   {0.75 0.90 0    0    }def
+ /BlueViolet    {0.86 0.91 0    0.04 }def
+ /Periwinkle    {0.57 0.55 0    0    }def
+ /CadetBlue     {0.62 0.57 0.23 0    }def
+ /CornflowerBlue{0.65 0.13 0    0    }def
+ /MidnightBlue  {0.98 0.13 0    0.43 }def
+ /NavyBlue      {0.94 0.54 0    0    }def
+ /RoyalBlue     {1    0.50 0    0    }def
+ /Blue          {1    1    0    0    }def
+ /Cerulean      {0.94 0.11 0    0    }def
+ /Cyan          {1    0    0    0    }def
+ /ProcessBlue   {0.96 0    0    0    }def
+ /SkyBlue       {0.62 0    0.12 0    }def
+ /Turquoise     {0.85 0    0.20 0    }def
+ /TealBlue      {0.86 0    0.34 0.02 }def
+ /Aquamarine    {0.82 0    0.30 0    }def
+ /BlueGreen     {0.85 0    0.33 0    }def
+ /Emerald       {1    0    0.50 0    }def
+ /JungleGreen   {0.99 0    0.52 0    }def
+ /SeaGreen      {0.69 0    0.50 0    }def
+ /Green         {1    0    1    0    }def
+ /ForestGreen   {0.91 0    0.88 0.12 }def
+ /PineGreen     {0.92 0    0.59 0.25 }def
+ /LimeGreen     {0.50 0    1    0    }def
+ /YellowGreen   {0.44 0    0.74 0    }def
+ /SpringGreen   {0.26 0    0.76 0    }def
+ /OliveGreen    {0.64 0    0.95 0.40 }def
+ /RawSienna     {0 0.72    1    0.45 }def
+ /Sepia         {0 0.83    1    0.70 }def
+ /Brown         {0 0.81    1    0.60 }def
+ /Tan           {0.14 0.42 0.56 0    }def
+ /Gray          {0    0    0    0.50 }def
+ /Black         {0    0    0    1    }def
+ /White         {0    0    0    0    }def
+ /LightYellow   {0    0    0.4  0    }def
+ /LightCyan     {0.2  0    0    0    }def
+ /LightMagenta  {0    0.2  0    0    }def
+ /LightPurple   {0.2  0.2  0    0    }def
+ /LightGreen    {0.2  0    0.3  0    }def
+ /LightOrange   {0    0.2  0.3  0    }def
+ /Canary        {0    0    0.50 0    }def  
+ /LFadedGreen   {0.10 0    0.20 0    }def
+ /Pink          {0    0.15 0.05 0    }def  
+ /LSkyBlue      {0.15 0.05 0    0    }def
+ /Gray05        {0    0    0    0.05 }def
+ /Gray10        {0    0    0    0.10 }def
+ /Gray15        {0    0    0    0.15 }def
+ /Gray20        {0    0    0    0.20 }def
+ /Gray25        {0    0    0    0.25 }def
+ /Gray30        {0    0    0    0.30 }def
+ /Gray35        {0    0    0    0.35 }def
+ /Gray40        {0    0    0    0.40 }def
+ /Gray45        {0    0    0    0.45 }def
+ /Gray50        {0    0    0    0.50 }def
+ /Gray55        {0    0    0    0.55 }def
+ /Gray60        {0    0    0    0.60 }def
+ /Gray65        {0    0    0    0.65 }def
+ /Gray70        {0    0    0    0.70 }def
+ /Gray75        {0    0    0    0.75 }def
+ /Gray80        {0    0    0    0.80 }def
+ /Gray85        {0    0    0    0.85 }def
+ /Gray90        {0    0    0    0.90 }def
+ /Gray95        {0    0    0    0.95 }def
+end
+
+/GraphPic 50 dict def
+
+GraphPic begin
+% level1/level2
+  /arct* {arcto 4 {pop} repeat} bind def
+
+  /languagelevel where
+    {pop languagelevel}{1} ifelse
+  2 lt {
+    /*arct /arct* load def
+  }{
+    /*arct /arct load def
+  } ifelse
+
+% Parameters
+  /fos 15 def          % font size
+  /h  9 def            % arrow height
+  /d 10 def            % arrow depth
+  /o  5 def            % arrow width
+  /ic { White } def    % interior color (fill)
+  /bc { Black } def    % boundary color
+  /bw { 1 } def        % boundary width
+  /r  { 5 } def        % oval radius
+  /q  { 0.5 } def      % hexagon
+  /setFontSize { /fos exch def } def
+  /setArrHeight { /h exch def } def
+  /setArrDepth { /d exch def } def
+  /setArrWidth { /o exch def } def
+% Dash Patterns
+  /Solid { [ ] 0 } def
+  /Dashed { [4 3] 2 } def
+  /Dots { [3 6] 2 } def
+  /c {setcmykcolor} def
+% labels
+  /l { % text angle x y
+    gsave moveto rotate c show grestore } def
+  /cl { % text angle x y
+    gsave moveto rotate c dup stringwidth exch 2 div neg exch fos add
+    2.5 div neg rmoveto show grestore } def
+% arrows
+  /arrowA { newpath -10 0 moveto 15 h lineto d 0 lineto 15 h neg lineto
+    closepath gsave fill grestore 0 setlinejoin 0.1 setlinewidth stroke } def
+  /arrowB { /Bl { h h mul 625 add sqrt } bind def /Bd { -10 o Bl mul h div
+    add} bind def /Bg { h o Bl mul 25 div sub } bind def newpath 15 h moveto
+    -10 0 lineto 15 h neg lineto 15 Bg neg lineto Bd 0 lineto 15 Bg lineto
+    closepath gsave fill grestore 0 setlinejoin 0.1 setlinewidth Solid
+    setdash stroke } def
+  /ArrowA {  % size alpha x y
+    gsave translate pop rotate 0.2 mul dup scale arrowA grestore } def
+  /ArrowB {  %   alpha x y
+    gsave translate pop rotate 0.2 mul dup scale arrowB grestore } def
+% vertex
+  /v { % bndcolor w intcolor x y radius
+    0 360 arc gsave c fill grestore setlinewidth c stroke } def
+% edge
+  /e { % width color dashpat u1 v1 u2 v2 x2 y2 x1 y1
+    moveto curveto setdash c setlinewidth stroke } def
+% oval edge
+  /oe { % width color dashpat r u1 v1 x2 y2 x1 y1
+    moveto 2 copy 7 1 roll 7 1 roll 5 -1 roll *arct
+    lineto setdash c setlinewidth stroke } def
+% circular edge
+  /ce { % width color dashpat x y r a1 a2
+    arc setdash c setlinewidth stroke } def
+% straight edge
+  /se { % width color dashpat x2 y2 x1 y1
+    moveto lineto setdash c setlinewidth stroke } def
+% double edge
+  /de { % width color dashpat x2 y2 x1 y1
+    moveto lineto setdash c /q_a exch def
+    gsave q_a 5.5 mul setlinewidth stroke grestore
+    White c q_a 3 mul setlinewidth stroke} def
+% arc
+  /a { % arrow size angle width color dashpat u1 v1 u2 v2 x2 y2 x1 y1
+    moveto curveto setdash c dup setlinewidth currentpoint 6 -1 roll
+    cvx exec stroke } def
+% straight arc
+  /sa { % arrow size angle width color dashpat x2 y2 x1 y1
+    moveto lineto setdash c dup setlinewidth currentpoint 6 -1 roll
+    cvx exec stroke } def
+% circle
+  /circle {
+    0 0 10 0 360 arc gsave ic c fill grestore bw setlinewidth
+    bc c stroke } def
+% square
+  /square { -10 -10 moveto 0 20 rlineto 20 0 rlineto 0 -20 rlineto
+    -20 0 rlineto gsave ic c fill grestore bw setlinewidth bc c stroke } def
+% cross
+  /cross { 0 -10 moveto 0 20 rlineto -10 0 moveto 20 0 rlineto
+     bw setlinewidth bc c stroke } def
+% box
+  /box { % a b
+    /q_b exch def /q_a exch def newpath 0 q_b moveto q_a neg q_b q_a neg 0 r
+    *arct q_a neg q_b neg  0 q_b neg  r  *arct q_a q_b neg  q_a 0  r  *arct
+    q_a q_b  0 q_b  r  *arct closepath gsave ic c fill
+    grestore bw setlinewidth bc c stroke } def
+% triangle
+  /tria { %
+    /d_b exch def /d_a exch def 
+    /q_b {0.5 d_b mul} def /q_a {0.5 d_a mul} def
+    newpath 
+    q_a neg q_b neg moveto q_a q_b neg lineto 0 q_b lineto
+    closepath gsave ic c fill
+    grestore 
+    bw setlinewidth bc c stroke } def
+% diamond
+  /diamond { % a b
+    /d_b exch def /d_a exch def /d_c {d_a q mul} def
+    newpath 0 d_b moveto d_c neg d_b  d_a neg 0  r  *arct
+    d_a neg 0 d_c neg d_b neg r *arct d_c neg d_b neg d_c d_b neg r *arct
+    d_c d_b neg d_a 0 r *arct d_a 0 d_c d_b r *arct d_c d_b 0 d_b r *arct
+    closepath gsave ic c fill grestore bw setlinewidth
+    bc c stroke } def
+% ellipse
+  /ellipse { % a b
+    /q_b exch def /q_a exch def newpath /m matrix currentmatrix def
+    q_a q_b scale 0 0 1 0 360 arc closepath m setmatrix gsave ic c fill
+    grestore bw setlinewidth bc c stroke } def
+% helicopter
+  /helicopter{ ic c 16 6 false [16 0 0 6 0 0]
+      {<dd ff 00 ff 54 1f 80 03 fb f9 00 1e>} imagemask} def
+% empty
+  /empty { } def
+% figure scaled:   x_size y_size phi x y  fs
+  /fs { gsave translate rotate scale cvx exec grestore } def
+% figure absolute: x_size y_size phi x y  fa
+  /fa { gsave translate rotate 3 -1 roll cvx exec grestore } def
+% pajkec
+  /pajkec {
+%Title: Pajkec
+%Creator: Logo2PS 1.1; Copyright 1997, Vladimir Batagelj
+%CreationDate: Sun Dec 28 23:32:48 1997
+%BoundingBox: 0 0 145 96
+gsave
+/q_b exch def /q_a exch def q_a q_b scale 
+1 setlinecap 1 setlinejoin
+5 setlinewidth
+0.0000 0.0000 0.0000 setrgbcolor
+  7.67  49.98 moveto  31.76  72.76 lineto  46.91  78.63 lineto
+ 57.23  80.49 lineto  72.86  65.23 moveto  65.73  83.25 lineto
+ 57.06  75.49 lineto  56.75  68.65 lineto  76.27  68.03 moveto
+ 75.65  84.50 lineto  93.92  91.02 lineto 107.24  74.87 lineto
+ 80.29  67.72 moveto  89.28  84.81 lineto 104.77  81.70 lineto
+116.23  73.31 lineto 121.18  59.33 lineto  56.75  81.08 moveto
+ 71.31  64.30 lineto stroke  3 setlinewidth
+ 86.18  70.21 moveto  91.45  73.00 lineto  95.78  69.58 lineto
+ 91.14  60.88 moveto  96.09  62.75 lineto  98.26  59.33 lineto
+stroke newpath
+ 81.07  49.08 moveto  87.81  49.08 lineto  93.30  54.38 lineto 
+ 93.30  60.88 lineto  93.30  67.39 lineto  87.81  72.69 lineto 
+ 81.07  72.69 lineto  74.33  72.69 lineto  68.83  67.39 lineto
+ 68.83  60.88 lineto  68.83  54.38 lineto  74.33  49.08 lineto
+ 81.07  49.08 lineto  closepath 
+gsave 0.3922 0.3922 0.3922 setrgbcolor fill grestore
+1 setlinewidth 0.0000 0.0000 0.0000 setrgbcolor stroke
+ 54.63  37.53 moveto  68.53  43.56 lineto  75.39  55.85 lineto
+ 69.90  65.35 lineto  64.41  72.86 lineto  48.60  74.06 lineto
+ 34.71  68.04 lineto  20.81  55.02 lineto  15.95  40.72 lineto
+ 17.44  33.22 lineto  24.92  28.72 lineto  40.73  30.51 lineto
+ 54.63  37.53 lineto  closepath 
+gsave 0.3922 0.3922 0.3922 setrgbcolor fill grestore
+stroke  5 setlinewidth
+ 77.82  50.63 moveto 103.84  59.33 lineto 131.10  43.80 lineto
+139.46  27.95 lineto 139.15  15.83 lineto  35.99   5.27 moveto
+ 47.15  32.92 lineto  61.71  50.01 lineto  70.07  46.90 lineto
+ 82.77  45.04 lineto  83.39  27.02 lineto  65.42  12.11 lineto
+ 68.52  50.63 moveto  91.14  49.39 lineto 103.53  43.17 lineto
+117.16  22.67 lineto 115.30   8.38 lineto stroke
+1.0000 1.0000 1.0000 setrgbcolor
+ 41.57  54.98 moveto  60.16  64.61 lineto  52.41  66.17 moveto
+ 57.99  57.47 lineto stroke 
+ /Helvetica 55 selectfont 
+(Pajek) Red 0.00 5 -40 l
+grestore
+  } def
+
+end
+
+% Straight Arc: type size angle width color pattern x2 y2 x1 y1 sa
+% Bezier Arc: type size angle width color pattern u1 v1 u2 v2 x2 y2 x1 y1 a
+% Straight Edge: width color pattern x2 y2 x1 y1 se
+% Bezier Edge: width color pattern u1 v1 u2 v2 x2 y2 x1 y1 e
+% Vertex: colorbnd widthbnd colorinside x y r v
+% Label: (label) color angle x y cl
+%
+ColorDict begin GraphPic begin
+%
+/fos     15.00  def 
+/Helvetica fos  selectfont
+% Arc:     2   58
+/ArrowA     1.00  127.47    1.00 Black Solid   150.40  235.24  125.21  268.11    sa
+% Arc:     2   76
+/ArrowA     1.00  233.25    1.00 Black Solid   201.27  369.98  125.21  268.11    sa
+% Arc:     2  112
+/ArrowA     1.00  190.59    1.00 Black Solid   211.90  284.32  125.21  268.11    sa
+% Arc:     2  131
+/ArrowA     1.00  121.70    1.00 Black Solid   168.20  198.49  125.21  268.11    sa
+% Arc:     2  139
+/ArrowA     1.00  148.06    1.00 Black Solid   167.93  241.48  125.21  268.11    sa
+% Arc:     3  132
+/ArrowA     1.00  207.27    1.00 Black Solid   301.72  140.70  271.64  125.19    sa
+% Arc:     3  162
+/ArrowA     1.00  270.03    1.00 Black Solid   271.59  207.34  271.64  125.19    sa
+% Arc:     5   35
+/ArrowA     1.00  221.70    1.00 Black Solid   257.40  303.15  239.29  287.02    sa
+% Arc:     5   39
+/ArrowA     1.00   60.77    1.00 Black Solid   214.09  241.98  239.29  287.02    sa
+% Arc:     5   86
+/ArrowA     1.00   15.37    1.00 Black Solid   190.51  273.60  239.29  287.02    sa
+% Arc:     5  100
+/ArrowA     1.00  267.50    1.00 Black Solid   241.57  339.21  239.29  287.02    sa
+% Arc:     5  103
+/ArrowA     1.00  248.14    1.00 Black Solid   244.85  295.97  253.20  311.82  257.12  321.60  239.29  287.02     a
+% Arc:     5  156
+/ArrowA     1.00  124.91    1.00 Black Solid   257.88  260.38  239.29  287.02    sa
+% Arc:     5  160
+/ArrowA     1.00    9.55    1.00 Black Solid   203.14  280.93  239.29  287.02    sa
+% Arc:     5  166
+/ArrowA     1.00  209.51    1.00 Black Solid   242.49  288.15  245.87  289.38  248.83  291.05  239.29  287.02     a
+% Arc:     5  195
+/ArrowA     1.00   54.82    1.00 Black Solid   233.46  281.22  224.68  271.26  219.94  264.54  239.29  287.02     a
+% Arc:     6   20
+/ArrowA     1.00  335.85    1.00 Black Solid   165.04  314.29  259.19  272.09    sa
+% Arc:     6   25
+/ArrowA     1.00   39.65    1.00 Black Solid   243.35  258.96  259.19  272.09    sa
+% Arc:     6   69
+/ArrowA     1.00  129.53    1.00 Black Solid   261.29  268.38  264.07  263.83  266.78  260.54  259.19  272.09     a
+% Arc:     6  136
+/ArrowA     1.00   56.54    1.00 Black Solid   231.86  230.75  259.19  272.09    sa
+% Arc:     6  163
+/ArrowA     1.00  196.37    1.00 Black Solid   290.13  281.18  259.19  272.09    sa
+% Arc:     6  174
+/ArrowA     1.00  163.49    1.00 Black Solid   332.30  250.41  259.19  272.09    sa
+% Arc:     6  204
+/ArrowA     1.00   47.08    1.00 Black Solid   217.50  227.26  259.19  272.09    sa
+% Arc:     7   31
+/ArrowA     1.00   49.51    1.00 Black Solid   253.21  188.85  305.90  250.58    sa
+% Arc:     7  112
+/ArrowA     1.00  337.20    1.00 Black Solid   230.27  282.37  305.90  250.58    sa
+% Arc:     7  141
+/ArrowA     1.00   16.50    1.00 Black Solid   248.81  233.66  305.90  250.58    sa
+% Arc:     7  186
+/ArrowA     1.00   48.66    1.00 Black Solid   304.51  249.47  304.07  249.44  302.89  248.10  305.90  250.58     a
+% Arc:     8   39
+/ArrowA     1.00  310.64    1.00 Black Solid   255.34  173.00  230.36  208.32  215.28  225.90  267.14  153.07     a
+% Arc:     8  175
+/ArrowA     1.00  312.68    1.00 Black Solid   258.39  166.72  240.69  190.09  229.70  202.00  267.14  153.07     a
+% Arc:     8  204
+/ArrowA     1.00  309.94    1.00 Black Solid   217.12  212.80  267.14  153.07    sa
+% Arc:     9   13
+/ArrowA     1.00   40.54    1.00 Black Solid   209.33  249.89  190.85  237.04  181.11  228.71  220.37  256.41     a
+% Arc:     9   56
+/ArrowA     1.00  207.30    1.00 Black Solid   221.98  257.24  220.37  256.41    sa
+% Arc:     9   65
+/ArrowA     1.00  207.25    1.00 Black Solid   224.98  257.84  231.06  260.02  235.35  262.23  220.37  256.41     a
+% Arc:     9   69
+/ArrowA     1.00  180.96    1.00 Black Solid   231.68  254.61  251.35  252.93  262.80  253.12  220.37  256.41     a
+% Arc:     9  136
+/ArrowA     1.00  100.37    1.00 Black Solid   224.79  232.23  220.37  256.41    sa
+% Arc:    10   27
+/ArrowA     1.00  256.51    1.00 Black Solid   281.60  240.08  266.27  176.19    sa
+% Arc:    10   42
+/ArrowA     1.00  273.45    1.00 Black Solid   266.61  179.12  266.97  181.79  266.79  184.73  266.27  176.19     a
+% Arc:    10   54
+/ArrowA     1.00   44.56    1.00 Black Solid   263.72  174.43  261.23  172.74  259.01  170.56  266.27  176.19     a
+% Arc:    10  101
+/ArrowA     1.00  225.53    1.00 Black Solid   280.48  190.66  266.27  176.19    sa
+% Arc:    10  149
+/ArrowA     1.00  158.72    1.00 Black Solid   280.16  167.75  306.39  154.49  321.54  148.59  266.27  176.19     a
+% Arc:    10  202
+/ArrowA     1.00   46.23    1.00 Black Solid   265.66  175.74  266.75  177.08  266.22  176.52  266.27  176.19     a
+% Arc:    12   37
+/ArrowA     1.00   12.08    1.00 Black Solid   313.38  238.14  315.02  238.63  314.27  238.46  314.16  238.17     a
+% Arc:    12   41
+/ArrowA     1.00   59.28    1.00 Black Solid   285.31  189.61  314.16  238.17    sa
+% Arc:    12   55
+/ArrowA     1.00  265.82    1.00 Black Solid   317.15  279.11  314.16  238.17    sa
+% Arc:    12   78
+/ArrowA     1.00   26.51    1.00 Black Solid   239.99  201.17  314.16  238.17    sa
+% Arc:    12   85
+/ArrowA     1.00   40.52    1.00 Black Solid   284.49  212.80  314.16  238.17    sa
+% Arc:    12  117
+/ArrowA     1.00  347.64    1.00 Black Solid   259.42  250.16  314.16  238.17    sa
+% Arc:    12  179
+/ArrowA     1.00   32.56    1.00 Black Solid   299.78  228.98  314.16  238.17    sa
+% Arc:    13    9
+/ArrowA     1.00  220.54    1.00 Black Solid   184.44  229.44  202.92  242.29  212.66  250.62  173.40  222.92     a
+% Arc:    13  114
+/ArrowA     1.00  277.87    1.00 Black Solid   174.06  240.65  172.72  273.01  170.29  290.58  173.40  222.92     a
+% Arc:    13  122
+/ArrowA     1.00  298.39    1.00 Black Solid   169.09  230.90  173.40  222.92    sa
+% Arc:    13  136
+/ArrowA     1.00  179.76    1.00 Black Solid   216.84  222.74  173.40  222.92    sa
+% Arc:    15   18
+/ArrowA     1.00  296.87    1.00 Black Solid   136.91  290.67  144.62  275.46    sa
+% Arc:    15   20
+/ArrowA     1.00  254.79    1.00 Black Solid   153.72  308.91  144.62  275.46    sa
+% Arc:    15   24
+/ArrowA     1.00  333.17    1.00 Black Solid    87.14  304.53  144.62  275.46    sa
+% Arc:    15   43
+/ArrowA     1.00  224.87    1.00 Black Solid   163.45  288.57  196.50  315.80  212.76  331.99  144.62  275.46     a
+% Arc:    15   48
+/ArrowA     1.00  168.59    1.00 Black Solid   156.24  273.11  144.62  275.46    sa
+% Arc:    15  135
+/ArrowA     1.00  174.74    1.00 Black Solid   184.93  271.74  144.62  275.46    sa
+% Arc:    15  152
+/ArrowA     1.00  282.56    1.00 Black Solid   144.36  281.34  143.51  289.89  142.23  295.64  144.62  275.46     a
+% Arc:    15  168
+/ArrowA     1.00  244.13    1.00 Black Solid   149.00  281.52  155.29  291.48  158.55  298.20  144.62  275.46     a
+% Arc:    15  206
+/ArrowA     1.00  247.80    1.00 Black Solid   164.20  323.41  144.62  275.46    sa
+% Arc:    16   25
+/ArrowA     1.00  204.49    1.00 Black Solid   227.14  248.82  192.82  233.19    sa
+% Arc:    16   29
+/ArrowA     1.00  181.82    1.00 Black Solid   214.74  233.89  192.82  233.19    sa
+% Arc:    16   31
+/ArrowA     1.00  141.35    1.00 Black Solid   204.11  220.36  226.41  198.70  239.75  188.03  192.82  233.19     a
+% Arc:    16   39
+/ArrowA     1.00  181.35    1.00 Black Solid   199.75  233.35  192.82  233.19    sa
+% Arc:    16   70
+/ArrowA     1.00   20.23    1.00 Black Solid   162.66  222.07  192.82  233.19    sa
+% Arc:    16   98
+/ArrowA     1.00  151.88    1.00 Black Solid   241.59  207.12  192.82  233.19    sa
+% Arc:    16  113
+/ArrowA     1.00   60.56    1.00 Black Solid   183.08  215.93  192.82  233.19    sa
+% Arc:    16  175
+/ArrowA     1.00  142.36    1.00 Black Solid   215.94  215.36  192.82  233.19    sa
+% Arc:    16  189
+/ArrowA     1.00  130.20    1.00 Black Solid   203.39  220.68  192.82  233.19    sa
+% Arc:    17   41
+/ArrowA     1.00  318.99    1.00 Black Solid   287.64  175.00  299.89  164.35    sa
+% Arc:    17   83
+/ArrowA     1.00  310.13    1.00 Black Solid   270.92  198.72  299.89  164.35    sa
+% Arc:    17  132
+/ArrowA     1.00  118.60    1.00 Black Solid   305.75  153.60  299.89  164.35    sa
+% Arc:    17  165
+/ArrowA     1.00  334.15    1.00 Black Solid   223.33  201.45  299.89  164.35    sa
+% Arc:    17  199
+/ArrowA     1.00  243.47    1.00 Black Solid   320.47  205.57  299.89  164.35    sa
+% Arc:    19    3
+/ArrowA     1.00   68.55    1.00 Black Solid   275.22  134.15  295.36  185.40    sa
+% Arc:    19   10
+/ArrowA     1.00   17.44    1.00 Black Solid   275.46  179.14  295.36  185.40    sa
+% Arc:    19   42
+/ArrowA     1.00  347.49    1.00 Black Solid   289.91  187.66  281.77  190.52  276.00  191.80  295.36  185.40     a
+% Arc:    19  101
+/ArrowA     1.00  308.66    1.00 Black Solid   294.37  187.21  294.10  188.13  292.81  189.74  295.36  185.40     a
+% Arc:    19  118
+/ArrowA     1.00  226.33    1.00 Black Solid   302.71  190.80  314.21  200.54  320.50  207.13  295.36  185.40     a
+% Arc:    19  132
+/ArrowA     1.00  115.41    1.00 Black Solid   297.79  176.58  302.80  162.30  306.73  154.04  295.36  185.40     a
+% Arc:    19  140
+/ArrowA     1.00  243.92    1.00 Black Solid   302.31  199.59  295.36  185.40    sa
+% Arc:    19  162
+/ArrowA     1.00  311.81    1.00 Black Solid   291.01  192.42  283.23  203.29  277.72  209.45  295.36  185.40     a
+% Arc:    19  179
+/ArrowA     1.00  280.49    1.00 Black Solid   295.29  193.45  294.34  206.36  292.87  214.28  295.36  185.40     a
+% Arc:    21   50
+/ArrowA     1.00  162.43    1.00 Black Solid   371.92  246.85  315.45  264.74    sa
+% Arc:    21  111
+/ArrowA     1.00  329.93    1.00 Black Solid   247.44  304.11  315.45  264.74    sa
+% Arc:    21  140
+/ArrowA     1.00   81.04    1.00 Black Solid   308.05  217.79  315.45  264.74    sa
+% Arc:    21  156
+/ArrowA     1.00   13.30    1.00 Black Solid   272.81  254.66  315.45  264.74    sa
+% Arc:    21  174
+/ArrowA     1.00  151.67    1.00 Black Solid   320.31  260.89  327.85  255.59  333.31  252.65  315.45  264.74     a
+% Arc:    22   25
+/ArrowA     1.00   35.29    1.00 Black Solid   298.54  291.56  262.40  270.78  244.14  257.85  318.77  301.12     a
+% Arc:    22   64
+/ArrowA     1.00   14.07    1.00 Black Solid   264.78  287.58  318.77  301.12    sa
+% Arc:    22  134
+/ArrowA     1.00   88.21    1.00 Black Solid   317.96  297.27  317.13  292.69  317.01  288.76  318.77  301.12     a
+% Arc:    22  154
+/ArrowA     1.00   65.58    1.00 Black Solid   313.40  293.29  305.38  279.64  301.46  271.00  318.77  301.12     a
+% Arc:    25   18
+/ArrowA     1.00  335.77    1.00 Black Solid   141.35  295.34  235.94  252.77    sa
+% Arc:    25   22
+/ArrowA     1.00  215.29    1.00 Black Solid   256.17  262.33  292.31  283.12  310.57  296.04  235.94  252.77     a
+% Arc:    25   27
+/ArrowA     1.00  181.05    1.00 Black Solid   246.24  251.15  263.85  249.65  274.27  249.84  235.94  252.77     a
+% Arc:    25   35
+/ArrowA     1.00  248.28    1.00 Black Solid   243.47  264.94  255.18  287.58  260.48  300.87  235.94  252.77     a
+% Arc:    25   56
+/ArrowA     1.00  306.62    1.00 Black Solid   235.50  253.66  236.40  252.74  235.81  253.54  235.94  252.77     a
+% Arc:    25   69
+/ArrowA     1.00  179.92    1.00 Black Solid   262.78  252.74  235.94  252.77    sa
+% Arc:    25  154
+/ArrowA     1.00  194.00    1.00 Black Solid   249.77  253.74  274.09  257.30  287.53  260.65  235.94  252.77     a
+% Arc:    25  166
+/ArrowA     1.00  243.11    1.00 Black Solid   253.13  286.66  235.94  252.77    sa
+% Arc:    25  196
+/ArrowA     1.00  211.47    1.00 Black Solid   264.52  270.26  235.94  252.77    sa
+% Arc:    26   20
+/ArrowA     1.00  350.58    1.00 Black Solid   165.75  316.69  205.62  310.08    sa
+% Arc:    26   40
+/ArrowA     1.00  156.64    1.00 Black Solid   264.78  284.53  205.62  310.08    sa
+% Arc:    26   43
+/ArrowA     1.00  243.18    1.00 Black Solid   215.59  329.79  205.62  310.08    sa
+% Arc:    26   56
+/ArrowA     1.00  117.28    1.00 Black Solid   226.18  270.22  205.62  310.08    sa
+% Arc:    26   77
+/ArrowA     1.00  214.07    1.00 Black Solid   222.42  321.44  205.62  310.08    sa
+% Arc:    26  107
+/ArrowA     1.00   76.53    1.00 Black Solid   190.50  246.95  205.62  310.08    sa
+% Arc:    26  197
+/ArrowA     1.00  138.50    1.00 Black Solid   209.84  304.78  216.75  297.08  221.82  292.60  205.62  310.08     a
+% Arc:    26  206
+/ArrowA     1.00  329.57    1.00 Black Solid   176.11  327.41  205.62  310.08    sa
+% Arc:    27    5
+/ArrowA     1.00  319.89    1.00 Black Solid   246.68  280.81  283.90  249.45    sa
+% Arc:    27    6
+/ArrowA     1.00  317.41    1.00 Black Solid   266.34  265.61  283.90  249.45    sa
+% Arc:    27   25
+/ArrowA     1.00    1.05    1.00 Black Solid   273.61  251.08  255.99  252.58  245.58  252.39  283.90  249.45     a
+% Arc:    27   64
+/ArrowA     1.00  308.44    1.00 Black Solid   261.46  277.73  283.90  249.45    sa
+% Arc:    27  163
+/ArrowA     1.00  245.70    1.00 Black Solid   295.46  275.05  283.90  249.45    sa
+% Arc:    27  195
+/ArrowA     1.00  353.85    1.00 Black Solid   223.55  255.96  283.90  249.45    sa
+% Arc:    28   30
+/ArrowA     1.00   45.77    1.00 Black Solid   209.71  262.23  253.25  306.97    sa
+% Arc:    28   37
+/ArrowA     1.00  126.37    1.00 Black Solid   299.05  244.80  253.25  306.97    sa
+% Arc:    28   48
+/ArrowA     1.00   22.21    1.00 Black Solid   174.65  274.88  253.25  306.97    sa
+% Arc:    28  156
+/ArrowA     1.00  100.50    1.00 Black Solid   261.60  261.95  253.25  306.97    sa
+% Arc:    29   31
+/ArrowA     1.00  118.17    1.00 Black Solid   228.35  222.13  236.86  201.52  242.86  190.31  224.38  234.21     a
+% Arc:    29   39
+/ArrowA     1.00    2.24    1.00 Black Solid   219.04  234.00  224.38  234.21    sa
+% Arc:    29   61
+/ArrowA     1.00   67.63    1.00 Black Solid   217.81  223.84  207.71  204.96  203.04  193.61  224.38  234.21     a
+% Arc:    29   98
+/ArrowA     1.00  129.15    1.00 Black Solid   244.03  210.08  224.38  234.21    sa
+% Arc:    29  141
+/ArrowA     1.00  172.30    1.00 Black Solid   226.56  233.52  227.82  232.94  230.09  232.64  224.38  234.21     a
+% Arc:    29  155
+/ArrowA     1.00   69.42    1.00 Black Solid   220.29  227.29  214.46  215.76  211.63  208.23  224.38  234.21     a
+% Arc:    29  175
+/ArrowA     1.00   88.14    1.00 Black Solid   223.89  219.08  224.38  234.21    sa
+% Arc:    29  184
+/ArrowA     1.00  118.30    1.00 Black Solid   233.03  218.15  224.38  234.21    sa
+% Arc:    29  204
+/ArrowA     1.00   46.23    1.00 Black Solid   217.61  227.15  224.38  234.21    sa
+% Arc:    30   57
+/ArrowA     1.00  293.06    1.00 Black Solid   183.80  300.38  202.99  255.30    sa
+% Arc:    30   82
+/ArrowA     1.00   72.67    1.00 Black Solid   195.60  231.60  202.99  255.30    sa
+% Arc:    30   98
+/ArrowA     1.00  131.77    1.00 Black Solid   243.66  209.77  202.99  255.30    sa
+% Arc:    30  115
+/ArrowA     1.00  108.96    1.00 Black Solid   227.02  185.38  202.99  255.30    sa
+% Arc:    30  120
+/ArrowA     1.00  171.56    1.00 Black Solid   269.37  245.45  202.99  255.30    sa
+% Arc:    30  141
+/ArrowA     1.00  146.31    1.00 Black Solid   231.56  236.25  202.99  255.30    sa
+% Arc:    30  160
+/ArrowA     1.00  291.42    1.00 Black Solid   197.11  270.28  202.99  255.30    sa
+% Arc:    30  173
+/ArrowA     1.00  354.07    1.00 Black Solid   187.54  259.71  159.10  265.49  143.12  267.15  202.99  255.30     a
+% Arc:    31   16
+/ArrowA     1.00  321.35    1.00 Black Solid   235.60  194.38  213.31  216.04  199.96  226.71  246.90  181.55     a
+% Arc:    31   29
+/ArrowA     1.00  298.17    1.00 Black Solid   242.93  193.63  234.42  214.24  228.41  225.46  246.90  181.55     a
+% Arc:    32   43
+/ArrowA     1.00  310.35    1.00 Black Solid   226.26  331.09  236.26  319.33    sa
+% Arc:    32   46
+/ArrowA     1.00  320.00    1.00 Black Solid   210.21  341.18  236.26  319.33    sa
+% Arc:    32  105
+/ArrowA     1.00  344.40    1.00 Black Solid   214.26  325.46  236.26  319.33    sa
+% Arc:    32  110
+/ArrowA     1.00   30.35    1.00 Black Solid   208.99  303.36  236.26  319.33    sa
+% Arc:    32  111
+/ArrowA     1.00  105.52    1.00 Black Solid   236.55  318.26  236.26  319.33    sa
+% Arc:    32  116
+/ArrowA     1.00  293.61    1.00 Black Solid   235.48  322.55  234.66  325.87  233.33  328.91  236.26  319.33     a
+% Arc:    32  129
+/ArrowA     1.00  284.03    1.00 Black Solid   235.59  328.78  233.39  344.43  231.10  353.62  236.26  319.33     a
+% Arc:    32  161
+/ArrowA     1.00   31.54    1.00 Black Solid   223.55  314.31  201.78  303.75  190.14  296.60  236.26  319.33     a
+% Arc:    32  176
+/ArrowA     1.00  323.30    1.00 Black Solid   198.85  347.21  236.26  319.33    sa
+% Arc:    32  191
+/ArrowA     1.00   35.40    1.00 Black Solid   221.63  308.93  236.26  319.33    sa
+% Arc:    33    7
+/ArrowA     1.00   94.85    1.00 Black Solid   305.07  260.19  300.51  314.02    sa
+% Arc:    33   40
+/ArrowA     1.00   51.13    1.00 Black Solid   279.73  288.24  300.51  314.02    sa
+% Arc:    33   52
+/ArrowA     1.00  358.84    1.00 Black Solid   277.71  318.52  234.57  323.46  211.34  323.93  300.51  314.02     a
+% Arc:    33   76
+/ArrowA     1.00  325.71    1.00 Black Solid   215.06  372.29  300.51  314.02    sa
+% Arc:    33   81
+/ArrowA     1.00  187.86    1.00 Black Solid   346.52  320.37  300.51  314.02    sa
+% Arc:    33  109
+/ArrowA     1.00   66.25    1.00 Black Solid   290.71  299.36  275.00  271.31  267.90  255.17  300.51  314.02     a
+% Arc:    33  186
+/ArrowA     1.00   86.53    1.00 Black Solid   296.68  250.85  300.51  314.02    sa
+% Arc:    34  118
+/ArrowA     1.00  316.26    1.00 Black Solid   334.53  206.99  378.23  165.18    sa
+% Arc:    35   25
+/ArrowA     1.00   68.28    1.00 Black Solid   257.06  297.42  245.35  274.79  240.05  261.49  264.59  309.59     a
+% Arc:    35   56
+/ArrowA     1.00   54.61    1.00 Black Solid   236.12  269.52  264.59  309.59    sa
+% Arc:    35   64
+/ArrowA     1.00   69.47    1.00 Black Solid   258.85  294.26  264.59  309.59    sa
+% Arc:    35  166
+/ArrowA     1.00   68.51    1.00 Black Solid   263.33  307.55  262.38  306.26  261.50  304.03  264.59  309.59     a
+% Arc:    36    6
+/ArrowA     1.00  114.36    1.00 Black Solid   255.24  280.90  221.81  354.73    sa
+% Arc:    36  161
+/ArrowA     1.00   57.34    1.00 Black Solid   186.85  300.20  221.81  354.73    sa
+% Arc:    36  193
+/ArrowA     1.00   55.03    1.00 Black Solid   189.30  308.27  221.81  354.73    sa
+% Arc:    37   12
+/ArrowA     1.00  192.08    1.00 Black Solid   305.51  237.03  303.87  236.54  304.63  236.71  304.73  237.00     a
+% Arc:    37   78
+/ArrowA     1.00   33.69    1.00 Black Solid   287.05  229.24  255.75  212.43  239.69  201.72  304.73  237.00     a
+% Arc:    37   85
+/ArrowA     1.00   47.72    1.00 Black Solid   283.58  213.74  304.73  237.00    sa
+% Arc:    37   90
+/ArrowA     1.00   80.70    1.00 Black Solid   295.76  182.21  304.73  237.00    sa
+% Arc:    37  126
+/ArrowA     1.00  117.44    1.00 Black Solid   319.38  208.80  304.73  237.00    sa
+% Arc:    37  145
+/ArrowA     1.00    7.34    1.00 Black Solid   263.83  231.73  304.73  237.00    sa
+% Arc:    37  154
+/ArrowA     1.00  286.86    1.00 Black Solid   299.82  253.21  304.73  237.00    sa
+% Arc:    37  196
+/ArrowA     1.00  309.84    1.00 Black Solid   278.91  267.95  304.73  237.00    sa
+% Arc:    38   26
+/ArrowA     1.00  339.00    1.00 Black Solid   214.63  306.62  235.36  298.66    sa
+% Arc:    38   91
+/ArrowA     1.00  194.21    1.00 Black Solid   274.58  308.59  235.36  298.66    sa
+% Arc:    38  100
+/ArrowA     1.00  262.46    1.00 Black Solid   240.73  339.28  235.36  298.66    sa
+% Arc:    38  116
+/ArrowA     1.00  277.63    1.00 Black Solid   231.37  328.42  235.36  298.66    sa
+% Arc:    38  141
+/ArrowA     1.00   93.51    1.00 Black Solid   238.93  240.50  235.36  298.66    sa
+% Arc:    38  166
+/ArrowA     1.00  176.36    1.00 Black Solid   239.25  297.72  243.94  296.72  247.94  296.46  235.36  298.66     a
+% Arc:    38  176
+/ArrowA     1.00  309.15    1.00 Black Solid   197.21  345.51  235.36  298.66    sa
+% Arc:    38  187
+/ArrowA     1.00   43.98    1.00 Black Solid   196.16  260.84  235.36  298.66    sa
+% Arc:    38  191
+/ArrowA     1.00  352.85    1.00 Black Solid   231.62  299.82  227.17  301.07  223.29  301.55  235.36  298.66     a
+% Arc:    39    8
+/ArrowA     1.00  130.64    1.00 Black Solid   221.20  213.61  246.18  178.29  261.26  160.72  209.40  233.54     a
+% Arc:    39   74
+/ArrowA     1.00  329.98    1.00 Black Solid   134.45  276.84  209.40  233.54    sa
+% Arc:    39   86
+/ArrowA     1.00  311.90    1.00 Black Solid   204.04  242.15  193.99  256.01  187.22  263.56  209.40  233.54     a
+% Arc:    39  175
+/ArrowA     1.00  120.56    1.00 Black Solid   218.71  217.78  209.40  233.54    sa
+% Arc:    39  195
+/ArrowA     1.00  264.02    1.00 Black Solid   210.60  237.74  211.94  243.12  212.39  247.47  209.40  233.54     a
+% Arc:    39  204
+/ArrowA     1.00  101.95    1.00 Black Solid   209.46  231.79  209.21  231.46  209.58  229.74  209.40  233.54     a
+% Arc:    40    5
+/ArrowA     1.00  349.57    1.00 Black Solid   248.79  285.32  273.66  280.74    sa
+% Arc:    40   77
+/ArrowA     1.00  313.19    1.00 Black Solid   237.01  319.79  273.66  280.74    sa
+% Arc:    40   93
+/ArrowA     1.00  168.02    1.00 Black Solid   292.79  276.68  273.66  280.74    sa
+% Arc:    40  109
+/ArrowA     1.00   78.49    1.00 Black Solid   270.98  273.94  267.46  263.06  266.00  255.90  273.66  280.74     a
+% Arc:    40  166
+/ArrowA     1.00  318.08    1.00 Black Solid   264.68  288.80  273.66  280.74    sa
+% Arc:    40  181
+/ArrowA     1.00  331.40    1.00 Black Solid   260.94  290.89  236.58  307.42  222.29  315.21  273.66  280.74     a
+% Arc:    40  183
+/ArrowA     1.00  104.20    1.00 Black Solid   288.03  223.94  273.66  280.74    sa
+% Arc:    41  141
+/ArrowA     1.00  309.52    1.00 Black Solid   245.67  223.39  280.36  181.33    sa
+% Arc:    41  145
+/ArrowA     1.00  297.94    1.00 Black Solid   258.78  222.01  280.36  181.33    sa
+% Arc:    41  155
+/ArrowA     1.00  346.02    1.00 Black Solid   217.05  197.10  280.36  181.33    sa
+% Arc:    41  182
+/ArrowA     1.00   14.21    1.00 Black Solid   234.65  169.76  280.36  181.33    sa
+% Arc:    42   10
+/ArrowA     1.00   93.45    1.00 Black Solid   266.37  191.45  266.01  188.78  266.19  185.84  266.70  194.38     a
+% Arc:    42   19
+/ArrowA     1.00  167.49    1.00 Black Solid   272.16  192.12  280.30  189.25  286.07  187.97  266.70  194.38     a
+% Arc:    42   29
+/ArrowA     1.00  316.70    1.00 Black Solid   231.43  227.62  266.70  194.38    sa
+% Arc:    42   54
+/ArrowA     1.00   68.45    1.00 Black Solid   263.14  188.57  258.22  179.36  255.72  173.03  266.70  194.38     a
+% Arc:    42   56
+/ArrowA     1.00  298.27    1.00 Black Solid   235.11  253.12  266.70  194.38    sa
+% Arc:    42  101
+/ArrowA     1.00  193.85    1.00 Black Solid   270.28  194.62  274.24  194.95  277.72  195.81  266.70  194.38     a
+% Arc:    42  108
+/ArrowA     1.00   20.27    1.00 Black Solid   262.03  193.53  255.88  192.14  251.42  190.50  266.70  194.38     a
+% Arc:    42  140
+/ArrowA     1.00  204.25    1.00 Black Solid   275.38  196.58  289.37  201.17  297.53  204.84  266.70  194.38     a
+% Arc:    42  202
+/ArrowA     1.00   77.71    1.00 Black Solid   264.89  189.95  262.73  183.95  261.71  179.27  266.70  194.38     a
+% Arc:    43   15
+/ArrowA     1.00   44.87    1.00 Black Solid   201.14  325.28  168.09  298.05  151.83  281.86  219.96  338.40     a
+% Arc:    43   46
+/ArrowA     1.00  332.50    1.00 Black Solid   211.35  342.88  219.96  338.40    sa
+% Arc:    43   67
+/ArrowA     1.00  179.11    1.00 Black Solid   268.68  337.64  219.96  338.40    sa
+% Arc:    43  166
+/ArrowA     1.00  131.03    1.00 Black Solid   251.17  302.54  219.96  338.40    sa
+% Arc:    43  168
+/ArrowA     1.00   29.30    1.00 Black Solid   171.70  311.31  219.96  338.40    sa
+% Arc:    43  206
+/ArrowA     1.00    6.55    1.00 Black Solid   177.40  333.51  219.96  338.40    sa
+% Arc:    44   27
+/ArrowA     1.00  307.30    1.00 Black Solid   289.73  241.76  335.37  181.85    sa
+% Arc:    44   90
+/ArrowA     1.00   17.48    1.00 Black Solid   326.51  180.68  312.09  177.78  303.57  175.10  335.37  181.85     a
+% Arc:    44  137
+/ArrowA     1.00  228.71    1.00 Black Solid   337.04  183.18  337.98  183.69  339.39  185.30  335.37  181.85     a
+% Arc:    44  148
+/ArrowA     1.00   67.60    1.00 Black Solid   330.88  174.77  324.38  162.84  321.18  155.09  335.37  181.85     a
+% Arc:    44  167
+/ArrowA     1.00   97.46    1.00 Black Solid   335.13  176.27  335.19  168.30  335.91  162.76  335.37  181.85     a
+% Arc:    44  202
+/ArrowA     1.00    8.84    1.00 Black Solid   268.68  171.48  335.37  181.85    sa
+% Arc:    45   93
+/ArrowA     1.00  325.54    1.00 Black Solid   310.16  269.16  346.72  244.07    sa
+% Arc:    45   98
+/ArrowA     1.00   28.25    1.00 Black Solid   323.28  236.34  280.60  218.31  258.86  206.63  346.72  244.07     a
+% Arc:    45  102
+/ArrowA     1.00  292.20    1.00 Black Solid   345.66  248.98  343.90  255.60  342.00  260.25  346.72  244.07     a
+% Arc:    48    4
+/ArrowA     1.00  285.55    1.00 Black Solid   150.71  325.13  165.71  271.25    sa
+% Arc:    48    9
+/ArrowA     1.00  164.78    1.00 Black Solid   211.05  258.92  165.71  271.25    sa
+% Arc:    48   57
+/ArrowA     1.00  254.42    1.00 Black Solid   169.40  278.97  174.57  291.92  176.86  300.16  165.71  271.25     a
+% Arc:    48  152
+/ArrowA     1.00  306.42    1.00 Black Solid   146.44  297.37  165.71  271.25    sa
+% Arc:    48  168
+/ArrowA     1.00  273.94    1.00 Black Solid   163.94  296.99  165.71  271.25    sa
+% Arc:    48  170
+/ArrowA     1.00  305.88    1.00 Black Solid   158.88  285.32  144.67  309.64  135.50  322.31  165.71  271.25     a
+% Arc:    48  191
+/ArrowA     1.00  213.63    1.00 Black Solid   205.79  297.91  165.71  271.25    sa
+% Arc:    48  206
+/ArrowA     1.00  268.02    1.00 Black Solid   167.49  322.71  165.71  271.25    sa
+% Arc:    51  142
+/ArrowA     1.00  264.92    1.00 Black Solid   298.21  289.52  286.81  161.38    sa
+% Arc:    51  149
+/ArrowA     1.00  158.90    1.00 Black Solid   321.31  148.07  286.81  161.38    sa
+% Arc:    51  182
+/ArrowA     1.00  354.44    1.00 Black Solid   234.89  166.43  286.81  161.38    sa
+% Arc:    51  199
+/ArrowA     1.00  234.38    1.00 Black Solid   319.07  206.41  286.81  161.38    sa
+% Arc:    52    4
+/ArrowA     1.00  349.66    1.00 Black Solid   157.58  332.72  201.72  324.66    sa
+% Arc:    52   33
+/ArrowA     1.00  178.84    1.00 Black Solid   224.52  320.16  267.66  315.22  290.89  314.75  201.72  324.66     a
+% Arc:    52   39
+/ArrowA     1.00   94.80    1.00 Black Solid   208.57  243.16  201.72  324.66    sa
+% Arc:    52  112
+/ArrowA     1.00  117.04    1.00 Black Solid   217.00  294.73  201.72  324.66    sa
+% Arc:    53   29
+/ArrowA     1.00   35.81    1.00 Black Solid   232.19  239.88  261.44  260.98    sa
+% Arc:    53   38
+/ArrowA     1.00  304.64    1.00 Black Solid   240.88  290.75  261.44  260.98    sa
+% Arc:    53   82
+/ArrowA     1.00   29.36    1.00 Black Solid   201.19  227.07  261.44  260.98    sa
+% Arc:    53  141
+/ArrowA     1.00   59.00    1.00 Black Solid   256.39  255.16  248.97  245.44  245.01  238.83  261.44  260.98     a
+% Arc:    53  145
+/ArrowA     1.00   76.64    1.00 Black Solid   256.45  239.93  261.44  260.98    sa
+% Arc:    53  150
+/ArrowA     1.00  136.73    1.00 Black Solid   272.20  246.56  293.86  221.85  306.95  209.53  261.44  260.98     a
+% Arc:    54   10
+/ArrowA     1.00  224.56    1.00 Black Solid   254.28  166.02  256.77  167.71  258.98  169.88  251.72  164.25     a
+% Arc:    54   42
+/ArrowA     1.00  248.45    1.00 Black Solid   255.29  170.06  260.20  179.27  262.71  185.60  251.72  164.25     a
+% Arc:    54   85
+/ArrowA     1.00  244.05    1.00 Black Solid   258.03  172.95  267.70  188.51  272.40  198.17  251.72  164.25     a
+% Arc:    54  108
+/ArrowA     1.00  292.16    1.00 Black Solid   245.81  178.77  251.72  164.25    sa
+% Arc:    54  164
+/ArrowA     1.00  201.57    1.00 Black Solid   302.96  184.51  251.72  164.25    sa
+% Arc:    54  202
+/ArrowA     1.00  221.88    1.00 Black Solid   252.35  164.65  251.13  163.37  251.68  163.87  251.72  164.25     a
+% Arc:    55   32
+/ArrowA     1.00  339.48    1.00 Black Solid   245.28  315.89  317.83  288.73    sa
+% Arc:    55   33
+/ArrowA     1.00  304.52    1.00 Black Solid   305.93  306.04  317.83  288.73    sa
+% Arc:    55   81
+/ArrowA     1.00  220.73    1.00 Black Solid   348.79  315.39  317.83  288.73    sa
+% Arc:    55  102
+/ArrowA     1.00  137.57    1.00 Black Solid   331.83  275.94  317.83  288.73    sa
+% Arc:    55  174
+/ArrowA     1.00  119.97    1.00 Black Solid   336.72  255.98  317.83  288.73    sa
+% Arc:    56    5
+/ArrowA     1.00  251.05    1.00 Black Solid   236.15  277.89  230.57  261.63    sa
+% Arc:    56   25
+/ArrowA     1.00  126.62    1.00 Black Solid   231.01  260.75  230.12  261.66  230.71  260.87  230.57  261.63     a
+% Arc:    56   32
+/ArrowA     1.00  264.42    1.00 Black Solid   235.27  309.73  230.57  261.63    sa
+% Arc:    56   69
+/ArrowA     1.00  173.00    1.00 Black Solid   239.27  258.97  253.91  255.57  262.95  254.46  230.57  261.63     a
+% Arc:    56   79
+/ArrowA     1.00  358.89    1.00 Black Solid   220.38  263.63  202.89  265.79  192.51  265.99  230.57  261.63     a
+% Arc:    56  110
+/ArrowA     1.00  309.06    1.00 Black Solid   206.72  291.02  230.57  261.63    sa
+% Arc:    56  111
+/ArrowA     1.00  264.77    1.00 Black Solid   233.31  271.68  236.72  289.03  237.67  299.40  230.57  261.63     a
+% Arc:    57    9
+/ArrowA     1.00  127.39    1.00 Black Solid   214.55  264.10  180.03  309.27    sa
+% Arc:    57   15
+/ArrowA     1.00   43.63    1.00 Black Solid   151.58  282.15  180.03  309.27    sa
+% Arc:    57   43
+/ArrowA     1.00  216.13    1.00 Black Solid   212.16  332.72  180.03  309.27    sa
+% Arc:    57   48
+/ArrowA     1.00   74.42    1.00 Black Solid   176.34  301.55  171.17  288.60  168.88  280.36  180.03  309.27     a
+% Arc:    57   94
+/ArrowA     1.00   46.39    1.00 Black Solid   166.08  294.62  180.03  309.27    sa
+% Arc:    57   97
+/ArrowA     1.00  234.25    1.00 Black Solid   186.71  315.77  197.03  327.31  202.47  334.88  180.03  309.27     a
+% Arc:    57   99
+/ArrowA     1.00   53.82    1.00 Black Solid   139.04  253.21  180.03  309.27    sa
+% Arc:    57  168
+/ArrowA     1.00    8.97    1.00 Black Solid   172.80  308.12  180.03  309.27    sa
+% Arc:    57  170
+/ArrowA     1.00  336.94    1.00 Black Solid   139.18  326.66  180.03  309.27    sa
+% Arc:    57  176
+/ArrowA     1.00  255.72    1.00 Black Solid   188.78  343.65  180.03  309.27    sa
+% Arc:    58  117
+/ArrowA     1.00  199.70    1.00 Black Solid   178.54  231.36  219.44  241.80  240.75  249.43  156.23  227.55     a
+% Arc:    58  139
+/ArrowA     1.00  208.88    1.00 Black Solid   159.86  228.79  164.06  230.34  167.43  232.19  156.23  227.55     a
+% Arc:    58  193
+/ArrowA     1.00  249.31    1.00 Black Solid   180.32  291.34  156.23  227.55    sa
+% Arc:    60  174
+/ArrowA     1.00  284.46    1.00 Black Solid   343.90  238.26  360.94  172.18    sa
+% Arc:    61    1
+/ArrowA     1.00   37.54    1.00 Black Solid   100.50  109.29  198.90  184.90    sa
+% Arc:    61   29
+/ArrowA     1.00  247.63    1.00 Black Solid   205.47  195.27  215.57  214.15  220.24  225.50  198.90  184.90     a
+% Arc:    61  113
+/ArrowA     1.00  312.37    1.00 Black Solid   184.76  200.40  198.90  184.90    sa
+% Arc:    61  175
+/ArrowA     1.00  224.82    1.00 Black Solid   216.73  202.62  198.90  184.90    sa
+% Arc:    63    1
+/ArrowA     1.00   67.46    1.00 Black Solid    96.62  112.26  150.14  241.17    sa
+% Arc:    63   92
+/ArrowA     1.00  263.00    1.00 Black Solid   152.27  248.15  154.92  259.26  155.81  266.50  150.14  241.17     a
+% Arc:    63  124
+/ArrowA     1.00  218.54    1.00 Black Solid   164.93  249.22  190.56  265.87  203.73  276.36  150.14  241.17     a
+% Arc:    63  138
+/ArrowA     1.00  197.24    1.00 Black Solid   274.09  279.63  150.14  241.17    sa
+% Arc:    63  160
+/ArrowA     1.00  221.25    1.00 Black Solid   186.36  272.94  150.14  241.17    sa
+% Arc:    63  187
+/ArrowA     1.00  198.42    1.00 Black Solid   180.04  251.13  150.14  241.17    sa
+% Arc:    63  207
+/ArrowA     1.00  316.53    1.00 Black Solid   147.90  244.20  145.24  247.63  142.50  250.22  150.14  241.17     a
+% Arc:    64    9
+/ArrowA     1.00   39.53    1.00 Black Solid   227.85  262.50  255.41  285.25    sa
+% Arc:    64   56
+/ArrowA     1.00   43.44    1.00 Black Solid   237.53  268.31  255.41  285.25    sa
+% Arc:    64   67
+/ArrowA     1.00  246.35    1.00 Black Solid   274.43  328.65  255.41  285.25    sa
+% Arc:    64   95
+/ArrowA     1.00  265.85    1.00 Black Solid   259.35  339.50  255.41  285.25    sa
+% Arc:    64  134
+/ArrowA     1.00  179.31    1.00 Black Solid   268.83  282.71  292.86  280.04  306.51  279.87  255.41  285.25     a
+% Arc:    64  154
+/ArrowA     1.00  156.31    1.00 Black Solid   263.95  279.55  279.04  270.97  288.44  266.85  255.41  285.25     a
+% Arc:    64  165
+/ArrowA     1.00   67.87    1.00 Black Solid   244.38  267.67  226.60  233.61  218.78  214.38  255.41  285.25     a
+% Arc:    64  166
+/ArrowA     1.00  263.58    1.00 Black Solid   255.68  286.16  255.70  284.82  255.81  285.77  255.41  285.25     a
+% Arc:    65    9
+/ArrowA     1.00   27.25    1.00 Black Solid   239.56  264.68  233.49  262.50  229.19  260.29  244.17  266.11     a
+% Arc:    65   56
+/ArrowA     1.00   18.41    1.00 Black Solid   239.74  264.64  244.17  266.11    sa
+% Arc:    65   71
+/ArrowA     1.00  220.71    1.00 Black Solid   257.86  274.25  281.36  290.79  293.44  301.18  244.17  266.11     a
+% Arc:    65   84
+/ArrowA     1.00  319.97    1.00 Black Solid   231.80  280.87  206.96  306.14  192.21  318.52  244.17  266.11     a
+% Arc:    65  108
+/ArrowA     1.00   88.51    1.00 Black Solid   242.38  197.36  244.17  266.11    sa
+% Arc:    65  152
+/ArrowA     1.00  339.33    1.00 Black Solid   149.76  301.72  244.17  266.11    sa
+% Arc:    65  179
+/ArrowA     1.00  138.33    1.00 Black Solid   284.42  230.29  244.17  266.11    sa
+% Arc:    65  200
+/ArrowA     1.00  198.55    1.00 Black Solid   331.94  295.56  244.17  266.11    sa
+% Arc:    66   47
+/ArrowA     1.00  320.83    1.00 Black Solid    46.39  294.72   88.28  260.59    sa
+% Arc:    66   99
+/ArrowA     1.00  161.46    1.00 Black Solid   124.22  248.53   88.28  260.59    sa
+% Arc:    66  106
+/ArrowA     1.00  264.48    1.00 Black Solid    93.20  311.51   88.28  260.59    sa
+% Arc:    66  143
+/ArrowA     1.00  137.22    1.00 Black Solid   144.38  208.68   88.28  260.59    sa
+% Arc:    67   95
+/ArrowA     1.00  332.31    1.00 Black Solid   275.31  339.81  271.72  342.45  268.34  344.23  278.33  337.48     a
+% Arc:    67  163
+/ArrowA     1.00  116.51    1.00 Black Solid   281.97  325.20  289.94  304.20  295.66  292.74  278.33  337.48     a
+% Arc:    67  166
+/ArrowA     1.00   68.70    1.00 Black Solid   273.05  328.79  265.18  313.51  261.49  304.04  278.33  337.48     a
+% Arc:    67  196
+/ArrowA     1.00   89.82    1.00 Black Solid   275.86  323.70  273.33  298.97  273.29  284.97  278.33  337.48     a
+% Arc:    69    6
+/ArrowA     1.00  309.53    1.00 Black Solid   270.33  256.44  267.55  260.99  264.83  264.28  272.43  252.73     a
+% Arc:    69    9
+/ArrowA     1.00    0.96    1.00 Black Solid   261.13  254.53  241.45  256.21  230.01  256.01  272.43  252.73     a
+% Arc:    69   56
+/ArrowA     1.00  353.00    1.00 Black Solid   263.73  255.39  249.09  258.80  240.06  259.91  272.43  252.73     a
+% Arc:    69  119
+/ArrowA     1.00  101.06    1.00 Black Solid   272.51  248.62  272.76  243.60  273.54  239.56  272.43  252.73     a
+% Arc:    69  134
+/ArrowA     1.00  216.19    1.00 Black Solid   282.45  257.66  299.01  267.35  308.02  273.95  272.43  252.73     a
+% Arc:    69  136
+/ArrowA     1.00   33.17    1.00 Black Solid   234.58  227.99  272.43  252.73    sa
+% Arc:    70   39
+/ArrowA     1.00  194.82    1.00 Black Solid   200.08  231.05  153.60  218.76    sa
+% Arc:    70   86
+/ArrowA     1.00  242.22    1.00 Black Solid   176.68  262.56  153.60  218.76    sa
+% Arc:    70  113
+/ArrowA     1.00  155.47    1.00 Black Solid   169.48  211.51  153.60  218.76    sa
+% Arc:    70  182
+/ArrowA     1.00  144.42    1.00 Black Solid   217.47  173.07  153.60  218.76    sa
+% Arc:    70  189
+/ArrowA     1.00  174.48    1.00 Black Solid   200.00  214.28  153.60  218.76    sa
+% Arc:    71   38
+/ArrowA     1.00    7.31    1.00 Black Solid   244.93  299.86  301.08  307.06    sa
+% Arc:    71   65
+/ArrowA     1.00   40.71    1.00 Black Solid   287.38  298.92  263.89  282.38  251.81  271.99  301.08  307.06     a
+% Arc:    71   68
+/ArrowA     1.00  240.12    1.00 Black Solid   331.38  359.80  301.08  307.06    sa
+% Arc:    71  200
+/ArrowA     1.00  168.20    1.00 Black Solid   331.64  300.67  301.08  307.06    sa
+% Arc:    72   19
+/ArrowA     1.00  138.49    1.00 Black Solid   288.17  191.83  252.31  223.58    sa
+% Arc:    72   29
+/ArrowA     1.00  339.20    1.00 Black Solid   233.39  230.77  252.31  223.58    sa
+% Arc:    72   39
+/ArrowA     1.00  346.92    1.00 Black Solid   218.80  231.37  252.31  223.58    sa
+% Arc:    72   61
+/ArrowA     1.00   35.90    1.00 Black Solid   206.71  190.57  252.31  223.58    sa
+% Arc:    72   86
+/ArrowA     1.00  326.27    1.00 Black Solid   189.21  265.70  252.31  223.58    sa
+% Arc:    72   91
+/ArrowA     1.00  250.10    1.00 Black Solid   280.65  301.87  252.31  223.58    sa
+% Arc:    72  138
+/ArrowA     1.00  242.25    1.00 Black Solid   278.80  273.93  252.31  223.58    sa
+% Arc:    72  143
+/ArrowA     1.00   17.02    1.00 Black Solid   228.31  220.62  183.93  211.46  160.81  204.39  252.31  223.58     a
+% Arc:    72  182
+/ArrowA     1.00   69.34    1.00 Black Solid   245.18  211.55  234.17  189.29  229.24  176.21  252.31  223.58     a
+% Arc:    73    8
+/ArrowA     1.00   19.51    1.00 Black Solid   276.22  156.35  330.71  175.65    sa
+% Arc:    73   19
+/ArrowA     1.00  344.49    1.00 Black Solid   304.68  182.87  330.71  175.65    sa
+% Arc:    73  101
+/ArrowA     1.00  338.28    1.00 Black Solid   321.71  181.21  305.75  189.56  295.92  193.48  330.71  175.65     a
+% Arc:    73  140
+/ArrowA     1.00  306.45    1.00 Black Solid   312.33  200.54  330.71  175.65    sa
+% Arc:    73  164
+/ArrowA     1.00  331.67    1.00 Black Solid   327.54  178.15  323.63  181.06  320.08  182.98  330.71  175.65     a
+% Arc:    73  179
+/ArrowA     1.00  314.06    1.00 Black Solid   322.91  187.18  307.57  206.53  297.90  216.53  330.71  175.65     a
+% Arc:    75   26
+/ArrowA     1.00   38.73    1.00 Black Solid   213.13  316.14  256.64  351.03    sa
+% Arc:    75   67
+/ArrowA     1.00  148.00    1.00 Black Solid   270.15  342.59  256.64  351.03    sa
+% Arc:    75  100
+/ArrowA     1.00    8.16    1.00 Black Solid   251.59  350.31  256.64  351.03    sa
+% Arc:    75  111
+/ArrowA     1.00   72.41    1.00 Black Solid   252.10  342.34  245.53  327.27  242.56  317.93  256.64  351.03     a
+% Arc:    75  116
+/ArrowA     1.00   26.19    1.00 Black Solid   238.72  342.21  256.64  351.03    sa
+% Arc:    75  159
+/ArrowA     1.00    7.00    1.00 Black Solid   190.94  342.96  256.64  351.03    sa
+% Arc:    77  121
+/ArrowA     1.00  285.37    1.00 Black Solid   229.43  337.34  226.48  355.03  223.68  365.20  230.42  326.84     a
+% Arc:    78    9
+/ArrowA     1.00  280.53    1.00 Black Solid   222.08  246.91  231.38  196.82    sa
+% Arc:    78   13
+/ArrowA     1.00  335.73    1.00 Black Solid   182.21  218.98  231.38  196.82    sa
+% Arc:    78   37
+/ArrowA     1.00  213.69    1.00 Black Solid   249.07  204.58  280.37  221.39  296.43  232.10  231.38  196.82     a
+% Arc:    78   42
+/ArrowA     1.00  176.06    1.00 Black Solid   257.08  195.05  231.38  196.82    sa
+% Arc:    78   54
+/ArrowA     1.00  121.99    1.00 Black Solid   246.61  172.44  231.38  196.82    sa
+% Arc:    78  108
+/ArrowA     1.00  139.79    1.00 Black Solid   234.80  193.93  231.38  196.82    sa
+% Arc:    78  119
+/ArrowA     1.00  217.42    1.00 Black Solid   267.14  224.18  231.38  196.82    sa
+% Arc:    78  202
+/ArrowA     1.00  140.96    1.00 Black Solid   236.66  190.73  245.76  181.54  252.02  176.47  231.38  196.82     a
+% Arc:    79   56
+/ArrowA     1.00  178.89    1.00 Black Solid   193.09  264.72  210.57  262.56  220.96  262.36  182.89  266.72     a
+% Arc:    79   63
+/ArrowA     1.00   37.94    1.00 Black Solid   157.74  247.11  182.89  266.72    sa
+% Arc:    79   80
+/ArrowA     1.00  194.98    1.00 Black Solid   279.04  292.44  182.89  266.72    sa
+% Arc:    79  114
+/ArrowA     1.00  296.75    1.00 Black Solid   180.76  273.82  176.71  284.74  173.37  291.36  182.89  266.72     a
+% Arc:    79  124
+/ArrowA     1.00  207.74    1.00 Black Solid   203.11  277.35  182.89  266.72    sa
+% Arc:    79  146
+/ArrowA     1.00   43.36    1.00 Black Solid   179.71  264.62  176.07  262.10  173.30  259.48  182.89  266.72     a
+% Arc:    79  155
+/ArrowA     1.00  110.25    1.00 Black Solid   204.37  208.50  182.89  266.72    sa
+% Arc:    79  160
+/ArrowA     1.00  229.77    1.00 Black Solid   187.34  271.97  182.89  266.72    sa
+% Arc:    79  195
+/ArrowA     1.00  162.49    1.00 Black Solid   204.73  259.83  182.89  266.72    sa
+% Arc:    80  197
+/ArrowA     1.00   13.63    1.00 Black Solid   274.90  294.08  251.29  290.79  238.18  287.61  288.36  294.94     a
+% Arc:    83   39
+/ArrowA     1.00  333.57    1.00 Black Solid   218.06  229.29  264.71  206.11    sa
+% Arc:    83   71
+/ArrowA     1.00  250.20    1.00 Black Solid   297.79  297.99  264.71  206.11    sa
+% Arc:    83  115
+/ArrowA     1.00   40.80    1.00 Black Solid   237.45  182.57  264.71  206.11    sa
+% Arc:    83  118
+/ArrowA     1.00  186.85    1.00 Black Solid   318.00  212.51  264.71  206.11    sa
+% Arc:    83  125
+/ArrowA     1.00   10.84    1.00 Black Solid   246.78  205.84  214.17  202.79  196.56  199.42  264.71  206.11     a
+% Arc:    83  126
+/ArrowA     1.00  174.34    1.00 Black Solid   314.18  201.20  264.71  206.11    sa
+% Arc:    83  131
+/ArrowA     1.00   14.80    1.00 Black Solid   243.19  204.30  203.62  197.76  182.74  192.24  264.71  206.11     a
+% Arc:    83  175
+/ArrowA     1.00  355.45    1.00 Black Solid   233.18  208.62  264.71  206.11    sa
+% Arc:    84   38
+/ArrowA     1.00  152.20    1.00 Black Solid   226.83  303.18  185.19  325.14    sa
+% Arc:    84   65
+/ArrowA     1.00  139.97    1.00 Black Solid   197.57  310.38  222.41  285.11  237.16  272.73  185.19  325.14     a
+% Arc:    84   77
+/ArrowA     1.00  182.17    1.00 Black Solid   220.78  326.49  185.19  325.14    sa
+% Arc:    84  105
+/ArrowA     1.00  188.28    1.00 Black Solid   195.45  326.63  185.19  325.14    sa
+% Arc:    84  139
+/ArrowA     1.00   89.18    1.00 Black Solid   181.30  304.80  177.13  266.69  176.83  245.98  185.19  325.14     a
+% Arc:    84  170
+/ArrowA     1.00  354.56    1.00 Black Solid   139.90  329.45  185.19  325.14    sa
+% Arc:    84  193
+/ArrowA     1.00   91.60    1.00 Black Solid   184.52  320.58  183.88  314.60  184.01  310.00  185.19  325.14     a
+% Arc:    84  206
+/ArrowA     1.00  337.67    1.00 Black Solid   176.72  328.62  185.19  325.14    sa
+% Arc:    85   42
+/ArrowA     1.00   49.21    1.00 Black Solid   272.94  201.74  277.11  206.58    sa
+% Arc:    85   54
+/ArrowA     1.00   64.05    1.00 Black Solid   270.81  197.89  261.14  182.32  256.44  172.66  277.11  206.58     a
+% Arc:    85   90
+/ArrowA     1.00  121.75    1.00 Black Solid   280.04  199.25  285.46  187.86  289.62  181.15  277.11  206.58     a
+% Arc:    85  135
+/ArrowA     1.00  322.09    1.00 Black Solid   202.15  264.95  277.11  206.58    sa
+% Arc:    85  164
+/ArrowA     1.00  157.04    1.00 Black Solid   284.04  202.09  295.67  195.59  303.27  192.37  277.11  206.58     a
+% Arc:    85  183
+/ArrowA     1.00  216.20    1.00 Black Solid   279.15  207.58  280.43  208.02  282.26  209.37  277.11  206.58     a
+% Arc:    85  202
+/ArrowA     1.00   68.82    1.00 Black Solid   272.67  199.23  266.23  186.77  263.12  178.76  277.11  206.58     a
+% Arc:    86   39
+/ArrowA     1.00  131.90    1.00 Black Solid   186.56  262.48  196.61  248.62  203.38  241.07  181.20  271.09     a
+% Arc:    86   91
+/ArrowA     1.00  206.21    1.00 Black Solid   206.12  278.33  251.77  295.75  275.05  307.21  181.20  271.09     a
+% Arc:    86  204
+/ArrowA     1.00  125.32    1.00 Black Solid   186.82  259.22  198.25  239.11  205.84  228.39  181.20  271.09     a
+% Arc:    87   10
+/ArrowA     1.00  137.26    1.00 Black Solid   259.21  182.76  231.23  208.61    sa
+% Arc:    87   19
+/ArrowA     1.00  160.11    1.00 Black Solid   286.29  188.69  231.23  208.61    sa
+% Arc:    87   31
+/ArrowA     1.00  120.09    1.00 Black Solid   242.07  189.90  231.23  208.61    sa
+% Arc:    87   48
+/ArrowA     1.00  316.31    1.00 Black Solid   172.66  264.56  231.23  208.61    sa
+% Arc:    87   54
+/ArrowA     1.00  114.77    1.00 Black Solid   247.66  173.01  231.23  208.61    sa
+% Arc:    87   69
+/ArrowA     1.00  226.95    1.00 Black Solid   265.85  245.68  231.23  208.61    sa
+% Arc:    87  122
+/ArrowA     1.00  335.31    1.00 Black Solid   173.19  235.30  231.23  208.61    sa
+% Arc:    87  125
+/ArrowA     1.00   18.38    1.00 Black Solid   221.57  207.19  205.59  203.68  196.33  200.60  231.23  208.61     a
+% Arc:    87  141
+/ArrowA     1.00  249.62    1.00 Black Solid   236.15  221.85  231.23  208.61    sa
+% Arc:    87  165
+/ArrowA     1.00   10.10    1.00 Black Solid   224.15  207.35  231.23  208.61    sa
+% Arc:    88   34
+/ArrowA     1.00  209.63    1.00 Black Solid   369.86  160.37  318.52  131.17    sa
+% Arc:    88   44
+/ArrowA     1.00  251.55    1.00 Black Solid   332.37  172.68  318.52  131.17    sa
+% Arc:    88   62
+/ArrowA     1.00  152.66    1.00 Black Solid   364.51  107.39  318.52  131.17    sa
+% Arc:    88  108
+/ArrowA     1.00  323.51    1.00 Black Solid   249.91  181.93  318.52  131.17    sa
+% Arc:    88  167
+/ArrowA     1.00  230.50    1.00 Black Solid   330.46  145.66  318.52  131.17    sa
+% Arc:    89   41
+/ArrowA     1.00   32.09    1.00 Black Solid   288.54  186.45  334.92  215.53    sa
+% Arc:    89  137
+/ArrowA     1.00  115.57    1.00 Black Solid   341.93  200.87  334.92  215.53    sa
+% Arc:    89  141
+/ArrowA     1.00  350.85    1.00 Black Solid   249.10  229.35  334.92  215.53    sa
+% Arc:    90   44
+/ArrowA     1.00  197.48    1.00 Black Solid   303.09  173.85  317.51  176.75  326.04  179.43  294.23  172.68     a
+% Arc:    90   54
+/ArrowA     1.00   11.25    1.00 Black Solid   261.19  166.11  294.23  172.68    sa
+% Arc:    90   85
+/ArrowA     1.00  301.75    1.00 Black Solid   291.31  180.01  285.88  191.40  281.73  198.11  294.23  172.68     a
+% Arc:    90  101
+/ArrowA     1.00  290.69    1.00 Black Solid   293.33  177.47  291.83  183.84  290.11  188.39  294.23  172.68     a
+% Arc:    90  108
+/ArrowA     1.00  343.88    1.00 Black Solid   251.46  185.05  294.23  172.68    sa
+% Arc:    90  167
+/ArrowA     1.00  160.25    1.00 Black Solid   302.96  167.70  318.23  160.34  327.70  156.95  294.23  172.68     a
+% Arc:    90  183
+/ArrowA     1.00  280.31    1.00 Black Solid   294.18  181.60  293.11  196.23  291.51  205.01  294.23  172.68     a
+% Arc:    90  199
+/ArrowA     1.00  238.68    1.00 Black Solid   301.68  181.16  313.41  196.63  319.27  206.27  294.23  172.68     a
+% Arc:    91   86
+/ArrowA     1.00   26.21    1.00 Black Solid   259.02  303.69  213.37  286.28  190.09  274.82  283.94  310.94     a
+% Arc:    91  138
+/ArrowA     1.00   88.66    1.00 Black Solid   283.50  292.11  283.94  310.94    sa
+% Arc:    92   63
+/ArrowA     1.00   83.00    1.00 Black Solid   155.40  269.01  152.75  257.90  151.86  250.66  157.54  275.99     a
+% Arc:    92   77
+/ArrowA     1.00  214.89    1.00 Black Solid   222.51  321.31  157.54  275.99    sa
+% Arc:    92   82
+/ArrowA     1.00  123.34    1.00 Black Solid   187.49  230.46  157.54  275.99    sa
+% Arc:    92  152
+/ArrowA     1.00  299.90    1.00 Black Solid   145.56  296.80  157.54  275.99    sa
+% Arc:    92  160
+/ArrowA     1.00  185.26    1.00 Black Solid   184.02  278.43  157.54  275.99    sa
+% Arc:    92  187
+/ArrowA     1.00  145.48    1.00 Black Solid   181.29  259.65  157.54  275.99    sa
+% Arc:    92  189
+/ArrowA     1.00  129.69    1.00 Black Solid   203.41  220.70  157.54  275.99    sa
+% Arc:    92  207
+/ArrowA     1.00   45.87    1.00 Black Solid   153.05  272.74  146.90  267.80  143.04  263.82  157.54  275.99     a
+% Arc:    93    9
+/ArrowA     1.00   12.54    1.00 Black Solid   229.78  258.55  302.23  274.67    sa
+% Arc:    93  102
+/ArrowA     1.00  176.75    1.00 Black Solid   309.69  272.91  321.67  270.89  329.32  270.46  302.23  274.67     a
+% Arc:    93  109
+/ArrowA     1.00   35.91    1.00 Black Solid   271.29  252.26  302.23  274.67    sa
+% Arc:    93  111
+/ArrowA     1.00  331.46    1.00 Black Solid   247.59  304.39  302.23  274.67    sa
+% Arc:    93  118
+/ArrowA     1.00  117.52    1.00 Black Solid   306.72  260.45  316.69  235.68  323.58  222.45  302.23  274.67     a
+% Arc:    94   39
+/ArrowA     1.00  132.70    1.00 Black Solid   202.83  240.61  159.48  287.59    sa
+% Arc:    94   74
+/ArrowA     1.00   10.08    1.00 Black Solid   135.60  283.34  159.48  287.59    sa
+% Arc:    94  106
+/ArrowA     1.00  332.81    1.00 Black Solid   102.78  316.72  159.48  287.59    sa
+% Arc:    94  124
+/ArrowA     1.00  173.71    1.00 Black Solid   202.04  282.90  159.48  287.59    sa
+% Arc:    94  145
+/ArrowA     1.00  148.95    1.00 Black Solid   245.99  235.51  159.48  287.59    sa
+% Arc:    95   67
+/ArrowA     1.00  152.31    1.00 Black Solid   263.06  346.79  266.64  344.15  270.03  342.38  260.03  349.13     a
+% Arc:    95   97
+/ArrowA     1.00   12.44    1.00 Black Solid   248.67  348.64  229.19  346.39  218.08  343.94  260.03  349.13     a
+% Arc:    95  196
+/ArrowA     1.00  104.73    1.00 Black Solid   261.45  332.07  266.43  301.35  270.78  284.80  260.03  349.13     a
+% Arc:    96  188
+/ArrowA     1.00   35.70    1.00 Black Solid   366.44  353.60  346.50  342.09  335.88  334.46  378.23  359.28     a
+% Arc:    97   57
+/ArrowA     1.00   54.25    1.00 Black Solid   201.89  335.84  191.57  324.30  186.13  316.73  208.57  342.35     a
+% Arc:    97   95
+/ArrowA     1.00  192.44    1.00 Black Solid   219.94  342.83  239.41  345.09  250.52  347.54  208.57  342.35     a
+% Arc:    98   31
+/ArrowA     1.00   81.47    1.00 Black Solid   248.38  191.08  250.11  202.59    sa
+% Arc:    98   45
+/ArrowA     1.00  208.25    1.00 Black Solid   273.55  210.32  316.22  228.34  337.96  240.03  250.11  202.59     a
+% Arc:    98  113
+/ArrowA     1.00  356.04    1.00 Black Solid   187.91  206.89  250.11  202.59    sa
+% Arc:    98  115
+/ArrowA     1.00   57.82    1.00 Black Solid   245.63  197.65  239.28  189.75  235.74  184.11  250.11  202.59     a
+% Arc:    98  141
+/ArrowA     1.00  290.54    1.00 Black Solid   242.90  221.81  250.11  202.59    sa
+% Arc:    98  155
+/ArrowA     1.00    9.30    1.00 Black Solid   241.07  202.70  226.19  201.86  217.27  200.41  250.11  202.59     a
+% Arc:    98  184
+/ArrowA     1.00  335.34    1.00 Black Solid   248.46  203.72  247.94  204.35  246.12  205.18  250.11  202.59     a
+% Arc:    98  192
+/ArrowA     1.00   40.48    1.00 Black Solid   236.80  191.23  250.11  202.59    sa
+% Arc:    99  202
+/ArrowA     1.00  149.05    1.00 Black Solid   250.87  174.95  133.36  245.41    sa
+% Arc:   100   67
+/ArrowA     1.00  162.52    1.00 Black Solid   269.11  340.32  242.05  348.84    sa
+% Arc:   100  110
+/ArrowA     1.00   55.50    1.00 Black Solid   231.75  338.36  214.83  318.28  206.51  306.17  242.05  348.84     a
+% Arc:   100  111
+/ArrowA     1.00   90.69    1.00 Black Solid   240.69  340.55  239.39  326.98  239.49  318.58  242.05  348.84     a
+% Arc:   100  176
+/ArrowA     1.00  355.37    1.00 Black Solid   200.75  352.19  242.05  348.84    sa
+% Arc:   100  191
+/ArrowA     1.00   63.23    1.00 Black Solid   234.99  339.39  223.98  322.15  218.66  311.62  242.05  348.84     a
+% Arc:   101   12
+/ArrowA     1.00  236.47    1.00 Black Solid   308.78  230.15  287.20  197.59    sa
+% Arc:   101   19
+/ArrowA     1.00  128.66    1.00 Black Solid   288.19  195.77  288.46  194.86  289.75  193.24  287.20  197.59     a
+% Arc:   101   42
+/ArrowA     1.00   13.85    1.00 Black Solid   283.62  197.34  279.66  197.02  276.18  196.16  287.20  197.59     a
+% Arc:   101   73
+/ArrowA     1.00  158.28    1.00 Black Solid   296.20  192.02  312.16  183.67  321.98  179.76  287.20  197.59     a
+% Arc:   101   90
+/ArrowA     1.00  110.69    1.00 Black Solid   288.10  192.80  289.60  186.43  291.32  181.88  287.20  197.59     a
+% Arc:   101  153
+/ArrowA     1.00  297.47    1.00 Black Solid   234.13  299.66  287.20  197.59    sa
+% Arc:   101  174
+/ArrowA     1.00  222.60    1.00 Black Solid   334.47  241.06  287.20  197.59    sa
+% Arc:   101  192
+/ArrowA     1.00   12.42    1.00 Black Solid   238.93  186.95  287.20  197.59    sa
+% Arc:   101  202
+/ArrowA     1.00   49.45    1.00 Black Solid   280.84  192.35  271.14  183.23  265.78  176.97  287.20  197.59     a
+% Arc:   102   40
+/ArrowA     1.00  350.14    1.00 Black Solid   283.16  279.07  338.91  269.38    sa
+% Arc:   102   45
+/ArrowA     1.00  112.20    1.00 Black Solid   339.97  264.47  341.72  257.85  343.62  253.20  338.91  269.38     a
+% Arc:   102   93
+/ArrowA     1.00  356.75    1.00 Black Solid   331.45  271.14  319.47  273.16  311.82  273.60  338.91  269.38     a
+% Arc:   102  109
+/ArrowA     1.00   16.79    1.00 Black Solid   272.72  249.41  338.91  269.38    sa
+% Arc:   103    5
+/ArrowA     1.00   68.14    1.00 Black Solid   255.68  321.37  247.33  305.51  243.41  295.74  261.24  330.32     a
+% Arc:   103   25
+/ArrowA     1.00   71.93    1.00 Black Solid   238.93  261.95  261.24  330.32    sa
+% Arc:   103   35
+/ArrowA     1.00   99.26    1.00 Black Solid   263.06  319.12  261.24  330.32    sa
+% Arc:   103   46
+/ArrowA     1.00  343.69    1.00 Black Solid   212.09  344.70  261.24  330.32    sa
+% Arc:   103   71
+/ArrowA     1.00  149.68    1.00 Black Solid   292.73  311.90  261.24  330.32    sa
+% Arc:   103   95
+/ArrowA     1.00  273.49    1.00 Black Solid   260.68  339.50  261.24  330.32    sa
+% Arc:   103  116
+/ArrowA     1.00  346.26    1.00 Black Solid   239.42  335.65  261.24  330.32    sa
+% Arc:   103  166
+/ArrowA     1.00   88.90    1.00 Black Solid   259.85  323.24  258.37  312.09  258.23  304.87  261.24  330.32     a
+% Arc:   104    9
+/ArrowA     1.00   49.14    1.00 Black Solid   226.70  263.69  286.63  332.99    sa
+% Arc:   104   40
+/ArrowA     1.00   76.06    1.00 Black Solid   275.99  290.10  286.63  332.99    sa
+% Arc:   106   74
+/ArrowA     1.00  128.97    1.00 Black Solid   120.03  289.16   94.18  321.11    sa
+% Arc:   108    9
+/ArrowA     1.00  287.58    1.00 Black Solid   223.33  247.22  242.19  187.71    sa
+% Arc:   108   10
+/ArrowA     1.00  154.57    1.00 Black Solid   257.59  180.39  242.19  187.71    sa
+% Arc:   108   42
+/ArrowA     1.00  200.27    1.00 Black Solid   246.86  188.56  253.02  189.95  257.47  191.60  242.19  187.71     a
+% Arc:   108   82
+/ArrowA     1.00  324.95    1.00 Black Solid   200.66  216.84  242.19  187.71    sa
+% Arc:   108  136
+/ArrowA     1.00  294.17    1.00 Black Solid   230.42  213.92  242.19  187.71    sa
+% Arc:   108  141
+/ArrowA     1.00  273.55    1.00 Black Solid   240.11  221.23  242.19  187.71    sa
+% Arc:   108  202
+/ArrowA     1.00  133.61    1.00 Black Solid   252.46  176.94  242.19  187.71    sa
+% Arc:   109   33
+/ArrowA     1.00  246.25    1.00 Black Solid   273.28  261.26  288.99  289.31  296.10  305.45  263.48  246.60     a
+% Arc:   109   38
+/ArrowA     1.00  298.42    1.00 Black Solid   239.91  290.15  263.48  246.60    sa
+% Arc:   109   40
+/ArrowA     1.00  258.49    1.00 Black Solid   266.16  253.39  269.68  264.27  271.14  271.43  263.48  246.60     a
+% Arc:   109  110
+/ArrowA     1.00  320.47    1.00 Black Solid   208.05  292.34  263.48  246.60    sa
+% Arc:   109  166
+/ArrowA     1.00  277.01    1.00 Black Solid   258.68  285.68  263.48  246.60    sa
+% Arc:   109  171
+/ArrowA     1.00  355.55    1.00 Black Solid   188.24  252.45  263.48  246.60    sa
+% Arc:   109  186
+/ArrowA     1.00  170.55    1.00 Black Solid   286.62  242.75  263.48  246.60    sa
+% Arc:   109  189
+/ArrowA     1.00   36.68    1.00 Black Solid   250.76  240.20  229.05  227.14  217.63  218.63  263.48  246.60     a
+% Arc:   110  100
+/ArrowA     1.00  235.50    1.00 Black Solid   210.94  309.00  227.86  329.08  236.18  341.19  200.64  298.52     a
+% Arc:   110  107
+/ArrowA     1.00   78.51    1.00 Black Solid   190.18  247.02  200.64  298.52    sa
+% Arc:   110  129
+/ArrowA     1.00  251.07    1.00 Black Solid   208.41  312.58  220.44  338.98  225.65  354.18  200.64  298.52     a
+% Arc:   110  146
+/ArrowA     1.00   57.50    1.00 Black Solid   192.09  289.19  178.38  271.77  171.58  261.10  200.64  298.52     a
+% Arc:   110  159
+/ArrowA     1.00  294.02    1.00 Black Solid   185.29  332.97  200.64  298.52    sa
+% Arc:   110  191
+/ArrowA     1.00  204.85    1.00 Black Solid   202.48  299.00  203.12  298.93  204.84  299.73  200.64  298.52     a
+% Arc:   111   46
+/ArrowA     1.00  313.38    1.00 Black Solid   209.42  340.34  239.08  308.94    sa
+% Arc:   111   56
+/ArrowA     1.00   84.77    1.00 Black Solid   236.34  298.89  232.93  281.55  231.98  271.17  239.08  308.94     a
+% Arc:   111   64
+/ArrowA     1.00  124.45    1.00 Black Solid   249.90  293.17  239.08  308.94    sa
+% Arc:   111   75
+/ArrowA     1.00  252.41    1.00 Black Solid   243.62  317.63  250.20  332.70  253.16  342.04  239.08  308.94     a
+% Arc:   111   97
+/ArrowA     1.00  312.48    1.00 Black Solid   215.05  335.19  239.08  308.94    sa
+% Arc:   111  100
+/ArrowA     1.00  270.69    1.00 Black Solid   240.44  317.24  241.75  330.81  241.64  339.21  239.08  308.94     a
+% Arc:   111  105
+/ArrowA     1.00  330.60    1.00 Black Solid   213.41  323.40  239.08  308.94    sa
+% Arc:   111  116
+/ArrowA     1.00  292.35    1.00 Black Solid   237.80  314.80  235.44  323.30  233.16  328.85  239.08  308.94     a
+% Arc:   111  159
+/ArrowA     1.00  330.40    1.00 Black Solid   189.73  336.98  239.08  308.94    sa
+% Arc:   111  206
+/ArrowA     1.00  341.79    1.00 Black Solid   177.00  329.36  239.08  308.94    sa
+% Arc:   113   39
+/ArrowA     1.00  219.84    1.00 Black Solid   202.00  227.35  178.28  207.56    sa
+% Arc:   113  175
+/ArrowA     1.00  187.43    1.00 Black Solid   188.00  207.12  204.29  207.53  213.94  208.79  178.28  207.56     a
+% Arc:   113  182
+/ArrowA     1.00  144.56    1.00 Black Solid   188.00  197.69  206.52  181.53  217.81  173.50  178.28  207.56     a
+% Arc:   113  192
+/ArrowA     1.00  161.18    1.00 Black Solid   189.15  201.58  208.84  192.58  220.58  188.58  178.28  207.56     a
+% Arc:   113  204
+/ArrowA     1.00  201.21    1.00 Black Solid   201.92  216.73  178.28  207.56    sa
+% Arc:   114    9
+/ArrowA     1.00  139.30    1.00 Black Solid   213.08  262.72  169.51  300.19    sa
+% Arc:   114   13
+/ArrowA     1.00   97.87    1.00 Black Solid   168.85  282.46  170.19  250.11  172.62  232.53  169.51  300.19     a
+% Arc:   114   57
+/ArrowA     1.00  220.58    1.00 Black Solid   172.73  302.95  169.51  300.19    sa
+% Arc:   114   74
+/ArrowA     1.00   23.13    1.00 Black Solid   134.98  285.44  169.51  300.19    sa
+% Arc:   114   79
+/ArrowA     1.00  116.75    1.00 Black Solid   171.65  293.09  175.70  282.18  179.03  275.56  169.51  300.19     a
+% Arc:   114  146
+/ArrowA     1.00   90.52    1.00 Black Solid   167.84  290.18  166.22  273.10  166.31  262.95  169.51  300.19     a
+% Arc:   114  151
+/ArrowA     1.00  215.98    1.00 Black Solid   247.32  356.68  169.51  300.19    sa
+% Arc:   114  203
+/ArrowA     1.00   22.72    1.00 Black Solid   165.91  299.38  161.84  298.38  158.44  296.95  169.51  300.19     a
+% Arc:   115   82
+/ArrowA     1.00  309.04    1.00 Black Solid   198.83  214.88  230.16  176.25    sa
+% Arc:   115   90
+/ArrowA     1.00  176.79    1.00 Black Solid   284.60  173.20  230.16  176.25    sa
+% Arc:   115   98
+/ArrowA     1.00  237.82    1.00 Black Solid   234.63  181.19  240.98  189.09  244.52  194.73  230.16  176.25     a
+% Arc:   115  155
+/ArrowA     1.00  314.14    1.00 Black Solid   214.39  192.50  230.16  176.25    sa
+% Arc:   116   32
+/ArrowA     1.00  113.61    1.00 Black Solid   230.83  334.75  231.65  331.43  232.98  328.39  230.05  337.97     a
+% Arc:   116   46
+/ArrowA     1.00  340.93    1.00 Black Solid   211.94  344.24  230.05  337.97    sa
+% Arc:   116   64
+/ArrowA     1.00  115.65    1.00 Black Solid   251.20  293.93  230.05  337.97    sa
+% Arc:   116   67
+/ArrowA     1.00  179.47    1.00 Black Solid   268.68  337.62  230.05  337.97    sa
+% Arc:   116   95
+/ArrowA     1.00  200.51    1.00 Black Solid   250.98  345.80  230.05  337.97    sa
+% Arc:   116  105
+/ArrowA     1.00   21.65    1.00 Black Solid   213.98  331.59  230.05  337.97    sa
+% Arc:   116  111
+/ArrowA     1.00  112.35    1.00 Black Solid   231.33  332.11  233.69  323.62  235.97  318.07  230.05  337.97     a
+% Arc:   116  158
+/ArrowA     1.00   44.11    1.00 Black Solid   145.37  255.89  230.05  337.97    sa
+% Arc:   116  176
+/ArrowA     1.00  338.86    1.00 Black Solid   200.14  349.54  230.05  337.97    sa
+% Arc:   117   40
+/ArrowA     1.00  230.41    1.00 Black Solid   267.47  273.33  249.99  252.18    sa
+% Arc:   117   58
+/ArrowA     1.00   19.70    1.00 Black Solid   227.68  248.37  186.78  237.93  165.47  230.30  249.99  252.18     a
+% Arc:   117  105
+/ArrowA     1.00  300.63    1.00 Black Solid   209.93  319.82  249.99  252.18    sa
+% Arc:   117  111
+/ArrowA     1.00  280.86    1.00 Black Solid   240.91  299.47  249.99  252.18    sa
+% Arc:   117  118
+/ArrowA     1.00  153.58    1.00 Black Solid   318.91  217.93  249.99  252.18    sa
+% Arc:   117  155
+/ArrowA     1.00   51.30    1.00 Black Solid   213.74  206.94  249.99  252.18    sa
+% Arc:   117  156
+/ArrowA     1.00  181.42    1.00 Black Solid   253.76  252.28  249.99  252.18    sa
+% Arc:   117  184
+/ArrowA     1.00   73.68    1.00 Black Solid   240.25  218.91  249.99  252.18    sa
+% Arc:   118   19
+/ArrowA     1.00   46.33    1.00 Black Solid   320.23  208.28  308.73  198.54  302.44  191.95  327.58  213.68     a
+% Arc:   118   42
+/ArrowA     1.00   17.55    1.00 Black Solid   275.89  197.34  327.58  213.68    sa
+% Arc:   118   73
+/ArrowA     1.00   94.64    1.00 Black Solid   329.89  185.27  327.58  213.68    sa
+% Arc:   118   93
+/ArrowA     1.00  297.52    1.00 Black Solid   323.09  227.90  313.13  252.67  306.24  265.90  327.58  213.68     a
+% Arc:   118  133
+/ArrowA     1.00   83.43    1.00 Black Solid   325.15  205.52  322.10  192.02  321.12  183.57  327.58  213.68     a
+% Arc:   118  149
+/ArrowA     1.00   92.30    1.00 Black Solid   329.96  154.25  327.58  213.68    sa
+% Arc:   119    6
+/ArrowA     1.00  290.46    1.00 Black Solid   262.51  263.03  274.84  230.00    sa
+% Arc:   119   56
+/ArrowA     1.00  324.51    1.00 Black Solid   238.39  255.98  274.84  230.00    sa
+% Arc:   119   69
+/ArrowA     1.00  281.06    1.00 Black Solid   274.76  234.12  274.51  239.14  273.72  243.18  274.84  230.00     a
+% Arc:   119  112
+/ArrowA     1.00  313.57    1.00 Black Solid   228.06  279.18  274.84  230.00    sa
+% Arc:   119  134
+/ArrowA     1.00  234.97    1.00 Black Solid   285.06  240.22  301.85  259.77  310.15  271.60  274.84  230.00     a
+% Arc:   119  136
+/ArrowA     1.00    8.49    1.00 Black Solid   236.03  224.21  274.84  230.00    sa
+% Arc:   119  165
+/ArrowA     1.00   22.02    1.00 Black Solid   223.60  209.29  274.84  230.00    sa
+% Arc:   120  142
+/ArrowA     1.00  254.90    1.00 Black Solid   284.46  255.90  292.62  277.38  296.02  289.98  278.92  244.08     a
+% Arc:   120  145
+/ArrowA     1.00   33.71    1.00 Black Solid   273.94  241.90  267.08  238.46  262.56  235.44  278.92  244.08     a
+% Arc:   120  165
+/ArrowA     1.00   35.85    1.00 Black Solid   263.51  236.62  236.65  220.90  222.77  210.87  278.92  244.08     a
+% Arc:   121   77
+/ArrowA     1.00  105.37    1.00 Black Solid   222.70  364.14  225.65  346.44  228.45  336.27  221.71  374.64     a
+% Arc:   121  111
+/ArrowA     1.00  104.79    1.00 Black Solid   236.59  318.27  221.71  374.64    sa
+% Arc:   121  193
+/ArrowA     1.00   62.93    1.00 Black Solid   188.15  308.96  221.71  374.64    sa
+% Arc:   122   79
+/ArrowA     1.00  235.99    1.00 Black Solid   177.50  258.72  164.44  239.36    sa
+% Arc:   122  114
+/ArrowA     1.00  265.26    1.00 Black Solid   168.68  290.58  164.44  239.36    sa
+% Arc:   122  195
+/ArrowA     1.00  199.53    1.00 Black Solid   204.87  253.71  164.44  239.36    sa
+% Arc:   122  203
+/ArrowA     1.00  290.45    1.00 Black Solid   162.17  251.66  156.62  272.81  152.25  284.52  164.44  239.36     a
+% Arc:   123   15
+/ArrowA     1.00  145.55    1.00 Black Solid   136.70  280.97  107.12  301.26    sa
+% Arc:   123   48
+/ArrowA     1.00  152.87    1.00 Black Solid   157.11  275.64  107.12  301.26    sa
+% Arc:   123  152
+/ArrowA     1.00  191.54    1.00 Black Solid   113.98  301.44  124.48  302.36  131.21  303.73  107.12  301.26     a
+% Arc:   123  168
+/ArrowA     1.00  185.51    1.00 Black Solid   153.65  305.75  107.12  301.26    sa
+% Arc:   123  170
+/ArrowA     1.00  236.44    1.00 Black Solid   112.44  306.85  120.30  316.25  124.56  322.68  107.12  301.26     a
+% Arc:   124   25
+/ArrowA     1.00  129.84    1.00 Black Solid   229.75  260.17  211.64  281.87    sa
+% Arc:   124   27
+/ArrowA     1.00  155.83    1.00 Black Solid   275.09  253.39  211.64  281.87    sa
+% Arc:   124   63
+/ArrowA     1.00   38.54    1.00 Black Solid   196.85  273.83  171.22  257.18  158.05  246.68  211.64  281.87     a
+% Arc:   124   80
+/ArrowA     1.00  189.63    1.00 Black Solid   278.86  293.28  211.64  281.87    sa
+% Arc:   124  159
+/ArrowA     1.00  296.79    1.00 Black Solid   185.73  333.18  211.64  281.87    sa
+% Arc:   124  160
+/ArrowA     1.00    8.28    1.00 Black Solid   203.19  280.64  211.64  281.87    sa
+% Arc:   124  171
+/ArrowA     1.00   46.02    1.00 Black Solid   204.08  276.38  192.19  266.41  185.70  259.69  211.64  281.87     a
+% Arc:   124  175
+/ArrowA     1.00   99.38    1.00 Black Solid   222.03  218.96  211.64  281.87    sa
+% Arc:   124  207
+/ArrowA     1.00   22.99    1.00 Black Solid   193.81  277.76  161.87  267.68  145.03  260.54  211.64  281.87     a
+% Arc:   125   83
+/ArrowA     1.00  190.84    1.00 Black Solid   204.93  198.40  237.54  201.46  255.15  204.83  187.01  198.14     a
+% Arc:   125   87
+/ArrowA     1.00  198.38    1.00 Black Solid   196.66  199.56  212.64  203.07  221.91  206.15  187.01  198.14     a
+% Arc:   125  113
+/ArrowA     1.00  312.56    1.00 Black Solid   184.85  200.49  187.01  198.14    sa
+% Arc:   125  161
+/ArrowA     1.00  273.30    1.00 Black Solid   182.14  282.46  187.01  198.14    sa
+% Arc:   125  175
+/ArrowA     1.00  197.21    1.00 Black Solid   214.34  206.60  187.01  198.14    sa
+% Arc:   125  182
+/ArrowA     1.00  141.29    1.00 Black Solid   217.78  173.48  187.01  198.14    sa
+% Arc:   125  192
+/ArrowA     1.00  162.68    1.00 Black Solid   220.28  187.76  187.01  198.14    sa
+% Arc:   126   98
+/ArrowA     1.00  358.17    1.00 Black Solid   259.75  202.26  323.78  200.22    sa
+% Arc:   126  119
+/ArrowA     1.00  328.64    1.00 Black Solid   283.10  225.02  323.78  200.22    sa
+% Arc:   128   25
+/ArrowA     1.00   59.69    1.00 Black Solid   240.78  261.12  278.15  325.04    sa
+% Arc:   128   43
+/ArrowA     1.00  347.08    1.00 Black Solid   229.36  336.23  278.15  325.04    sa
+% Arc:   128  154
+/ArrowA     1.00  106.74    1.00 Black Solid   294.20  271.67  278.15  325.04    sa
+% Arc:   128  196
+/ArrowA     1.00   83.72    1.00 Black Solid   273.74  284.94  278.15  325.04    sa
+% Arc:   129   32
+/ArrowA     1.00  104.03    1.00 Black Solid   229.97  353.64  232.17  338.00  234.47  328.80  229.31  363.10     a
+% Arc:   129   46
+/ArrowA     1.00   30.60    1.00 Black Solid   211.10  352.33  229.31  363.10    sa
+% Arc:   129   77
+/ArrowA     1.00   91.70    1.00 Black Solid   230.10  336.48  229.31  363.10    sa
+% Arc:   129   95
+/ArrowA     1.00  155.45    1.00 Black Solid   251.23  353.08  229.31  363.10    sa
+% Arc:   129  100
+/ArrowA     1.00  131.70    1.00 Black Solid   235.61  356.03  229.31  363.10    sa
+% Arc:   129  110
+/ArrowA     1.00   71.07    1.00 Black Solid   221.54  349.04  209.51  322.63  204.30  307.44  229.31  363.10     a
+% Arc:   129  111
+/ArrowA     1.00  100.26    1.00 Black Solid   237.39  318.44  229.31  363.10    sa
+% Arc:   129  176
+/ArrowA     1.00   14.77    1.00 Black Solid   200.46  355.49  229.31  363.10    sa
+% Arc:   130   87
+/ArrowA     1.00  315.71    1.00 Black Solid   238.16  201.90  292.41  148.98    sa
+% Arc:   130  184
+/ArrowA     1.00  312.12    1.00 Black Solid   244.03  202.47  292.41  148.98    sa
+% Arc:   131   39
+/ArrowA     1.00  230.16    1.00 Black Solid   203.20  226.14  173.30  190.30    sa
+% Arc:   131   83
+/ArrowA     1.00  194.80    1.00 Black Solid   194.81  192.11  234.39  198.65  255.26  204.17  173.30  190.30     a
+% Arc:   131  115
+/ArrowA     1.00  166.14    1.00 Black Solid   220.79  178.58  173.30  190.30    sa
+% Arc:   132   19
+/ArrowA     1.00  295.41    1.00 Black Solid   307.88  153.91  302.87  168.19  298.95  176.45  310.31  145.09     a
+% Arc:   132  140
+/ArrowA     1.00  273.46    1.00 Black Solid   307.08  198.63  310.31  145.09    sa
+% Arc:   132  162
+/ArrowA     1.00  303.26    1.00 Black Solid   302.89  162.36  286.80  192.89  276.48  208.62  310.31  145.09     a
+% Arc:   133    8
+/ArrowA     1.00   21.80    1.00 Black Solid   276.09  156.68  319.53  174.05    sa
+% Arc:   133   10
+/ArrowA     1.00  357.66    1.00 Black Solid   275.92  175.84  319.53  174.05    sa
+% Arc:   133   19
+/ArrowA     1.00  334.81    1.00 Black Solid   304.10  181.31  319.53  174.05    sa
+% Arc:   133   42
+/ArrowA     1.00  338.95    1.00 Black Solid   275.71  190.92  319.53  174.05    sa
+% Arc:   133  101
+/ArrowA     1.00  323.94    1.00 Black Solid   295.01  191.91  319.53  174.05    sa
+% Arc:   133  118
+/ArrowA     1.00  263.43    1.00 Black Solid   321.96  182.21  325.01  195.72  325.98  204.17  319.53  174.05     a
+% Arc:   133  140
+/ArrowA     1.00  290.74    1.00 Black Solid   309.99  199.25  319.53  174.05    sa
+% Arc:   133  174
+/ArrowA     1.00  253.38    1.00 Black Solid   338.74  238.39  319.53  174.05    sa
+% Arc:   134   22
+/ArrowA     1.00  268.21    1.00 Black Solid   316.93  283.01  317.76  287.59  317.89  291.52  316.13  279.16     a
+% Arc:   134   25
+/ArrowA     1.00   18.24    1.00 Black Solid   245.12  255.77  316.13  279.16    sa
+% Arc:   134   35
+/ArrowA     1.00  329.50    1.00 Black Solid   272.87  304.65  316.13  279.16    sa
+% Arc:   134   64
+/ArrowA     1.00  359.31    1.00 Black Solid   302.71  281.70  278.68  284.37  265.03  284.54  316.13  279.16     a
+% Arc:   134   69
+/ArrowA     1.00   36.19    1.00 Black Solid   306.11  274.23  289.55  264.54  280.54  257.95  316.13  279.16     a
+% Arc:   134  119
+/ArrowA     1.00   54.97    1.00 Black Solid   305.90  268.95  289.11  249.40  280.82  237.57  316.13  279.16     a
+% Arc:   135   25
+/ArrowA     1.00  156.43    1.00 Black Solid   227.12  256.68  194.54  270.89    sa
+% Arc:   135   32
+/ArrowA     1.00  229.29    1.00 Black Solid   229.94  312.03  194.54  270.89    sa
+% Arc:   135   46
+/ArrowA     1.00  263.81    1.00 Black Solid   201.80  337.78  194.54  270.89    sa
+% Arc:   135   97
+/ArrowA     1.00  258.88    1.00 Black Solid   206.72  332.87  194.54  270.89    sa
+% Arc:   135  105
+/ArrowA     1.00  259.61    1.00 Black Solid   203.28  318.60  194.54  270.89    sa
+% Arc:   135  111
+/ArrowA     1.00  220.45    1.00 Black Solid   231.78  302.64  194.54  270.89    sa
+% Arc:   135  158
+/ArrowA     1.00   21.17    1.00 Black Solid   147.44  252.65  194.54  270.89    sa
+% Arc:   137   44
+/ArrowA     1.00   48.71    1.00 Black Solid   344.48  190.85  343.53  190.34  342.12  188.73  346.14  192.18     a
+% Arc:   137  167
+/ArrowA     1.00   81.25    1.00 Black Solid   343.42  184.18  339.88  170.92  338.60  162.56  346.14  192.18     a
+% Arc:   137  186
+/ArrowA     1.00  315.51    1.00 Black Solid   303.07  234.49  346.14  192.18    sa
+% Arc:   139    1
+/ArrowA     1.00   57.96    1.00 Black Solid    97.99  111.55  176.12  236.36    sa
+% Arc:   139   58
+/ArrowA     1.00   28.88    1.00 Black Solid   172.49  235.12  168.29  233.57  164.92  231.72  176.12  236.36     a
+% Arc:   139   65
+/ArrowA     1.00  203.57    1.00 Black Solid   235.35  262.21  176.12  236.36    sa
+% Arc:   139   72
+/ArrowA     1.00  170.52    1.00 Black Solid   242.80  225.23  176.12  236.36    sa
+% Arc:   139   84
+/ArrowA     1.00  269.18    1.00 Black Solid   180.01  256.71  184.18  294.82  184.48  315.53  176.12  236.36     a
+% Arc:   139  193
+/ArrowA     1.00  268.20    1.00 Black Solid   179.08  250.57  182.43  276.25  182.88  290.76  176.12  236.36     a
+% Arc:   140   10
+/ArrowA     1.00   38.47    1.00 Black Solid   273.79  182.24  306.54  208.26    sa
+% Arc:   140   42
+/ArrowA     1.00   24.25    1.00 Black Solid   297.87  206.06  283.88  201.47  275.72  197.80  306.54  208.26     a
+% Arc:   140   80
+/ArrowA     1.00  281.83    1.00 Black Solid   290.36  285.49  306.54  208.26    sa
+% Arc:   140  101
+/ArrowA     1.00   28.86    1.00 Black Solid   295.65  202.26  306.54  208.26    sa
+% Arc:   140  118
+/ArrowA     1.00  194.63    1.00 Black Solid   318.22  211.31  306.54  208.26    sa
+% Arc:   141   29
+/ArrowA     1.00  352.30    1.00 Black Solid   237.39  231.57  236.13  232.14  233.86  232.45  239.57  230.87     a
+% Arc:   141   53
+/ArrowA     1.00  239.00    1.00 Black Solid   244.63  236.68  252.04  246.41  256.01  253.01  239.57  230.87     a
+% Arc:   141   61
+/ArrowA     1.00   48.56    1.00 Black Solid   205.33  192.09  239.57  230.87    sa
+% Arc:   141   82
+/ArrowA     1.00   10.33    1.00 Black Solid   202.26  224.07  239.57  230.87    sa
+% Arc:   141  150
+/ArrowA     1.00  164.06    1.00 Black Solid   255.95  222.90  286.98  210.73  304.50  205.73  239.57  230.87     a
+% Arc:   141  160
+/ArrowA     1.00  313.55    1.00 Black Solid   200.24  272.25  239.57  230.87    sa
+% Arc:   141  163
+/ArrowA     1.00  221.49    1.00 Black Solid   292.21  277.42  239.57  230.87    sa
+% Arc:   141  166
+/ArrowA     1.00  254.49    1.00 Black Solid   254.87  285.97  239.57  230.87    sa
+% Arc:   141  195
+/ArrowA     1.00  314.55    1.00 Black Solid   220.68  250.06  239.57  230.87    sa
+% Arc:   142   43
+/ArrowA     1.00  333.57    1.00 Black Solid   228.62  334.14  299.05  299.13    sa
+% Arc:   142   67
+/ArrowA     1.00  298.45    1.00 Black Solid   282.89  328.97  299.05  299.13    sa
+% Arc:   142  120
+/ArrowA     1.00   74.90    1.00 Black Solid   293.52  287.31  285.35  265.84  281.95  253.23  299.05  299.13     a
+% Arc:   142  151
+/ArrowA     1.00  309.78    1.00 Black Solid   290.29  314.45  272.17  341.05  260.88  354.61  299.05  299.13     a
+% Arc:   142  163
+/ArrowA     1.00   96.51    1.00 Black Solid   298.92  296.92  298.67  295.69  298.92  293.49  299.05  299.13     a
+% Arc:   142  166
+/ArrowA     1.00    5.39    1.00 Black Solid   267.11  296.12  299.05  299.13    sa
+% Arc:   142  188
+/ArrowA     1.00  231.46    1.00 Black Solid   305.65  304.96  315.80  315.23  321.29  322.12  299.05  299.13     a
+% Arc:   142  200
+/ArrowA     1.00  179.45    1.00 Black Solid   331.43  298.82  299.05  299.13    sa
+% Arc:   143    1
+/ArrowA     1.00   59.34    1.00 Black Solid    97.83  111.65  151.45  202.10    sa
+% Arc:   143   39
+/ArrowA     1.00  208.53    1.00 Black Solid   200.89  228.98  151.45  202.10    sa
+% Arc:   143   72
+/ArrowA     1.00  197.02    1.00 Black Solid   175.44  205.06  219.82  214.22  242.94  221.30  151.45  202.10     a
+% Arc:   143   86
+/ArrowA     1.00  246.64    1.00 Black Solid   177.41  262.21  151.45  202.10    sa
+% Arc:   143  182
+/ArrowA     1.00  159.82    1.00 Black Solid   167.69  192.66  198.79  177.72  216.44  171.24  151.45  202.10     a
+% Arc:   145   82
+/ArrowA     1.00    7.51    1.00 Black Solid   202.32  223.69  254.26  230.54    sa
+% Arc:   145  120
+/ArrowA     1.00  213.71    1.00 Black Solid   259.23  232.72  266.10  236.16  270.62  239.17  254.26  230.54     a
+% Arc:   145  184
+/ArrowA     1.00   51.51    1.00 Black Solid   243.62  217.16  254.26  230.54    sa
+% Arc:   146   29
+/ArrowA     1.00  161.91    1.00 Black Solid   215.20  237.20  165.89  253.31    sa
+% Arc:   146   61
+/ArrowA     1.00  115.74    1.00 Black Solid   194.68  193.58  165.89  253.31    sa
+% Arc:   146   79
+/ArrowA     1.00  223.36    1.00 Black Solid   169.08  255.41  172.72  257.93  175.49  260.55  165.89  253.31     a
+% Arc:   146  110
+/ArrowA     1.00  237.50    1.00 Black Solid   174.44  262.64  188.16  280.06  194.96  290.73  165.89  253.31     a
+% Arc:   146  114
+/ArrowA     1.00  270.52    1.00 Black Solid   167.56  263.33  169.18  280.40  169.09  290.56  165.89  253.31     a
+% Arc:   146  158
+/ArrowA     1.00    8.42    1.00 Black Solid   147.97  250.66  165.89  253.31    sa
+% Arc:   146  165
+/ArrowA     1.00  135.63    1.00 Black Solid   207.72  212.39  165.89  253.31    sa
+% Arc:   147    1
+/ArrowA     1.00   76.49    1.00 Black Solid    95.18  112.74  126.36  242.54    sa
+% Arc:   147   20
+/ArrowA     1.00  248.50    1.00 Black Solid   152.64  309.27  126.36  242.54    sa
+% Arc:   147   66
+/ArrowA     1.00  334.57    1.00 Black Solid    97.02  256.49  126.36  242.54    sa
+% Arc:   147  153
+/ArrowA     1.00  212.47    1.00 Black Solid   221.45  303.06  126.36  242.54    sa
+% Arc:   147  160
+/ArrowA     1.00  208.61    1.00 Black Solid   185.18  274.62  126.36  242.54    sa
+% Arc:   147  173
+/ArrowA     1.00  254.37    1.00 Black Solid   131.07  259.39  126.36  242.54    sa
+% Arc:   147  187
+/ArrowA     1.00  190.50    1.00 Black Solid   179.72  252.43  126.36  242.54    sa
+% Arc:   147  207
+/ArrowA     1.00  236.97    1.00 Black Solid   130.69  249.20  126.36  242.54    sa
+% Arc:   148    8
+/ArrowA     1.00  352.42    1.00 Black Solid   276.70  151.75  317.04  146.39    sa
+% Arc:   148   19
+/ArrowA     1.00  299.07    1.00 Black Solid   300.05  176.96  317.04  146.39    sa
+% Arc:   148   44
+/ArrowA     1.00  247.60    1.00 Black Solid   321.53  153.46  328.04  165.39  331.23  173.14  317.04  146.39     a
+% Arc:   148   85
+/ArrowA     1.00  303.51    1.00 Black Solid   282.49  198.56  317.04  146.39    sa
+% Arc:   148   90
+/ArrowA     1.00  310.92    1.00 Black Solid   300.56  165.40  317.04  146.39    sa
+% Arc:   148  164
+/ArrowA     1.00  277.01    1.00 Black Solid   313.09  178.52  317.04  146.39    sa
+% Arc:   148  167
+/ArrowA     1.00  204.14    1.00 Black Solid   320.50  147.26  324.29  148.27  327.54  149.73  317.04  146.39     a
+% Arc:   149   10
+/ArrowA     1.00  338.72    1.00 Black Solid   316.43  153.04  290.20  166.31  275.05  172.21  330.32  144.61     a
+% Arc:   150   53
+/ArrowA     1.00  316.73    1.00 Black Solid   302.85  216.95  281.18  241.67  268.09  253.99  313.60  202.54     a
+% Arc:   150  141
+/ArrowA     1.00  344.06    1.00 Black Solid   297.22  210.51  266.19  222.68  248.67  227.68  313.60  202.54     a
+% Arc:   151  142
+/ArrowA     1.00  129.78    1.00 Black Solid   263.89  347.03  282.01  320.43  293.30  306.87  255.13  362.35     a
+% Arc:   151  188
+/ArrowA     1.00  155.47    1.00 Black Solid   318.96  333.22  255.13  362.35    sa
+% Arc:   151  191
+/ArrowA     1.00   60.02    1.00 Black Solid   244.58  349.76  227.30  325.57  219.10  311.34  255.13  362.35     a
+% Arc:   152   15
+/ArrowA     1.00  102.56    1.00 Black Solid   141.01  299.28  141.86  290.73  143.14  284.98  140.74  305.16     a
+% Arc:   152  123
+/ArrowA     1.00   11.54    1.00 Black Solid   133.88  304.98  123.38  304.06  116.66  302.69  140.74  305.16     a
+% Arc:   152  168
+/ArrowA     1.00  183.56    1.00 Black Solid   153.64  305.97  140.74  305.16    sa
+% Arc:   152  170
+/ArrowA     1.00  297.60    1.00 Black Solid   139.16  310.15  136.63  316.98  134.20  321.62  140.74  305.16     a
+% Arc:   154   22
+/ArrowA     1.00  245.58    1.00 Black Solid   302.38  270.27  310.40  283.92  314.32  292.56  297.01  262.44     a
+% Arc:   154   25
+/ArrowA     1.00   14.00    1.00 Black Solid   283.19  261.47  258.86  257.91  245.42  254.56  297.01  262.44     a
+% Arc:   154   35
+/ArrowA     1.00  304.45    1.00 Black Solid   270.09  301.67  297.01  262.44    sa
+% Arc:   154   64
+/ArrowA     1.00  336.31    1.00 Black Solid   288.47  268.13  273.38  276.71  263.99  280.84  297.01  262.44     a
+% Arc:   154  119
+/ArrowA     1.00   55.57    1.00 Black Solid   280.25  237.99  297.01  262.44    sa
+% Arc:   154  134
+/ArrowA     1.00  221.23    1.00 Black Solid   308.85  272.82  297.01  262.44    sa
+% Arc:   154  138
+/ArrowA     1.00  304.50    1.00 Black Solid   288.74  274.48  297.01  262.44    sa
+% Arc:   154  184
+/ArrowA     1.00   46.58    1.00 Black Solid   282.33  251.55  257.12  229.56  244.56  216.28  297.01  262.44     a
+% Arc:   154  196
+/ArrowA     1.00  337.02    1.00 Black Solid   292.58  265.31  286.22  269.01  281.36  271.08  297.01  262.44     a
+% Arc:   155   29
+/ArrowA     1.00  249.42    1.00 Black Solid   211.77  206.36  217.60  217.89  220.43  225.42  207.68  199.43     a
+% Arc:   155   31
+/ArrowA     1.00  155.57    1.00 Black Solid   238.14  185.60  207.68  199.43    sa
+% Arc:   155   39
+/ArrowA     1.00  267.14    1.00 Black Solid   208.90  223.90  207.68  199.43    sa
+% Arc:   155   61
+/ArrowA     1.00   58.77    1.00 Black Solid   203.88  193.17  207.68  199.43    sa
+% Arc:   155   82
+/ArrowA     1.00  303.05    1.00 Black Solid   198.02  214.29  207.68  199.43    sa
+% Arc:   155   98
+/ArrowA     1.00  189.30    1.00 Black Solid   216.72  199.32  231.60  200.16  240.51  201.62  207.68  199.43     a
+% Arc:   155  113
+/ArrowA     1.00  344.43    1.00 Black Solid   187.60  205.03  207.68  199.43    sa
+% Arc:   155  141
+/ArrowA     1.00  224.52    1.00 Black Solid   232.73  224.07  207.68  199.43    sa
+% Arc:   155  175
+/ArrowA     1.00  212.32    1.00 Black Solid   215.39  204.31  207.68  199.43    sa
+% Arc:   156   77
+/ArrowA     1.00  293.92    1.00 Black Solid   234.34  318.02  263.41  252.47    sa
+% Arc:   156  107
+/ArrowA     1.00   11.22    1.00 Black Solid   197.67  239.43  263.41  252.47    sa
+% Arc:   156  160
+/ArrowA     1.00  338.98    1.00 Black Solid   202.64  275.82  263.41  252.47    sa
+% Arc:   156  164
+/ArrowA     1.00  127.00    1.00 Black Solid   306.10  195.81  263.41  252.47    sa
+% Arc:   156  185
+/ArrowA     1.00  105.22    1.00 Black Solid   264.67  238.69  268.75  214.49  272.38  201.13  263.41  252.47     a
+% Arc:   156  195
+/ArrowA     1.00  354.76    1.00 Black Solid   223.56  256.13  263.41  252.47    sa
+% Arc:   157   46
+/ArrowA     1.00  353.25    1.00 Black Solid   212.40  346.22  289.39  337.10    sa
+% Arc:   157  136
+/ArrowA     1.00   61.20    1.00 Black Solid   231.16  231.18  289.39  337.10    sa
+% Arc:   158  122
+/ArrowA     1.00  159.40    1.00 Black Solid   155.42  242.80  138.44  249.18    sa
+% Arc:   160  187
+/ArrowA     1.00   80.04    1.00 Black Solid   190.89  263.64  193.63  279.28    sa
+% Arc:   161   14
+/ArrowA     1.00  309.04    1.00 Black Solid   134.09  350.70  181.61  292.10    sa
+% Arc:   161   32
+/ArrowA     1.00  211.54    1.00 Black Solid   194.32  297.12  216.09  307.67  227.74  314.82  181.61  292.10     a
+% Arc:   161   38
+/ArrowA     1.00  186.96    1.00 Black Solid   225.78  297.49  181.61  292.10    sa
+% Arc:   161   82
+/ArrowA     1.00   99.09    1.00 Black Solid   191.25  231.91  181.61  292.10    sa
+% Arc:   161  111
+/ArrowA     1.00  196.38    1.00 Black Solid   229.81  306.26  181.61  292.10    sa
+% Arc:   161  176
+/ArrowA     1.00  261.13    1.00 Black Solid   189.63  343.47  181.61  292.10    sa
+% Arc:   162    7
+/ArrowA     1.00  224.56    1.00 Black Solid   298.98  243.85  271.70  216.98    sa
+% Arc:   162   19
+/ArrowA     1.00  131.81    1.00 Black Solid   276.05  209.96  283.83  199.09  289.34  192.93  271.70  216.98     a
+% Arc:   162  109
+/ArrowA     1.00  285.37    1.00 Black Solid   266.11  237.31  271.70  216.98    sa
+% Arc:   162  132
+/ArrowA     1.00  123.26    1.00 Black Solid   279.12  199.71  295.21  169.18  305.52  153.46  271.70  216.98     a
+% Arc:   162  140
+/ArrowA     1.00  165.94    1.00 Black Solid   297.18  210.60  271.70  216.98    sa
+% Arc:   162  168
+/ArrowA     1.00  320.44    1.00 Black Solid   170.67  300.43  271.70  216.98    sa
+% Arc:   162  189
+/ArrowA     1.00    3.44    1.00 Black Solid   219.24  213.83  271.70  216.98    sa
+% Arc:   163   67
+/ArrowA     1.00  296.51    1.00 Black Solid   295.76  296.13  287.79  317.14  282.08  328.59  299.40  283.86     a
+% Arc:   163   75
+/ArrowA     1.00  302.52    1.00 Black Solid   261.78  342.86  299.40  283.86    sa
+% Arc:   163  120
+/ArrowA     1.00   62.72    1.00 Black Solid   283.31  252.67  299.40  283.86    sa
+% Arc:   163  142
+/ArrowA     1.00  276.51    1.00 Black Solid   299.53  286.07  299.79  287.30  299.53  289.51  299.40  283.86     a
+% Arc:   163  166
+/ArrowA     1.00  349.74    1.00 Black Solid   290.72  287.06  275.99  291.37  266.88  293.02  299.40  283.86     a
+% Arc:   163  188
+/ArrowA     1.00  243.02    1.00 Black Solid   306.49  293.27  317.55  310.44  322.89  320.94  299.40  283.86     a
+% Arc:   164   10
+/ArrowA     1.00   14.56    1.00 Black Solid   275.60  178.67  311.91  188.10    sa
+% Arc:   164   73
+/ArrowA     1.00  151.67    1.00 Black Solid   315.08  185.60  318.99  182.69  322.54  180.77  311.91  188.10     a
+% Arc:   164   85
+/ArrowA     1.00  337.04    1.00 Black Solid   304.99  192.59  293.35  199.09  285.76  202.31  311.91  188.10     a
+% Arc:   164   90
+/ArrowA     1.00   41.11    1.00 Black Solid   301.51  179.02  311.91  188.10    sa
+% Arc:   164  101
+/ArrowA     1.00  339.00    1.00 Black Solid   296.21  194.13  311.91  188.10    sa
+% Arc:   164  132
+/ArrowA     1.00   87.84    1.00 Black Solid   310.66  154.74  311.91  188.10    sa
+% Arc:   164  140
+/ArrowA     1.00  284.86    1.00 Black Solid   309.03  198.94  311.91  188.10    sa
+% Arc:   164  179
+/ArrowA     1.00  304.52    1.00 Black Solid   308.31  195.99  301.57  208.47  296.65  215.62  311.91  188.10     a
+% Arc:   165    1
+/ArrowA     1.00   40.03    1.00 Black Solid   100.27  109.57  214.65  205.67    sa
+% Arc:   165   29
+/ArrowA     1.00  251.23    1.00 Black Solid   221.25  225.08  214.65  205.67    sa
+% Arc:   165   31
+/ArrowA     1.00  143.24    1.00 Black Solid   239.18  187.35  214.65  205.67    sa
+% Arc:   165   64
+/ArrowA     1.00  247.87    1.00 Black Solid   225.69  223.24  243.46  257.31  251.28  276.53  214.65  205.67     a
+% Arc:   165  120
+/ArrowA     1.00  215.85    1.00 Black Solid   230.06  213.13  256.92  228.85  270.80  238.88  214.65  205.67     a
+% Arc:   165  122
+/ArrowA     1.00  326.16    1.00 Black Solid   172.44  233.97  214.65  205.67    sa
+% Arc:   165  127
+/ArrowA     1.00  133.73    1.00 Black Solid   282.92  134.31  214.65  205.67    sa
+% Arc:   165  139
+/ArrowA     1.00  321.53    1.00 Black Solid   183.64  230.31  214.65  205.67    sa
+% Arc:   165  196
+/ArrowA     1.00  235.21    1.00 Black Solid   229.50  220.63  254.72  250.47  266.75  267.78  214.65  205.67     a
+% Arc:   166    5
+/ArrowA     1.00   29.51    1.00 Black Solid   254.30  294.12  250.92  292.89  247.97  291.22  257.50  295.26     a
+% Arc:   166   35
+/ArrowA     1.00  248.51    1.00 Black Solid   258.75  297.30  259.71  298.59  260.59  300.82  257.50  295.26     a
+% Arc:   166   38
+/ArrowA     1.00  356.36    1.00 Black Solid   253.61  296.20  248.92  297.20  244.92  297.46  257.50  295.26     a
+% Arc:   166   64
+/ArrowA     1.00   83.58    1.00 Black Solid   257.23  294.34  257.21  295.69  257.11  294.74  257.50  295.26     a
+% Arc:   166   67
+/ArrowA     1.00  248.70    1.00 Black Solid   262.79  303.95  270.65  319.22  274.35  328.70  257.50  295.26     a
+% Arc:   166   95
+/ArrowA     1.00  267.35    1.00 Black Solid   259.55  339.49  257.50  295.26    sa
+% Arc:   166  103
+/ArrowA     1.00  268.90    1.00 Black Solid   258.89  302.34  260.37  313.49  260.51  320.70  257.50  295.26     a
+% Arc:   166  163
+/ArrowA     1.00  169.74    1.00 Black Solid   266.18  292.05  280.91  287.74  290.02  286.09  257.50  295.26     a
+% Arc:   167    8
+/ArrowA     1.00    0.06    1.00 Black Solid   276.79  153.08  336.56  153.14    sa
+% Arc:   167   19
+/ArrowA     1.00  321.93    1.00 Black Solid   302.97  179.45  336.56  153.14    sa
+% Arc:   167   44
+/ArrowA     1.00  277.46    1.00 Black Solid   336.80  158.72  336.74  166.69  336.02  172.23  336.56  153.14     a
+% Arc:   167   90
+/ArrowA     1.00  340.25    1.00 Black Solid   327.83  158.13  312.55  165.48  303.09  168.88  336.56  153.14     a
+% Arc:   167  137
+/ArrowA     1.00  261.25    1.00 Black Solid   339.27  161.14  342.81  174.41  344.10  182.76  336.56  153.14     a
+% Arc:   167  148
+/ArrowA     1.00   24.14    1.00 Black Solid   333.10  152.27  329.31  151.26  326.06  149.80  336.56  153.14     a
+% Arc:   167  164
+/ArrowA     1.00  305.21    1.00 Black Solid   317.46  180.20  336.56  153.14    sa
+% Arc:   168   15
+/ArrowA     1.00   64.13    1.00 Black Solid   158.88  300.56  152.60  290.60  149.34  283.87  163.27  306.61     a
+% Arc:   169   92
+/ArrowA     1.00   77.91    1.00 Black Solid   159.55  285.43  173.00  348.24    sa
+% Arc:   169   95
+/ArrowA     1.00  180.55    1.00 Black Solid   250.38  348.99  173.00  348.24    sa
+% Arc:   169  153
+/ArrowA     1.00  144.70    1.00 Black Solid   221.73  313.74  173.00  348.24    sa
+% Arc:   169  173
+/ArrowA     1.00   68.63    1.00 Black Solid   162.28  330.66  145.10  296.66  137.60  277.48  173.00  348.24     a
+% Arc:   169  180
+/ArrowA     1.00  270.97    1.00 Black Solid   172.08  402.66  173.00  348.24    sa
+% Arc:   169  181
+/ArrowA     1.00  145.83    1.00 Black Solid   206.13  325.75  173.00  348.24    sa
+% Arc:   170   48
+/ArrowA     1.00  125.88    1.00 Black Solid   137.13  316.36  151.34  292.04  160.51  279.37  130.30  330.43     a
+% Arc:   170  123
+/ArrowA     1.00   56.44    1.00 Black Solid   124.98  324.84  117.12  315.44  112.86  309.01  130.30  330.43     a
+% Arc:   170  152
+/ArrowA     1.00  117.60    1.00 Black Solid   131.88  325.44  134.42  318.62  136.84  313.98  130.30  330.43     a
+% Arc:   170  203
+/ArrowA     1.00  122.51    1.00 Black Solid   133.64  322.36  140.00  309.53  144.70  302.16  130.30  330.43     a
+% Arc:   171    1
+/ArrowA     1.00   60.22    1.00 Black Solid    97.69  111.73  178.62  253.15    sa
+% Arc:   171   77
+/ArrowA     1.00  234.88    1.00 Black Solid   224.88  318.94  178.62  253.15    sa
+% Arc:   171  124
+/ArrowA     1.00  226.02    1.00 Black Solid   186.17  258.64  198.07  268.61  204.55  275.33  178.62  253.15     a
+% Arc:   171  138
+/ArrowA     1.00  195.62    1.00 Black Solid   274.03  279.82  178.62  253.15    sa
+% Arc:   173   13
+/ArrowA     1.00  131.00    1.00 Black Solid   167.07  230.21  133.61  268.70    sa
+% Arc:   173   30
+/ArrowA     1.00  174.07    1.00 Black Solid   149.06  264.29  177.50  258.51  193.48  256.86  133.61  268.70     a
+% Arc:   173   82
+/ArrowA     1.00  141.93    1.00 Black Solid   185.16  228.32  133.61  268.70    sa
+% Arc:   173  169
+/ArrowA     1.00  248.63    1.00 Black Solid   144.33  286.28  161.51  320.29  169.01  339.46  133.61  268.70     a
+% Arc:   173  203
+/ArrowA     1.00  242.76    1.00 Black Solid   137.11  273.31  141.82  280.25  144.47  285.40  133.61  268.70     a
+% Arc:   174   21
+/ArrowA     1.00  331.67    1.00 Black Solid   336.68  251.47  329.14  256.76  323.68  259.71  341.54  247.62     a
+% Arc:   175    8
+/ArrowA     1.00  132.68    1.00 Black Solid   232.31  195.79  250.01  172.42  261.00  160.51  223.56  209.44     a
+% Arc:   175   82
+/ArrowA     1.00  337.26    1.00 Black Solid   201.65  218.62  223.56  209.44    sa
+% Arc:   175  113
+/ArrowA     1.00    7.43    1.00 Black Solid   213.84  209.87  197.55  209.46  187.90  208.20  223.56  209.44     a
+% Arc:   175  120
+/ArrowA     1.00  212.04    1.00 Black Solid   270.74  238.96  223.56  209.44    sa
+% Arc:   175  192
+/ArrowA     1.00  108.49    1.00 Black Solid   224.25  204.78  225.43  198.68  226.92  194.22  223.56  209.44     a
+% Arc:   175  204
+/ArrowA     1.00  324.32    1.00 Black Solid   221.78  211.26  220.54  212.70  218.46  214.19  223.56  209.44     a
+% Arc:   177  118
+/ArrowA     1.00   24.33    1.00 Black Solid   336.39  217.62  365.50  230.79    sa
+% Arc:   177  119
+/ArrowA     1.00    0.53    1.00 Black Solid   284.49  230.03  365.50  230.79    sa
+% Arc:   177  198
+/ArrowA     1.00  150.01    1.00 Black Solid   373.53  224.06  387.93  213.63  397.00  208.40  365.50  230.79     a
+% Arc:   179   19
+/ArrowA     1.00  100.49    1.00 Black Solid   291.68  215.79  292.63  202.88  294.10  194.96  291.61  223.84     a
+% Arc:   179   54
+/ArrowA     1.00   56.22    1.00 Black Solid   257.11  172.26  291.61  223.84    sa
+% Arc:   179   73
+/ArrowA     1.00  134.06    1.00 Black Solid   299.40  212.31  314.74  192.96  324.42  182.96  291.61  223.84     a
+% Arc:   179  101
+/ArrowA     1.00   80.62    1.00 Black Solid   288.84  207.09  291.61  223.84    sa
+% Arc:   179  107
+/ArrowA     1.00  352.46    1.00 Black Solid   197.76  236.26  291.61  223.84    sa
+% Arc:   179  119
+/ArrowA     1.00  339.73    1.00 Black Solid   283.90  226.69  291.61  223.84    sa
+% Arc:   179  138
+/ArrowA     1.00  278.06    1.00 Black Solid   284.66  272.91  291.61  223.84    sa
+% Arc:   179  164
+/ArrowA     1.00  124.52    1.00 Black Solid   295.21  215.95  301.95  203.47  306.87  196.32  291.61  223.84     a
+% Arc:   181   29
+/ArrowA     1.00   96.77    1.00 Black Solid   223.22  243.79  214.13  320.34    sa
+% Arc:   181   40
+/ArrowA     1.00  151.40    1.00 Black Solid   226.85  310.19  251.21  293.66  265.50  285.87  214.13  320.34     a
+% Arc:   181  146
+/ArrowA     1.00   54.28    1.00 Black Solid   171.55  261.13  214.13  320.34    sa
+% Arc:   182   72
+/ArrowA     1.00  249.34    1.00 Black Solid   232.42  179.44  243.42  201.70  248.35  214.79  225.29  167.42     a
+% Arc:   182  113
+/ArrowA     1.00  324.56    1.00 Black Solid   215.57  177.29  197.05  193.44  185.76  201.48  225.29  167.42     a
+% Arc:   182  143
+/ArrowA     1.00  339.82    1.00 Black Solid   209.04  176.86  177.94  191.79  160.30  198.28  225.29  167.42     a
+% Arc:   182  192
+/ArrowA     1.00  261.74    1.00 Black Solid   226.20  170.17  227.07  172.63  227.48  175.50  225.29  167.42     a
+% Arc:   183   10
+/ArrowA     1.00   57.86    1.00 Black Solid   271.39  184.37  290.37  214.58    sa
+% Arc:   183   54
+/ArrowA     1.00   52.53    1.00 Black Solid   257.64  171.88  290.37  214.58    sa
+% Arc:   183   69
+/ArrowA     1.00  295.22    1.00 Black Solid   276.52  243.99  290.37  214.58    sa
+% Arc:   183   85
+/ArrowA     1.00   36.20    1.00 Black Solid   288.33  213.58  287.06  213.14  285.22  211.79  290.37  214.58     a
+% Arc:   183   90
+/ArrowA     1.00  100.31    1.00 Black Solid   290.42  205.66  291.50  191.03  293.09  182.26  290.37  214.58     a
+% Arc:   183  108
+/ArrowA     1.00   29.16    1.00 Black Solid   250.62  192.40  290.37  214.58    sa
+% Arc:   183  196
+/ArrowA     1.00  286.22    1.00 Black Solid   275.39  266.08  290.37  214.58    sa
+% Arc:   183  199
+/ArrowA     1.00  179.50    1.00 Black Solid   315.07  214.37  290.37  214.58    sa
+% Arc:   183  202
+/ArrowA     1.00   55.00    1.00 Black Solid   264.68  177.88  290.37  214.58    sa
+% Arc:   184   25
+/ArrowA     1.00  272.19    1.00 Black Solid   236.29  243.13  237.57  209.64    sa
+% Arc:   184   31
+/ArrowA     1.00  108.47    1.00 Black Solid   243.89  190.72  237.57  209.64    sa
+% Arc:   184   82
+/ArrowA     1.00  344.15    1.00 Black Solid   202.04  219.73  237.57  209.64    sa
+% Arc:   184   98
+/ArrowA     1.00  155.34    1.00 Black Solid   239.21  208.51  239.74  207.88  241.55  207.05  237.57  209.64     a
+% Arc:   184  150
+/ArrowA     1.00  174.63    1.00 Black Solid   303.99  203.40  237.57  209.64    sa
+% Arc:   184  154
+/ArrowA     1.00  226.58    1.00 Black Solid   252.25  220.53  277.46  242.52  290.02  255.80  237.57  209.64     a
+% Arc:   184  187
+/ArrowA     1.00  317.42    1.00 Black Solid   196.29  247.57  237.57  209.64    sa
+% Arc:   184  192
+/ArrowA     1.00   71.89    1.00 Black Solid   232.49  194.10  237.57  209.64    sa
+% Arc:   185   10
+/ArrowA     1.00   62.21    1.00 Black Solid   270.69  184.77  274.34  191.70    sa
+% Arc:   185   21
+/ArrowA     1.00  240.60    1.00 Black Solid   310.75  256.31  274.34  191.70    sa
+% Arc:   185   54
+/ArrowA     1.00   50.61    1.00 Black Solid   257.90  171.67  274.34  191.70    sa
+% Arc:   185   55
+/ArrowA     1.00  245.85    1.00 Black Solid   313.90  279.92  274.34  191.70    sa
+% Arc:   185   60
+/ArrowA     1.00  167.32    1.00 Black Solid   351.53  174.33  274.34  191.70    sa
+% Arc:   185  156
+/ArrowA     1.00  285.22    1.00 Black Solid   273.08  205.48  269.01  229.68  265.38  243.03  274.34  191.70     a
+% Arc:   185  186
+/ArrowA     1.00  251.27    1.00 Black Solid   280.08  202.15  288.67  220.99  292.50  232.29  274.34  191.70     a
+% Arc:   186    7
+/ArrowA     1.00  228.66    1.00 Black Solid   297.54  242.32  297.98  242.35  299.15  243.69  296.14  241.21     a
+% Arc:   186   39
+/ArrowA     1.00    5.06    1.00 Black Solid   219.01  234.39  296.14  241.21    sa
+% Arc:   186   40
+/ArrowA     1.00  299.57    1.00 Black Solid   278.46  272.37  296.14  241.21    sa
+% Arc:   186  185
+/ArrowA     1.00   71.27    1.00 Black Solid   290.41  230.75  281.82  211.91  277.99  200.62  296.14  241.21     a
+% Arc:   187    9
+/ArrowA     1.00  184.21    1.00 Black Solid   210.75  255.72  189.21  254.14    sa
+% Arc:   187  136
+/ArrowA     1.00  139.87    1.00 Black Solid   219.10  228.94  189.21  254.14    sa
+% Arc:   187  141
+/ArrowA     1.00  155.23    1.00 Black Solid   230.82  234.94  189.21  254.14    sa
+% Arc:   188   80
+/ArrowA     1.00   41.08    1.00 Black Solid   295.64  301.27  327.76  329.27    sa
+% Arc:   188   96
+/ArrowA     1.00  215.70    1.00 Black Solid   339.54  334.94  359.48  346.45  370.10  354.08  327.76  329.27     a
+% Arc:   188  142
+/ArrowA     1.00   51.46    1.00 Black Solid   321.16  323.44  311.01  313.17  305.52  306.28  327.76  329.27     a
+% Arc:   188  163
+/ArrowA     1.00   63.02    1.00 Black Solid   320.67  319.85  309.61  302.68  304.27  292.18  327.76  329.27     a
+% Arc:   189   29
+/ArrowA     1.00  234.67    1.00 Black Solid   218.83  226.32  209.60  213.30    sa
+% Arc:   189   39
+/ArrowA     1.00  270.37    1.00 Black Solid   209.53  223.89  209.60  213.30    sa
+% Arc:   189   40
+/ArrowA     1.00  226.51    1.00 Black Solid   266.98  273.78  209.60  213.30    sa
+% Arc:   189  109
+/ArrowA     1.00  216.68    1.00 Black Solid   222.32  219.69  244.03  232.76  255.45  241.26  209.60  213.30     a
+% Arc:   189  112
+/ArrowA     1.00  260.80    1.00 Black Solid   219.86  276.61  209.60  213.30    sa
+% Arc:   189  192
+/ArrowA     1.00  125.05    1.00 Black Solid   223.96  192.83  209.60  213.30    sa
+% Arc:   191   38
+/ArrowA     1.00  172.85    1.00 Black Solid   217.54  302.13  221.99  300.89  225.87  300.40  213.80  303.29     a
+% Arc:   191   77
+/ArrowA     1.00  234.74    1.00 Black Solid   224.87  318.94  213.80  303.29    sa
+% Arc:   191   82
+/ArrowA     1.00   75.46    1.00 Black Solid   195.23  231.71  213.80  303.29    sa
+% Arc:   191  100
+/ArrowA     1.00  243.23    1.00 Black Solid   220.87  312.74  231.88  329.98  237.20  340.51  213.80  303.29     a
+% Arc:   191  110
+/ArrowA     1.00   24.85    1.00 Black Solid   211.97  302.80  211.33  302.87  209.61  302.07  213.80  303.29     a
+% Arc:   191  117
+/ArrowA     1.00  125.34    1.00 Black Solid   244.44  260.08  213.80  303.29    sa
+% Arc:   191  129
+/ArrowA     1.00  255.52    1.00 Black Solid   226.84  353.77  213.80  303.29    sa
+% Arc:   191  151
+/ArrowA     1.00  240.02    1.00 Black Solid   224.35  315.87  241.63  340.07  249.83  354.29  213.80  303.29     a
+% Arc:   192   39
+/ArrowA     1.00  292.52    1.00 Black Solid   213.04  224.61  229.50  184.92    sa
+% Arc:   192  113
+/ArrowA     1.00  341.18    1.00 Black Solid   218.64  190.90  198.94  199.91  187.21  203.91  229.50  184.92     a
+% Arc:   192  175
+/ArrowA     1.00  288.49    1.00 Black Solid   228.80  189.58  227.63  195.68  226.14  200.14  229.50  184.92     a
+% Arc:   192  182
+/ArrowA     1.00   81.74    1.00 Black Solid   228.59  182.17  227.72  179.71  227.30  176.84  229.50  184.92     a
+% Arc:   192  204
+/ArrowA     1.00  302.73    1.00 Black Solid   226.27  192.64  220.21  204.78  215.68  211.81  229.50  184.92     a
+% Arc:   193   29
+/ArrowA     1.00  121.51    1.00 Black Solid   219.29  242.41  183.77  300.36    sa
+% Arc:   193   35
+/ArrowA     1.00  186.48    1.00 Black Solid   255.00  308.45  183.77  300.36    sa
+% Arc:   193   84
+/ArrowA     1.00  271.60    1.00 Black Solid   184.44  304.92  185.08  310.90  184.95  315.50  183.77  300.36     a
+% Arc:   193  139
+/ArrowA     1.00   88.20    1.00 Black Solid   180.80  286.15  177.45  260.47  177.00  245.97  183.77  300.36     a
+% Arc:   194   72
+/ArrowA     1.00  357.28    1.00 Black Solid   261.94  223.09  354.09  218.72    sa
+% Arc:   194  164
+/ArrowA     1.00   35.98    1.00 Black Solid   319.72  193.77  354.09  218.72    sa
+% Arc:   194  174
+/ArrowA     1.00  293.60    1.00 Black Solid   345.34  238.75  354.09  218.72    sa
+% Arc:   194  198
+/ArrowA     1.00  162.96    1.00 Black Solid   395.83  205.93  354.09  218.72    sa
+% Arc:   194  205
+/ArrowA     1.00  193.03    1.00 Black Solid   368.14  219.46  392.95  222.68  406.65  225.85  354.09  218.72     a
+% Arc:   195    5
+/ArrowA     1.00  234.82    1.00 Black Solid   219.79  262.78  228.57  272.74  233.31  279.46  213.95  256.98     a
+% Arc:   195   39
+/ArrowA     1.00   84.02    1.00 Black Solid   212.75  252.78  211.42  247.40  210.96  243.06  213.95  256.98     a
+% Arc:   195   59
+/ArrowA     1.00    1.57    1.00 Black Solid   114.38  254.24  213.95  256.98    sa
+% Arc:   195  113
+/ArrowA     1.00   54.20    1.00 Black Solid   183.95  215.37  213.95  256.98    sa
+% Arc:   195  160
+/ArrowA     1.00  312.42    1.00 Black Solid   200.11  272.13  213.95  256.98    sa
+% Arc:   195  166
+/ArrowA     1.00  221.35    1.00 Black Solid   250.23  288.91  213.95  256.98    sa
+% Arc:   195  175
+/ArrowA     1.00  101.49    1.00 Black Solid   221.69  218.90  213.95  256.98    sa
+% Arc:   195  204
+/ArrowA     1.00   90.35    1.00 Black Solid   212.67  249.46  211.41  237.45  211.46  229.82  213.95  256.98     a
+% Arc:   196   67
+/ArrowA     1.00  269.82    1.00 Black Solid   275.19  289.12  277.72  313.86  277.76  327.85  272.72  275.35     a
+% Arc:   196   91
+/ArrowA     1.00  252.60    1.00 Black Solid   280.99  301.75  272.72  275.35    sa
+% Arc:   196   95
+/ArrowA     1.00  284.73    1.00 Black Solid   271.31  292.41  266.32  323.13  261.97  339.68  272.72  275.35     a
+% Arc:   196   97
+/ArrowA     1.00  313.74    1.00 Black Solid   215.26  335.39  272.72  275.35    sa
+% Arc:   196  154
+/ArrowA     1.00  157.02    1.00 Black Solid   277.15  272.48  283.51  268.77  288.37  266.71  272.72  275.35     a
+% Arc:   196  165
+/ArrowA     1.00   55.21    1.00 Black Solid   257.87  260.39  232.65  230.55  220.62  213.24  272.72  275.35     a
+% Arc:   197    4
+/ArrowA     1.00  328.93    1.00 Black Solid   156.35  329.44  228.70  285.84    sa
+% Arc:   197   26
+/ArrowA     1.00  318.50    1.00 Black Solid   224.49  291.14  217.57  298.84  212.50  303.32  228.70  285.84     a
+% Arc:   197   69
+/ArrowA     1.00  142.85    1.00 Black Solid   264.73  258.55  228.70  285.84    sa
+% Arc:   197   75
+/ArrowA     1.00  246.78    1.00 Black Solid   252.86  342.15  228.70  285.84    sa
+% Arc:   197   80
+/ArrowA     1.00  193.63    1.00 Black Solid   242.16  286.69  265.78  289.99  278.89  293.17  228.70  285.84     a
+% Arc:   197  107
+/ArrowA     1.00   50.00    1.00 Black Solid   194.40  244.97  228.70  285.84    sa
+% Arc:   197  110
+/ArrowA     1.00  335.60    1.00 Black Solid   209.45  294.57  228.70  285.84    sa
+% Arc:   197  184
+/ArrowA     1.00   96.61    1.00 Black Solid   236.42  219.22  228.70  285.84    sa
+% Arc:   198  177
+/ArrowA     1.00  330.01    1.00 Black Solid   397.04  209.83  382.63  220.26  373.56  225.49  405.06  203.10     a
+% Arc:   198  205
+/ArrowA     1.00  250.36    1.00 Black Solid   407.58  207.53  410.75  213.77  412.46  218.56  405.06  203.10     a
+% Arc:   199   19
+/ArrowA     1.00   44.57    1.00 Black Solid   302.28  192.12  324.72  214.23    sa
+% Arc:   199   50
+/ArrowA     1.00  207.72    1.00 Black Solid   372.58  239.38  324.72  214.23    sa
+% Arc:   199   85
+/ArrowA     1.00    9.15    1.00 Black Solid   286.64  208.10  324.72  214.23    sa
+% Arc:   199   90
+/ArrowA     1.00   58.68    1.00 Black Solid   317.27  205.75  305.55  190.28  299.68  180.64  324.72  214.23     a
+% Arc:   199  102
+/ArrowA     1.00  255.53    1.00 Black Solid   336.54  260.02  324.72  214.23    sa
+% Arc:   199  156
+/ArrowA     1.00  328.05    1.00 Black Solid   271.60  247.36  324.72  214.23    sa
+% Arc:   202   10
+/ArrowA     1.00  226.23    1.00 Black Solid   259.76  170.43  258.67  169.09  259.20  169.65  259.14  169.98     a
+% Arc:   202   42
+/ArrowA     1.00  257.71    1.00 Black Solid   260.96  174.41  263.12  180.41  264.14  185.08  259.14  169.98     a
+% Arc:   202   54
+/ArrowA     1.00   41.88    1.00 Black Solid   258.51  169.59  259.74  170.86  259.19  170.36  259.14  169.98     a
+% Arc:   202   78
+/ArrowA     1.00  320.96    1.00 Black Solid   253.87  176.06  244.77  185.25  238.51  190.32  259.14  169.98     a
+% Arc:   202   85
+/ArrowA     1.00  248.82    1.00 Black Solid   263.59  177.33  270.03  189.78  273.13  197.80  259.14  169.98     a
+% Arc:   202   90
+/ArrowA     1.00  184.50    1.00 Black Solid   284.61  171.98  259.14  169.98    sa
+% Arc:   202  101
+/ArrowA     1.00  229.45    1.00 Black Solid   265.51  175.21  275.21  184.33  280.56  190.59  259.14  169.98     a
+% Arc:   202  137
+/ArrowA     1.00  194.34    1.00 Black Solid   336.78  189.83  259.14  169.98    sa
+% Arc:   203   13
+/ArrowA     1.00  108.74    1.00 Black Solid   170.27  232.05  149.35  293.72    sa
+% Arc:   203   30
+/ArrowA     1.00  144.43    1.00 Black Solid   195.17  260.95  149.35  293.72    sa
+% Arc:   203   46
+/ArrowA     1.00  225.11    1.00 Black Solid   196.00  340.55  149.35  293.72    sa
+% Arc:   203  114
+/ArrowA     1.00  202.72    1.00 Black Solid   152.96  294.53  157.02  295.53  160.42  296.96  149.35  293.72     a
+% Arc:   203  122
+/ArrowA     1.00  110.45    1.00 Black Solid   151.62  281.42  157.17  260.27  161.54  248.56  149.35  293.72     a
+% Arc:   203  135
+/ArrowA     1.00  153.22    1.00 Black Solid   185.93  275.26  149.35  293.72    sa
+% Arc:   203  170
+/ArrowA     1.00  302.51    1.00 Black Solid   146.01  301.79  139.65  314.62  134.95  321.99  149.35  293.72     a
+% Arc:   203  173
+/ArrowA     1.00   62.76    1.00 Black Solid   145.85  289.11  141.14  282.17  138.49  277.02  149.35  293.72     a
+% Arc:   204   39
+/ArrowA     1.00  281.95    1.00 Black Solid   210.86  221.96  211.11  222.28  210.74  224.00  210.92  220.20     a
+% Arc:   204   70
+/ArrowA     1.00    1.49    1.00 Black Solid   163.25  218.96  210.92  220.20    sa
+% Arc:   204   86
+/ArrowA     1.00  305.32    1.00 Black Solid   205.30  232.07  193.87  252.18  186.28  262.89  210.92  220.20     a
+% Arc:   204  175
+/ArrowA     1.00  144.32    1.00 Black Solid   212.70  218.37  213.95  216.93  216.02  215.45  210.92  220.20     a
+% Arc:   204  182
+/ArrowA     1.00  105.26    1.00 Black Solid   222.78  176.73  210.92  220.20    sa
+% Arc:   204  192
+/ArrowA     1.00  122.73    1.00 Black Solid   214.15  212.48  220.21  200.35  224.74  193.31  210.92  220.20     a
+% Arc:   204  195
+/ArrowA     1.00  270.35    1.00 Black Solid   212.20  227.72  213.46  239.73  213.41  247.35  210.92  220.20     a
+% Arc:   205  194
+/ArrowA     1.00   13.03    1.00 Black Solid   402.11  226.73  377.30  223.52  363.60  220.34  416.16  227.47     a
+% Arc:   205  198
+/ArrowA     1.00   70.36    1.00 Black Solid   413.64  223.04  410.47  216.81  408.75  212.01  416.16  227.47     a
+% Arc:   206  152
+/ArrowA     1.00   45.14    1.00 Black Solid   147.56  311.99  167.82  332.36    sa
+% Arc:   206  168
+/ArrowA     1.00   79.95    1.00 Black Solid   164.94  316.12  167.82  332.36    sa
+% Arc:   206  170
+/ArrowA     1.00    2.92    1.00 Black Solid   139.94  330.93  167.82  332.36    sa
+% Arc:   207    1
+/ArrowA     1.00   74.38    1.00 Black Solid    95.52  112.65  135.95  257.29    sa
+% Arc:   207   18
+/ArrowA     1.00  274.58    1.00 Black Solid   133.36  289.66  135.95  257.29    sa
+% Arc:   207   63
+/ArrowA     1.00  136.53    1.00 Black Solid   138.19  254.26  140.85  250.83  143.58  248.24  135.95  257.29     a
+% Arc:   207   74
+/ArrowA     1.00  292.00    1.00 Black Solid   129.71  272.72  135.95  257.29    sa
+% Arc:   207   92
+/ArrowA     1.00  225.87    1.00 Black Solid   140.44  260.54  146.58  265.48  150.44  269.46  135.95  257.29     a
+% Arc:   207  124
+/ArrowA     1.00  202.99    1.00 Black Solid   153.77  261.40  185.72  271.48  202.56  278.62  135.95  257.29     a
+% Arc:   207  159
+/ArrowA     1.00  241.72    1.00 Black Solid   176.82  333.27  135.95  257.29    sa
+% Arc:   207  160
+/ArrowA     1.00  200.86    1.00 Black Solid   184.62  275.83  135.95  257.29    sa
+% Arc:   207  187
+/ArrowA     1.00  176.56    1.00 Black Solid   179.58  254.67  135.95  257.29    sa
+% Arc:   208  217
+/ArrowA     1.00  271.54    1.00 Black Solid   159.11  106.75  160.53  125.53  160.23  136.52  157.49   95.88     a
+% Arc:   208  243
+/ArrowA     1.00  345.91    1.00 Black Solid   122.81  104.59  157.49   95.88    sa
+% Arc:   208  248
+/ArrowA     1.00  207.18    1.00 Black Solid   170.49   99.90  192.88  108.72  204.98  114.93  157.49   95.88     a
+% Arc:   208  281
+/ArrowA     1.00  217.43    1.00 Black Solid   192.87  122.96  157.49   95.88    sa
+% Arc:   208  289
+/ArrowA     1.00  274.84    1.00 Black Solid   155.43  120.22  157.49   95.88    sa
+% Arc:   209  231
+/ArrowA     1.00  112.11    1.00 Black Solid   237.45  108.90  240.43   98.24  243.11   91.64  235.95  115.87     a
+% Arc:   209  232
+/ArrowA     1.00  317.44    1.00 Black Solid   215.10  135.02  235.95  115.87    sa
+% Arc:   209  235
+/ArrowA     1.00   77.77    1.00 Black Solid   235.01  113.56  234.21  111.95  233.68  109.51  235.95  115.87     a
+% Arc:   209  258
+/ArrowA     1.00  119.36    1.00 Black Solid   268.24   58.47  235.95  115.87    sa
+% Arc:   209  260
+/ArrowA     1.00  225.43    1.00 Black Solid   242.22  120.32  251.69  128.02  257.08  133.50  235.95  115.87     a
+% Arc:   209  261
+/ArrowA     1.00  359.94    1.00 Black Solid   224.99  117.81  205.98  119.78  194.85  119.79  235.95  115.87     a
+% Arc:   209  267
+/ArrowA     1.00   47.41    1.00 Black Solid   226.04  108.28  209.73   93.78  201.29   84.59  235.95  115.87     a
+% Arc:   209  281
+/ArrowA     1.00  344.93    1.00 Black Solid   228.87  119.18  217.27  123.72  209.71  125.75  235.95  115.87     a
+% Arc:   210  216
+/ArrowA     1.00  258.91    1.00 Black Solid   166.37   90.68  174.05  116.27  176.92  130.91  161.00   76.75     a
+% Arc:   210  225
+/ArrowA     1.00  196.46    1.00 Black Solid   170.65   77.85  186.64   80.80  195.96   83.55  161.00   76.75     a
+% Arc:   210  261
+/ArrowA     1.00  240.93    1.00 Black Solid   180.54  111.92  161.00   76.75    sa
+% Arc:   210  263
+/ArrowA     1.00  168.28    1.00 Black Solid   205.59   67.51  161.00   76.75    sa
+% Arc:   210  275
+/ArrowA     1.00  136.38    1.00 Black Solid   192.17   47.05  161.00   76.75    sa
+% Arc:   210  278
+/ArrowA     1.00  220.52    1.00 Black Solid   194.99  105.80  161.00   76.75    sa
+% Arc:   211   56
+/ArrowA     1.00  241.37    1.00 Black Solid   225.91  253.18  189.47  186.43    sa
+% Arc:   211   98
+/ArrowA     1.00  194.91    1.00 Black Solid   240.78  200.10  189.47  186.43    sa
+% Arc:   211  202
+/ArrowA     1.00  166.69    1.00 Black Solid   249.75  172.17  189.47  186.43    sa
+% Arc:   211  216
+/ArrowA     1.00   77.53    1.00 Black Solid   181.34  149.69  189.47  186.43    sa
+% Arc:   211  217
+/ArrowA     1.00   54.29    1.00 Black Solid   166.14  153.97  189.47  186.43    sa
+% Arc:   211  228
+/ArrowA     1.00  353.36    1.00 Black Solid   176.35  187.96  189.47  186.43    sa
+% Arc:   212  235
+/ArrowA     1.00  205.12    1.00 Black Solid   222.28   96.16  177.78   75.30    sa
+% Arc:   212  262
+/ArrowA     1.00  310.51    1.00 Black Solid   166.46   94.52  142.55  128.50  128.06  145.46  177.78   75.30     a
+% Arc:   212  278
+/ArrowA     1.00  236.41    1.00 Black Solid   196.91  104.10  177.78   75.30    sa
+% Arc:   212  281
+/ArrowA     1.00  246.92    1.00 Black Solid   196.79  119.91  177.78   75.30    sa
+% Arc:   213  282
+/ArrowA     1.00  158.65    1.00 Black Solid    98.79  128.49  116.94  119.18  127.91  114.90   88.74  134.61     a
+% Arc:   214  221
+/ArrowA     1.00  152.34    1.00 Black Solid   165.76   89.37  117.68  114.58    sa
+% Arc:   214  223
+/ArrowA     1.00   22.47    1.00 Black Solid    64.46   92.57  117.68  114.58    sa
+% Arc:   214  229
+/ArrowA     1.00  221.95    1.00 Black Solid   156.66  149.62  117.68  114.58    sa
+% Arc:   214  246
+/ArrowA     1.00  261.47    1.00 Black Solid   124.84  162.34  117.68  114.58    sa
+% Arc:   214  265
+/ArrowA     1.00  297.42    1.00 Black Solid   102.69  143.45  117.68  114.58    sa
+% Arc:   214  266
+/ArrowA     1.00   55.77    1.00 Black Solid   111.92  108.67  103.28   98.54   98.65   91.72  117.68  114.58     a
+% Arc:   214  280
+/ArrowA     1.00  246.48    1.00 Black Solid   130.68  144.46  117.68  114.58    sa
+% Arc:   214  282
+/ArrowA     1.00  169.12    1.00 Black Solid   127.22  112.74  117.68  114.58    sa
+% Arc:   215  143
+/ArrowA     1.00  267.87    1.00 Black Solid   151.10  192.46  149.22  141.78    sa
+% Arc:   215  273
+/ArrowA     1.00  206.69    1.00 Black Solid   173.64  154.05  149.22  141.78    sa
+% Arc:   215  283
+/ArrowA     1.00  309.93    1.00 Black Solid   121.21  175.24  149.22  141.78    sa
+% Arc:   216  210
+/ArrowA     1.00   78.91    1.00 Black Solid   173.94  126.33  166.26  100.74  163.39   86.10  179.31  140.25     a
+% Arc:   216  221
+/ArrowA     1.00   89.79    1.00 Black Solid   177.13  128.14  174.90  106.79  174.86   94.49  179.31  140.25     a
+% Arc:   216  225
+/ArrowA     1.00  115.46    1.00 Black Solid   201.15   94.38  179.31  140.25    sa
+% Arc:   216  228
+/ArrowA     1.00  289.45    1.00 Black Solid   177.50  151.11  173.07  169.46  169.40  179.84  179.31  140.25     a
+% Arc:   216  232
+/ArrowA     1.00  182.64    1.00 Black Solid   198.30  141.13  179.31  140.25    sa
+% Arc:   216  247
+/ArrowA     1.00   98.52    1.00 Black Solid   179.11  132.59  179.58  120.44  180.71  112.86  179.31  140.25     a
+% Arc:   216  274
+/ArrowA     1.00  336.14    1.00 Black Solid   113.19  169.50  179.31  140.25    sa
+% Arc:   216  278
+/ArrowA     1.00  129.29    1.00 Black Solid   196.21  119.60  179.31  140.25    sa
+% Arc:   216  281
+/ArrowA     1.00  151.53    1.00 Black Solid   192.05  133.34  179.31  140.25    sa
+% Arc:   216  286
+/ArrowA     1.00  199.91    1.00 Black Solid   192.33  142.53  214.93  148.25  227.36  152.75  179.31  140.25     a
+% Arc:   217  208
+/ArrowA     1.00   91.54    1.00 Black Solid   158.86  135.28  157.44  116.51  157.74  105.52  160.48  146.16     a
+% Arc:   217  213
+/ArrowA     1.00    9.15    1.00 Black Solid    98.27  136.13  160.48  146.16    sa
+% Arc:   217  216
+/ArrowA     1.00  162.41    1.00 Black Solid   170.09  143.11  160.48  146.16    sa
+% Arc:   217  228
+/ArrowA     1.00  261.60    1.00 Black Solid   165.41  179.56  160.48  146.16    sa
+% Arc:   217  232
+/ArrowA     1.00  174.46    1.00 Black Solid   198.35  142.48  160.48  146.16    sa
+% Arc:   217  233
+/ArrowA     1.00  136.66    1.00 Black Solid   199.93  108.92  160.48  146.16    sa
+% Arc:   217  246
+/ArrowA     1.00  323.02    1.00 Black Solid   134.03  166.07  160.48  146.16    sa
+% Arc:   217  273
+/ArrowA     1.00  209.53    1.00 Black Solid   173.82  153.71  160.48  146.16    sa
+% Arc:   217  289
+/ArrowA     1.00   70.30    1.00 Black Solid   157.88  138.91  160.48  146.16    sa
+% Arc:   218  229
+/ArrowA     1.00  253.54    1.00 Black Solid   161.04  146.84  139.96   75.51    sa
+% Arc:   218  250
+/ArrowA     1.00  247.38    1.00 Black Solid   144.54   82.67  151.20   94.78  154.47  102.62  139.96   75.51     a
+% Arc:   218  257
+/ArrowA     1.00  264.80    1.00 Black Solid   143.05  109.43  139.96   75.51    sa
+% Arc:   218  284
+/ArrowA     1.00  340.61    1.00 Black Solid   132.06   79.96  118.54   86.40  109.99   89.42  139.96   75.51     a
+% Arc:   219  231
+/ArrowA     1.00   88.47    1.00 Black Solid   246.41   92.16  246.60   99.39    sa
+% Arc:   219  232
+/ArrowA     1.00  312.49    1.00 Black Solid   214.51  134.43  246.60   99.39    sa
+% Arc:   219  239
+/ArrowA     1.00  139.48    1.00 Black Solid   263.67   84.80  246.60   99.39    sa
+% Arc:   219  248
+/ArrowA     1.00  329.43    1.00 Black Solid   222.09  113.87  246.60   99.39    sa
+% Arc:   219  264
+/ArrowA     1.00   50.55    1.00 Black Solid   218.28   64.96  246.60   99.39    sa
+% Arc:   219  269
+/ArrowA     1.00  313.95    1.00 Black Solid   231.01  115.56  246.60   99.39    sa
+% Arc:   219  278
+/ArrowA     1.00  343.97    1.00 Black Solid   211.57  109.45  246.60   99.39    sa
+% Arc:   219  287
+/ArrowA     1.00   50.66    1.00 Black Solid   244.34   97.45  242.23   95.69  240.34   93.38  246.60   99.39     a
+% Arc:   219  288
+/ArrowA     1.00  315.73    1.00 Black Solid   237.74  111.71  220.18  132.53  209.32  143.12  246.60   99.39     a
+% Arc:   220  243
+/ArrowA     1.00  161.02    1.00 Black Solid    85.23  118.71   96.92  113.20  104.53  110.58   78.19  122.61     a
+% Arc:   220  259
+/ArrowA     1.00  194.54    1.00 Black Solid   119.73  133.38   78.19  122.61    sa
+% Arc:   220  268
+/ArrowA     1.00  180.53    1.00 Black Solid   118.04  122.98   78.19  122.61    sa
+% Arc:   220  280
+/ArrowA     1.00  213.50    1.00 Black Solid    91.44  128.37  114.22  140.41  126.27  148.39   78.19  122.61     a
+% Arc:   220  284
+/ArrowA     1.00  132.75    1.00 Black Solid    82.38  116.10   89.68  106.21   94.93  100.53   78.19  122.61     a
+% Arc:   220  285
+/ArrowA     1.00  154.76    1.00 Black Solid   119.98  102.91   78.19  122.61    sa
+% Arc:   221  210
+/ArrowA     1.00   31.67    1.00 Black Solid   169.25   81.76  174.29   84.86    sa
+% Arc:   221  216
+/ArrowA     1.00  269.79    1.00 Black Solid   176.47   96.97  178.70  118.32  178.74  130.63  174.29   84.86     a
+% Arc:   221  225
+/ArrowA     1.00  186.41    1.00 Black Solid   180.44   84.48  189.60   84.42  195.73   85.11  174.29   84.86     a
+% Arc:   221  261
+/ArrowA     1.00  252.84    1.00 Black Solid   182.40  111.13  174.29   84.86    sa
+% Arc:   221  263
+/ArrowA     1.00  154.54    1.00 Black Solid   206.30   69.62  174.29   84.86    sa
+% Arc:   221  275
+/ArrowA     1.00  119.19    1.00 Black Solid   194.43   48.80  174.29   84.86    sa
+% Arc:   221  278
+/ArrowA     1.00  229.26    1.00 Black Solid   180.61   90.03  190.24   99.02  195.57  105.21  174.29   84.86     a
+% Arc:   221  281
+/ArrowA     1.00  239.13    1.00 Black Solid   195.60  120.51  174.29   84.86    sa
+% Arc:   222  224
+/ArrowA     1.00  130.38    1.00 Black Solid    98.96  154.31  100.58  151.53  102.67  149.08   97.33  157.08     a
+% Arc:   222  243
+/ArrowA     1.00  112.79    1.00 Black Solid    99.89  145.80  105.73  126.68  110.21  116.01   97.33  157.08     a
+% Arc:   222  246
+/ArrowA     1.00  207.04    1.00 Black Solid   117.73  167.49   97.33  157.08    sa
+% Arc:   222  259
+/ArrowA     1.00  146.25    1.00 Black Solid   121.05  141.23   97.33  157.08    sa
+% Arc:   222  268
+/ArrowA     1.00  131.65    1.00 Black Solid   121.25  130.19   97.33  157.08    sa
+% Arc:   222  279
+/ArrowA     1.00  289.57    1.00 Black Solid    95.44  168.31   90.78  187.37   86.96  198.09   97.33  157.08     a
+% Arc:   224  222
+/ArrowA     1.00  310.38    1.00 Black Solid   106.91  144.20  105.28  146.98  103.20  149.43  108.53  141.43     a
+% Arc:   224  244
+/ArrowA     1.00  333.11    1.00 Black Solid   102.00  146.33   90.97  153.52   83.69  157.22  108.53  141.43     a
+% Arc:   224  245
+/ArrowA     1.00   55.97    1.00 Black Solid   105.70  138.49  102.36  134.83  100.08  131.45  108.53  141.43     a
+% Arc:   224  249
+/ArrowA     1.00  236.88    1.00 Black Solid   117.09  154.54  108.53  141.43    sa
+% Arc:   224  259
+/ArrowA     1.00  164.72    1.00 Black Solid   119.74  138.36  108.53  141.43    sa
+% Arc:   224  266
+/ArrowA     1.00   79.61    1.00 Black Solid   103.91  128.98   97.43  106.49   95.03   93.44  108.53  141.43     a
+% Arc:   224  268
+/ArrowA     1.00  136.17    1.00 Black Solid   120.74  129.70  108.53  141.43    sa
+% Arc:   224  273
+/ArrowA     1.00  197.98    1.00 Black Solid   125.68  143.83  156.45  150.63  172.92  155.97  108.53  141.43     a
+% Arc:   224  285
+/ArrowA     1.00  115.41    1.00 Black Solid   124.62  107.55  108.53  141.43    sa
+% Arc:   224  289
+/ArrowA     1.00  165.86    1.00 Black Solid   145.24  132.18  108.53  141.43    sa
+% Arc:   225  210
+/ArrowA     1.00   16.46    1.00 Black Solid   195.70   84.60  179.71   81.65  170.40   78.90  205.35   85.69     a
+% Arc:   225  221
+/ArrowA     1.00    6.41    1.00 Black Solid   199.20   86.08  190.04   86.14  183.91   85.45  205.35   85.69     a
+% Arc:   225  261
+/ArrowA     1.00  305.17    1.00 Black Solid   201.77   93.31  195.15  105.27  190.30  112.15  205.35   85.69     a
+% Arc:   225  269
+/ArrowA     1.00  247.71    1.00 Black Solid   210.03   93.09  216.85  105.70  220.17  113.80  205.35   85.69     a
+% Arc:   225  278
+/ArrowA     1.00  276.49    1.00 Black Solid   203.44  102.53  205.35   85.69    sa
+% Arc:   225  281
+/ArrowA     1.00  276.40    1.00 Black Solid   201.59  119.19  205.35   85.69    sa
+% Arc:   225  287
+/ArrowA     1.00  181.20    1.00 Black Solid   224.18   86.09  205.35   85.69    sa
+% Arc:   226  211
+/ArrowA     1.00  181.15    1.00 Black Solid   179.82  186.25  104.02  184.73    sa
+% Arc:   226  217
+/ArrowA     1.00  145.62    1.00 Black Solid   152.49  151.57  104.02  184.73    sa
+% Arc:   226  224
+/ArrowA     1.00   95.94    1.00 Black Solid   107.53  151.02  104.02  184.73    sa
+% Arc:   226  245
+/ArrowA     1.00   85.87    1.00 Black Solid   100.64  171.31   96.47  147.14   95.47  133.35  104.02  184.73     a
+% Arc:   226  251
+/ArrowA     1.00  173.09    1.00 Black Solid   116.94  180.80  140.23  175.60  153.63  173.97  104.02  184.73     a
+% Arc:   226  255
+/ArrowA     1.00  354.69    1.00 Black Solid    40.92  190.59  104.02  184.73    sa
+% Arc:   226  290
+/ArrowA     1.00    4.72    1.00 Black Solid    66.14  181.60  104.02  184.73    sa
+% Arc:   227  107
+/ArrowA     1.00  225.57    1.00 Black Solid   181.48  230.65  130.34  178.48    sa
+% Arc:   227  213
+/ArrowA     1.00   46.46    1.00 Black Solid    95.34  141.65  130.34  178.48    sa
+% Arc:   227  244
+/ArrowA     1.00   21.56    1.00 Black Solid   117.86  175.93   96.36  169.83   84.50  165.15  130.34  178.48     a
+% Arc:   227  249
+/ArrowA     1.00   63.39    1.00 Black Solid   126.71  171.24  130.34  178.48    sa
+% Arc:   227  261
+/ArrowA     1.00  133.38    1.00 Black Solid   178.63  127.40  130.34  178.48    sa
+% Arc:   227  265
+/ArrowA     1.00   44.44    1.00 Black Solid   123.10  173.51  111.79  164.58  105.52  158.43  130.34  178.48     a
+% Arc:   227  279
+/ArrowA     1.00  327.97    1.00 Black Solid    92.40  202.22  130.34  178.48    sa
+% Arc:   227  280
+/ArrowA     1.00   99.39    1.00 Black Solid   132.94  162.79  130.34  178.48    sa
+% Arc:   227  290
+/ArrowA     1.00  358.25    1.00 Black Solid    66.17  180.45  130.34  178.48    sa
+% Arc:   228   15
+/ArrowA     1.00  284.42    1.00 Black Solid   146.98  266.10  166.77  189.11    sa
+% Arc:   228   78
+/ArrowA     1.00  186.78    1.00 Black Solid   221.80  195.65  166.77  189.11    sa
+% Arc:   228  216
+/ArrowA     1.00  109.45    1.00 Black Solid   168.58  178.25  173.01  159.91  176.68  149.53  166.77  189.11     a
+% Arc:   228  286
+/ArrowA     1.00  159.33    1.00 Black Solid   182.06  180.05  211.17  165.74  227.80  159.47  166.77  189.11     a
+% Arc:   229  125
+/ArrowA     1.00  241.17    1.00 Black Solid   182.34  189.69  163.83  156.07    sa
+% Arc:   229  165
+/ArrowA     1.00  224.33    1.00 Black Solid   207.72  198.95  163.83  156.07    sa
+% Arc:   229  232
+/ArrowA     1.00  161.68    1.00 Black Solid   198.77  144.50  163.83  156.07    sa
+% Arc:   229  259
+/ArrowA     1.00   30.22    1.00 Black Solid   137.41  140.69  163.83  156.07    sa
+% Arc:   230  221
+/ArrowA     1.00  272.25    1.00 Black Solid   174.64   75.22  175.57   51.40    sa
+% Arc:   230  225
+/ArrowA     1.00  229.03    1.00 Black Solid   199.02   78.41  175.57   51.40    sa
+% Arc:   230  264
+/ArrowA     1.00  189.53    1.00 Black Solid   202.66   55.94  175.57   51.40    sa
+% Arc:   230  269
+/ArrowA     1.00  235.54    1.00 Black Solid   218.89  114.52  175.57   51.40    sa
+% Arc:   230  277
+/ArrowA     1.00  258.11    1.00 Black Solid   182.41   83.89  175.57   51.40    sa
+% Arc:   231  209
+/ArrowA     1.00  292.11    1.00 Black Solid   244.71   89.48  241.73  100.14  239.05  106.74  246.21   82.51     a
+% Arc:   231  232
+/ArrowA     1.00  302.97    1.00 Black Solid   213.20  133.41  246.21   82.51    sa
+% Arc:   231  235
+/ArrowA     1.00  310.43    1.00 Black Solid   237.33   92.94  246.21   82.51    sa
+% Arc:   231  256
+/ArrowA     1.00   71.55    1.00 Black Solid   239.78   63.23  246.21   82.51    sa
+% Arc:   231  258
+/ArrowA     1.00  129.54    1.00 Black Solid   266.84   57.52  246.21   82.51    sa
+% Arc:   231  281
+/ArrowA     1.00  319.57    1.00 Black Solid   236.88   93.81  218.71  112.65  207.56  122.15  246.21   82.51     a
+% Arc:   232    1
+/ArrowA     1.00   18.35    1.00 Black Solid   102.05  106.37  207.95  141.50    sa
+% Arc:   232   61
+/ArrowA     1.00  281.74    1.00 Black Solid   200.89  175.46  207.95  141.50    sa
+% Arc:   232  184
+/ArrowA     1.00  246.46    1.00 Black Solid   233.77  200.77  207.95  141.50    sa
+% Arc:   232  260
+/ArrowA     1.00  183.54    1.00 Black Solid   220.33  140.10  242.11  139.26  254.56  140.03  207.95  141.50     a
+% Arc:   233  221
+/ArrowA     1.00   28.14    1.00 Black Solid   182.80   89.40  206.97  102.33    sa
+% Arc:   233  232
+/ArrowA     1.00  268.49    1.00 Black Solid   207.75  131.85  206.97  102.33    sa
+% Arc:   233  234
+/ArrowA     1.00  254.96    1.00 Black Solid   214.57  130.59  206.97  102.33    sa
+% Arc:   233  236
+/ArrowA     1.00   69.72    1.00 Black Solid   189.84   55.96  206.97  102.33    sa
+% Arc:   233  260
+/ArrowA     1.00  213.40    1.00 Black Solid   256.11  134.74  206.97  102.33    sa
+% Arc:   234   13
+/ArrowA     1.00  297.73    1.00 Black Solid   177.92  214.40  217.06  139.91    sa
+% Arc:   234  248
+/ArrowA     1.00   81.33    1.00 Black Solid   215.30  128.35  217.06  139.91    sa
+% Arc:   234  252
+/ArrowA     1.00  176.08    1.00 Black Solid   222.65  138.53  230.81  136.96  236.55  136.56  217.06  139.91     a
+% Arc:   234  256
+/ArrowA     1.00  102.92    1.00 Black Solid   234.60   63.47  217.06  139.91    sa
+% Arc:   234  262
+/ArrowA     1.00  352.04    1.00 Black Solid   131.84  151.83  217.06  139.91    sa
+% Arc:   234  277
+/ArrowA     1.00   54.97    1.00 Black Solid   189.95  101.23  217.06  139.91    sa
+% Arc:   235    8
+/ArrowA     1.00  235.60    1.00 Black Solid   261.73  145.09  231.02  100.24    sa
+% Arc:   235  209
+/ArrowA     1.00  257.77    1.00 Black Solid   231.96  102.55  232.76  104.16  233.29  106.60  231.02  100.24     a
+% Arc:   235  225
+/ArrowA     1.00   29.43    1.00 Black Solid   213.73   90.49  231.02  100.24    sa
+% Arc:   235  232
+/ArrowA     1.00  299.25    1.00 Black Solid   212.64  133.07  231.02  100.24    sa
+% Arc:   235  261
+/ArrowA     1.00  336.33    1.00 Black Solid   194.05  116.45  231.02  100.24    sa
+% Arc:   235  275
+/ArrowA     1.00   66.95    1.00 Black Solid   222.64   87.37  209.41   63.14  203.40   49.01  231.02  100.24     a
+% Arc:   235  281
+/ArrowA     1.00  321.83    1.00 Black Solid   225.13  106.83  214.74  116.95  207.80  122.41  231.02  100.24     a
+% Arc:   237  221
+/ArrowA     1.00  342.66    1.00 Black Solid   183.51   82.02  230.11   67.48    sa
+% Arc:   237  232
+/ArrowA     1.00  286.64    1.00 Black Solid   210.75  132.27  230.11   67.48    sa
+% Arc:   237  236
+/ArrowA     1.00   25.32    1.00 Black Solid   195.26   50.99  230.11   67.48    sa
+% Arc:   238   48
+/ArrowA     1.00  238.31    1.00 Black Solid   160.61  263.06  132.65  217.77    sa
+% Arc:   238   59
+/ArrowA     1.00  307.61    1.00 Black Solid   110.66  246.31  132.65  217.77    sa
+% Arc:   238   82
+/ArrowA     1.00  184.43    1.00 Black Solid   183.14  221.68  132.65  217.77    sa
+% Arc:   238  135
+/ArrowA     1.00  220.61    1.00 Black Solid   187.24  264.57  132.65  217.77    sa
+% Arc:   238  242
+/ArrowA     1.00   42.65    1.00 Black Solid   121.71  210.75  103.44  197.01   93.88  188.21  132.65  217.77     a
+% Arc:   238  270
+/ArrowA     1.00   21.78    1.00 Black Solid    91.17  201.19  132.65  217.77    sa
+% Arc:   238  274
+/ArrowA     1.00   62.54    1.00 Black Solid   125.63  208.60  114.68  191.92  109.36  181.67  132.65  217.77     a
+% Arc:   238  280
+/ArrowA     1.00   91.68    1.00 Black Solid   134.26  162.93  132.65  217.77    sa
+% Arc:   240   25
+/ArrowA     1.00  243.81    1.00 Black Solid   231.70  244.10  198.00  175.58    sa
+% Arc:   240   58
+/ArrowA     1.00  308.77    1.00 Black Solid   162.29  220.04  198.00  175.58    sa
+% Arc:   240  131
+/ArrowA     1.00  329.27    1.00 Black Solid   181.58  185.34  198.00  175.58    sa
+% Arc:   240  141
+/ArrowA     1.00  233.07    1.00 Black Solid   233.77  223.16  198.00  175.58    sa
+% Arc:   240  209
+/ArrowA     1.00  122.48    1.00 Black Solid   230.82  124.04  198.00  175.58    sa
+% Arc:   240  232
+/ArrowA     1.00  106.33    1.00 Black Solid   205.27  150.77  198.00  175.58    sa
+% Arc:   240  252
+/ArrowA     1.00  140.11    1.00 Black Solid   238.72  141.54  198.00  175.58    sa
+% Arc:   240  278
+/ArrowA     1.00   98.85    1.00 Black Solid   197.71  161.28  199.14  135.84  201.34  121.71  198.00  175.58     a
+% Arc:   240  281
+/ArrowA     1.00   98.16    1.00 Black Solid   197.67  165.47  198.33  148.41  199.77  138.40  198.00  175.58     a
+% Arc:   242  213
+/ArrowA     1.00   92.73    1.00 Black Solid    88.25  144.25   86.45  182.07    sa
+% Arc:   242  224
+/ArrowA     1.00  118.45    1.00 Black Solid   103.88  149.88   86.45  182.07    sa
+% Arc:   242  238
+/ArrowA     1.00  222.65    1.00 Black Solid    97.39  189.08  115.66  202.82  125.22  211.62   86.45  182.07     a
+% Arc:   242  246
+/ArrowA     1.00  165.61    1.00 Black Solid   116.97  174.23   86.45  182.07    sa
+% Arc:   242  249
+/ArrowA     1.00  151.50    1.00 Black Solid   113.85  167.19   86.45  182.07    sa
+% Arc:   242  262
+/ArrowA     1.00  146.14    1.00 Black Solid    93.59  175.20  106.38  164.53  114.61  159.01   86.45  182.07     a
+% Arc:   242  270
+/ArrowA     1.00  285.41    1.00 Black Solid    84.74  188.27   86.45  182.07    sa
+% Arc:   242  274
+/ArrowA     1.00  159.38    1.00 Black Solid    89.35  180.35   92.42  178.56   95.58  177.37   86.45  182.07     a
+% Arc:   242  279
+/ArrowA     1.00  280.04    1.00 Black Solid    86.44  186.81   86.17  193.09   85.34  197.76   86.45  182.07     a
+% Arc:   242  282
+/ArrowA     1.00  125.24    1.00 Black Solid   131.14  118.81   86.45  182.07    sa
+% Arc:   243  210
+/ArrowA     1.00  147.56    1.00 Black Solid   152.83   81.89  113.45  106.92    sa
+% Arc:   243  220
+/ArrowA     1.00  341.02    1.00 Black Solid   106.41  110.82   94.72  116.33   87.11  118.95  113.45  106.92     a
+% Arc:   243  222
+/ArrowA     1.00  292.79    1.00 Black Solid   110.89  118.21  105.05  137.33  100.57  148.00  113.45  106.92     a
+% Arc:   243  224
+/ArrowA     1.00  278.13    1.00 Black Solid   109.88  131.87  113.45  106.92    sa
+% Arc:   243  245
+/ArrowA     1.00  318.64    1.00 Black Solid   101.51  117.44  113.45  106.92    sa
+% Arc:   243  259
+/ArrowA     1.00  246.56    1.00 Black Solid   117.10  112.45  122.13  121.15  124.76  127.22  113.45  106.92     a
+% Arc:   243  268
+/ArrowA     1.00  228.67    1.00 Black Solid   121.26  115.81  113.45  106.92    sa
+% Arc:   243  289
+/ArrowA     1.00  209.12    1.00 Black Solid   146.16  125.15  113.45  106.92    sa
+% Arc:   244  222
+/ArrowA     1.00  167.25    1.00 Black Solid    87.92  159.24   75.36  162.08    sa
+% Arc:   244  224
+/ArrowA     1.00  153.11    1.00 Black Solid    81.89  157.18   92.92  149.98  100.21  146.29   75.36  162.08     a
+% Arc:   244  227
+/ArrowA     1.00  201.56    1.00 Black Solid    87.85  164.63  109.35  170.73  121.20  175.42   75.36  162.08     a
+% Arc:   244  242
+/ArrowA     1.00  240.98    1.00 Black Solid    81.77  173.63   75.36  162.08    sa
+% Arc:   244  249
+/ArrowA     1.00  180.62    1.00 Black Solid   112.70  162.49   75.36  162.08    sa
+% Arc:   244  265
+/ArrowA     1.00  161.48    1.00 Black Solid    79.45  159.86   84.95  157.16   89.36  155.68   75.36  162.08     a
+% Arc:   244  268
+/ArrowA     1.00  143.28    1.00 Black Solid   119.98  128.80   75.36  162.08    sa
+% Arc:   244  280
+/ArrowA     1.00  171.50    1.00 Black Solid   125.03  154.66   75.36  162.08    sa
+% Arc:   245  220
+/ArrowA     1.00    4.32    1.00 Black Solid    87.82  123.30   94.24  123.78    sa
+% Arc:   245  224
+/ArrowA     1.00  235.97    1.00 Black Solid    97.07  126.72  100.40  130.38  102.69  133.76   94.24  123.78     a
+% Arc:   245  226
+/ArrowA     1.00  265.87    1.00 Black Solid    97.61  137.20  101.79  161.37  102.78  175.16   94.24  123.78     a
+% Arc:   245  259
+/ArrowA     1.00  199.13    1.00 Black Solid   119.94  132.70   94.24  123.78    sa
+% Arc:   245  266
+/ArrowA     1.00   87.90    1.00 Black Solid    93.13   93.70   94.24  123.78    sa
+% Arc:   245  268
+/ArrowA     1.00  178.59    1.00 Black Solid   118.04  123.20   94.24  123.78    sa
+% Arc:   245  282
+/ArrowA     1.00  163.15    1.00 Black Solid   127.46  113.72   94.24  123.78    sa
+% Arc:   245  289
+/ArrowA     1.00  185.69    1.00 Black Solid   145.00  128.84   94.24  123.78    sa
+% Arc:   246    1
+/ArrowA     1.00   63.97    1.00 Black Solid    97.11  112.04  126.33  171.88    sa
+% Arc:   246  240
+/ArrowA     1.00  182.95    1.00 Black Solid   188.36  175.08  126.33  171.88    sa
+% Arc:   246  259
+/ArrowA     1.00   94.41    1.00 Black Solid   128.36  145.47  126.33  171.88    sa
+% Arc:   246  270
+/ArrowA     1.00  329.73    1.00 Black Solid    90.57  192.75  126.33  171.88    sa
+% Arc:   246  280
+/ArrowA     1.00  113.91    1.00 Black Solid   130.66  162.10  126.33  171.88    sa
+% Arc:   246  289
+/ArrowA     1.00  123.91    1.00 Black Solid   149.21  137.84  126.33  171.88    sa
+% Arc:   247  216
+/ArrowA     1.00  278.52    1.00 Black Solid   181.73  110.92  181.26  123.07  180.13  130.65  181.53  103.26     a
+% Arc:   247  225
+/ArrowA     1.00  143.49    1.00 Black Solid   197.56   91.39  181.53  103.26    sa
+% Arc:   247  232
+/ArrowA     1.00  235.42    1.00 Black Solid   202.43  133.58  181.53  103.26    sa
+% Arc:   247  235
+/ArrowA     1.00  176.44    1.00 Black Solid   221.38  100.78  181.53  103.26    sa
+% Arc:   247  261
+/ArrowA     1.00  257.69    1.00 Black Solid   183.20  110.92  181.53  103.26    sa
+% Arc:   247  288
+/ArrowA     1.00  245.59    1.00 Black Solid   198.84  141.42  181.53  103.26    sa
+% Arc:   248   51
+/ArrowA     1.00  210.27    1.00 Black Solid   278.46  156.54  213.81  118.82    sa
+% Arc:   248  208
+/ArrowA     1.00   27.18    1.00 Black Solid   200.81  114.80  178.42  105.97  166.32   99.76  213.81  118.82     a
+% Arc:   248  215
+/ArrowA     1.00  340.48    1.00 Black Solid   158.29  138.50  213.81  118.82    sa
+% Arc:   248  217
+/ArrowA     1.00  332.84    1.00 Black Solid   169.07  141.77  213.81  118.82    sa
+% Arc:   248  232
+/ArrowA     1.00  284.68    1.00 Black Solid   210.32  132.15  213.81  118.82    sa
+% Arc:   248  261
+/ArrowA     1.00  356.90    1.00 Black Solid   194.86  119.84  213.81  118.82    sa
+% Arc:   248  278
+/ArrowA     1.00   35.37    1.00 Black Solid   212.25  118.07  211.90  118.20  210.48  117.20  213.81  118.82     a
+% Arc:   248  281
+/ArrowA     1.00  323.05    1.00 Black Solid   208.27  122.98  213.81  118.82    sa
+% Arc:   249  222
+/ArrowA     1.00   12.35    1.00 Black Solid   106.74  159.22  122.35  162.63    sa
+% Arc:   249  240
+/ArrowA     1.00  189.69    1.00 Black Solid   188.49  173.92  122.35  162.63    sa
+% Arc:   249  243
+/ArrowA     1.00   80.91    1.00 Black Solid   114.96  116.46  122.35  162.63    sa
+% Arc:   249  259
+/ArrowA     1.00  104.07    1.00 Black Solid   126.72  145.21  122.35  162.63    sa
+% Arc:   249  270
+/ArrowA     1.00  318.94    1.00 Black Solid    89.50  191.25  122.35  162.63    sa
+% Arc:   249  279
+/ArrowA     1.00  315.52    1.00 Black Solid   114.75  173.29   99.99  190.99   90.65  200.16  122.35  162.63     a
+% Arc:   249  283
+/ArrowA     1.00  290.22    1.00 Black Solid   118.33  173.57  122.35  162.63    sa
+% Arc:   250  218
+/ArrowA     1.00   67.38    1.00 Black Solid   154.14  104.11  147.49   92.00  144.22   84.16  158.72  111.27     a
+% Arc:   250  229
+/ArrowA     1.00  263.57    1.00 Black Solid   162.69  146.49  158.72  111.27    sa
+% Arc:   250  243
+/ArrowA     1.00    5.56    1.00 Black Solid   123.06  107.80  158.72  111.27    sa
+% Arc:   250  253
+/ArrowA     1.00  225.52    1.00 Black Solid   188.76  141.86  158.72  111.27    sa
+% Arc:   250  280
+/ArrowA     1.00  304.86    1.00 Black Solid   154.30  120.81  145.65  136.45  139.64  145.08  158.72  111.27     a
+% Arc:   250  281
+/ArrowA     1.00  202.67    1.00 Black Solid   191.67  125.03  158.72  111.27    sa
+% Arc:   251   78
+/ArrowA     1.00  199.77    1.00 Black Solid   222.31  193.53  163.11  172.25    sa
+% Arc:   251  155
+/ArrowA     1.00  211.43    1.00 Black Solid   199.42  194.44  163.11  172.25    sa
+% Arc:   251  211
+/ArrowA     1.00  208.35    1.00 Black Solid   180.96  181.88  163.11  172.25    sa
+% Arc:   251  216
+/ArrowA     1.00  116.82    1.00 Black Solid   174.94  148.86  163.11  172.25    sa
+% Arc:   251  217
+/ArrowA     1.00   84.31    1.00 Black Solid   161.47  155.75  163.11  172.25    sa
+% Arc:   251  226
+/ArrowA     1.00  353.09    1.00 Black Solid   150.20  176.18  126.91  181.38  113.51  183.00  163.11  172.25     a
+% Arc:   251  228
+/ArrowA     1.00  257.61    1.00 Black Solid   164.75  179.68  163.11  172.25    sa
+% Arc:   251  285
+/ArrowA     1.00   64.90    1.00 Black Solid   132.81  107.56  163.11  172.25    sa
+% Arc:   252  234
+/ArrowA     1.00  356.08    1.00 Black Solid   240.53  136.73  232.37  138.29  226.63  138.69  246.12  135.34     a
+% Arc:   252  254
+/ArrowA     1.00  339.49    1.00 Black Solid   217.49  152.21  160.32  179.81  129.20  191.45  246.12  135.34     a
+% Arc:   252  291
+/ArrowA     1.00  252.73    1.00 Black Solid   270.34  182.34  309.61  277.46  325.30  327.94  246.12  135.34     a
+% Arc:   253    3
+/ArrowA     1.00  162.77    1.00 Black Solid   262.41  128.02  195.49  148.78    sa
+% Arc:   253   10
+/ArrowA     1.00  201.18    1.00 Black Solid   257.27  172.72  195.49  148.78    sa
+% Arc:   253  136
+/ArrowA     1.00  247.27    1.00 Black Solid   222.73  213.84  195.49  148.78    sa
+% Arc:   253  216
+/ArrowA     1.00   27.70    1.00 Black Solid   187.84  144.77  195.49  148.78    sa
+% Arc:   253  222
+/ArrowA     1.00  355.18    1.00 Black Solid   106.94  156.25  195.49  148.78    sa
+% Arc:   253  257
+/ArrowA     1.00   34.96    1.00 Black Solid   183.44  143.18  163.00  131.72  152.11  124.11  195.49  148.78     a
+% Arc:   253  259
+/ArrowA     1.00   11.02    1.00 Black Solid   138.53  137.69  195.49  148.78    sa
+% Arc:   253  289
+/ArrowA     1.00   24.84    1.00 Black Solid   163.35  133.90  195.49  148.78    sa
+% Arc:   254  228
+/ArrowA     1.00  172.33    1.00 Black Solid   157.21  190.44  120.40  195.39    sa
+% Arc:   254  245
+/ArrowA     1.00   69.92    1.00 Black Solid    97.54  132.85  120.40  195.39    sa
+% Arc:   254  251
+/ArrowA     1.00  151.48    1.00 Black Solid   154.61  176.81  120.40  195.39    sa
+% Arc:   254  252
+/ArrowA     1.00  159.49    1.00 Black Solid   149.03  178.52  206.20  150.93  237.32  139.29  120.40  195.39     a
+% Arc:   254  291
+/ArrowA     1.00  219.22    1.00 Black Solid   173.96  225.34  273.30  292.55  320.84  331.35  120.40  195.39     a
+% Arc:   256  277
+/ArrowA     1.00  328.14    1.00 Black Solid   225.77   63.91  204.82   79.97  192.29   87.76  236.77   54.06     a
+% Arc:   257  229
+/ArrowA     1.00  241.66    1.00 Black Solid   159.29  147.56  143.91  119.05    sa
+% Arc:   257  249
+/ArrowA     1.00  296.36    1.00 Black Solid   126.60  153.97  143.91  119.05    sa
+% Arc:   257  253
+/ArrowA     1.00  214.96    1.00 Black Solid   155.95  124.65  176.39  136.11  187.28  143.72  143.91  119.05     a
+% Arc:   257  270
+/ArrowA     1.00  308.16    1.00 Black Solid    88.16  189.99  143.91  119.05    sa
+% Arc:   257  280
+/ArrowA     1.00  285.29    1.00 Black Solid   137.09  143.97  143.91  119.05    sa
+% Arc:   259  208
+/ArrowA     1.00  125.49    1.00 Black Solid   151.93  103.77  129.06  135.85    sa
+% Arc:   259  243
+/ArrowA     1.00   66.56    1.00 Black Solid   125.41  130.33  120.38  121.63  117.75  115.56  129.06  135.85     a
+% Arc:   259  280
+/ArrowA     1.00  257.67    1.00 Black Solid   130.19  138.60  131.27  141.12  131.91  144.02  129.06  135.85     a
+% Arc:   259  285
+/ArrowA     1.00   94.58    1.00 Black Solid   128.34  128.23  127.96  116.09  128.57  108.46  129.06  135.85     a
+% Arc:   259  289
+/ArrowA     1.00  171.66    1.00 Black Solid   133.77  134.29  140.24  132.46  145.15  131.74  129.06  135.85     a
+% Arc:   260  109
+/ArrowA     1.00  270.41    1.00 Black Solid   263.51  236.95  264.20  140.01    sa
+% Arc:   260  209
+/ArrowA     1.00   45.43    1.00 Black Solid   257.93  135.55  248.46  127.86  243.07  122.38  264.20  140.01     a
+% Arc:   260  232
+/ArrowA     1.00    3.54    1.00 Black Solid   251.81  141.41  230.03  142.25  217.59  141.48  264.20  140.01     a
+% Arc:   260  276
+/ArrowA     1.00   95.78    1.00 Black Solid   263.42  129.50  263.38  111.58  264.44  101.10  264.20  140.01     a
+% Arc:   261  209
+/ArrowA     1.00  179.94    1.00 Black Solid   196.19  118.41  215.20  116.44  226.33  116.43  185.23  120.35     a
+% Arc:   261  216
+/ArrowA     1.00  286.36    1.00 Black Solid   182.10  131.01  185.23  120.35    sa
+% Arc:   261  225
+/ArrowA     1.00  125.17    1.00 Black Solid   188.81  112.73  195.43  100.78  200.28   93.89  185.23  120.35     a
+% Arc:   261  236
+/ArrowA     1.00   91.01    1.00 Black Solid   186.35   56.54  185.23  120.35    sa
+% Arc:   261  263
+/ArrowA     1.00  118.47    1.00 Black Solid   210.38   73.97  185.23  120.35    sa
+% Arc:   261  268
+/ArrowA     1.00  357.40    1.00 Black Solid   137.33  122.53  185.23  120.35    sa
+% Arc:   261  278
+/ArrowA     1.00  159.34    1.00 Black Solid   187.93  118.75  190.56  117.17  193.50  116.07  185.23  120.35     a
+% Arc:   261  288
+/ArrowA     1.00  244.44    1.00 Black Solid   189.33  126.10  195.14  135.38  198.19  141.75  185.23  120.35     a
+% Arc:   261  291
+/ArrowA     1.00  236.50    1.00 Black Solid   323.29  328.96  185.23  120.35    sa
+% Arc:   262  212
+/ArrowA     1.00  130.51    1.00 Black Solid   133.61  133.96  157.51   99.97  172.00   83.01  122.28  153.17     a
+% Arc:   262  238
+/ArrowA     1.00  260.87    1.00 Black Solid   131.13  208.24  122.28  153.17    sa
+% Arc:   262  242
+/ArrowA     1.00  326.14    1.00 Black Solid   115.14  160.04  102.35  170.71   94.12  176.23  122.28  153.17     a
+% Arc:   262  282
+/ArrowA     1.00  113.80    1.00 Black Solid   124.56  143.89  129.44  128.68  133.29  119.93  122.28  153.17     a
+% Arc:   264  225
+/ArrowA     1.00  283.49    1.00 Black Solid   207.66   76.32  212.18   57.48    sa
+% Arc:   264  261
+/ArrowA     1.00  293.23    1.00 Black Solid   189.01  111.48  212.18   57.48    sa
+% Arc:   264  269
+/ArrowA     1.00  264.48    1.00 Black Solid   216.18   71.87  221.34   98.12  222.77  112.99  212.18   57.48     a
+% Arc:   264  277
+/ArrowA     1.00  312.72    1.00 Black Solid   206.92   65.67  197.16   78.75  190.56   85.90  212.18   57.48     a
+% Arc:   265  227
+/ArrowA     1.00  224.44    1.00 Black Solid   105.54  157.01  116.85  165.94  123.12  172.10   98.29  152.04     a
+% Arc:   265  229
+/ArrowA     1.00  183.47    1.00 Black Solid   154.20  155.43   98.29  152.04    sa
+% Arc:   265  242
+/ArrowA     1.00  291.42    1.00 Black Solid    90.03  173.11   98.29  152.04    sa
+% Arc:   265  244
+/ArrowA     1.00  341.48    1.00 Black Solid    94.20  154.26   88.71  156.96   84.29  158.44   98.29  152.04     a
+% Arc:   265  245
+/ArrowA     1.00   81.78    1.00 Black Solid    95.59  133.34   98.29  152.04    sa
+% Arc:   265  250
+/ArrowA     1.00  145.99    1.00 Black Solid   150.72  116.66   98.29  152.04    sa
+% Arc:   265  268
+/ArrowA     1.00  135.43    1.00 Black Solid   120.85  129.81   98.29  152.04    sa
+% Arc:   265  279
+/ArrowA     1.00  284.31    1.00 Black Solid    86.57  197.98   98.29  152.04    sa
+% Arc:   265  280
+/ArrowA     1.00  181.96    1.00 Black Solid   124.93  152.95   98.29  152.04    sa
+% Arc:   266  213
+/ArrowA     1.00  274.52    1.00 Black Solid    89.55  125.00   92.79   84.06    sa
+% Arc:   266  214
+/ArrowA     1.00  235.77    1.00 Black Solid    98.54   89.97  107.18  100.10  111.82  106.92   92.79   84.06     a
+% Arc:   266  224
+/ArrowA     1.00  259.61    1.00 Black Solid    97.41   96.50  103.90  118.99  106.29  132.05   92.79   84.06     a
+% Arc:   266  268
+/ArrowA     1.00  228.16    1.00 Black Solid   121.24  115.83   92.79   84.06    sa
+% Arc:   266  285
+/ArrowA     1.00  207.40    1.00 Black Solid   100.53   86.48  112.70   91.19  119.90   94.93   92.79   84.06     a
+% Arc:   267  209
+/ArrowA     1.00  227.41    1.00 Black Solid   204.25   85.49  220.55  100.00  229.00  109.19  194.33   77.91     a
+% Arc:   267  221
+/ArrowA     1.00  340.82    1.00 Black Solid   183.41   81.71  194.33   77.91    sa
+% Arc:   267  257
+/ArrowA     1.00  320.77    1.00 Black Solid   151.40  112.96  194.33   77.91    sa
+% Arc:   267  273
+/ArrowA     1.00  278.50    1.00 Black Solid   183.73  148.88  194.33   77.91    sa
+% Arc:   267  275
+/ArrowA     1.00   97.33    1.00 Black Solid   197.93   49.94  194.33   77.91    sa
+% Arc:   269  189
+/ArrowA     1.00  279.22    1.00 Black Solid   211.12  203.77  224.31  122.50    sa
+% Arc:   269  225
+/ArrowA     1.00   67.71    1.00 Black Solid   219.63  115.11  212.81  102.50  209.49   94.40  224.31  122.50     a
+% Arc:   269  261
+/ArrowA     1.00    3.18    1.00 Black Solid   194.86  120.87  224.31  122.50    sa
+% Arc:   269  264
+/ArrowA     1.00   84.48    1.00 Black Solid   220.31  108.11  215.15   81.87  213.72   67.00  224.31  122.50     a
+% Arc:   269  277
+/ArrowA     1.00   41.20    1.00 Black Solid   215.11  116.93  200.13  106.32  192.04   99.23  224.31  122.50     a
+% Arc:   269  278
+/ArrowA     1.00   30.36    1.00 Black Solid   220.10  120.94  214.77  118.73  210.90  116.46  224.31  122.50     a
+% Arc:   272  274
+/ArrowA     1.00  188.66    1.00 Black Solid    53.31  168.81   80.01  170.24   94.78  172.49   38.39  169.16     a
+% Arc:   272  279
+/ArrowA     1.00  219.77    1.00 Black Solid    76.82  201.14   38.39  169.16    sa
+% Arc:   273   54
+/ArrowA     1.00  184.78    1.00 Black Solid   242.11  163.43  182.24  158.42    sa
+% Arc:   273  158
+/ArrowA     1.00  295.75    1.00 Black Solid   142.65  240.50  182.24  158.42    sa
+% Arc:   273  185
+/ArrowA     1.00  199.86    1.00 Black Solid   265.27  188.40  182.24  158.42    sa
+% Arc:   273  224
+/ArrowA     1.00   17.98    1.00 Black Solid   165.10  156.01  134.33  149.21  117.86  143.87  182.24  158.42     a
+% Arc:   273  268
+/ArrowA     1.00   32.99    1.00 Black Solid   135.79  128.26  182.24  158.42    sa
+% Arc:   274  222
+/ArrowA     1.00   66.51    1.00 Black Solid   101.13  165.95  104.37  173.42    sa
+% Arc:   274  224
+/ArrowA     1.00   97.51    1.00 Black Solid   107.33  151.00  104.37  173.42    sa
+% Arc:   274  238
+/ArrowA     1.00  242.54    1.00 Black Solid   111.40  182.59  122.34  199.27  127.66  209.52  104.37  173.42     a
+% Arc:   274  242
+/ArrowA     1.00  339.38    1.00 Black Solid   101.47  175.14   98.40  176.93   95.24  178.12  104.37  173.42     a
+% Arc:   274  259
+/ArrowA     1.00  123.36    1.00 Black Solid   123.79  143.93  104.37  173.42    sa
+% Arc:   274  262
+/ArrowA     1.00  131.64    1.00 Black Solid   115.92  160.43  104.37  173.42    sa
+% Arc:   274  268
+/ArrowA     1.00  114.80    1.00 Black Solid   123.62  131.76  104.37  173.42    sa
+% Arc:   274  270
+/ArrowA     1.00  312.40    1.00 Black Solid    88.77  190.50  104.37  173.42    sa
+% Arc:   274  272
+/ArrowA     1.00    8.66    1.00 Black Solid    89.45  173.77   62.74  172.35   47.98  170.10  104.37  173.42     a
+% Arc:   274  279
+/ArrowA     1.00  300.66    1.00 Black Solid    89.17  199.06  104.37  173.42    sa
+% Arc:   275  235
+/ArrowA     1.00  246.95    1.00 Black Solid   207.50   53.24  220.73   77.47  226.74   91.60  199.12   40.36     a
+% Arc:   276  232
+/ArrowA     1.00  318.66    1.00 Black Solid   215.22  135.16  264.88   91.46    sa
+% Arc:   276  260
+/ArrowA     1.00  275.78    1.00 Black Solid   265.66  101.97  265.70  119.89  264.63  130.38  264.88   91.46     a
+% Arc:   276  263
+/ArrowA     1.00   27.56    1.00 Black Solid   223.61   69.93  264.88   91.46    sa
+% Arc:   277  221
+/ArrowA     1.00   39.81    1.00 Black Solid   181.68   91.06  184.41   93.33    sa
+% Arc:   277  225
+/ArrowA     1.00  159.95    1.00 Black Solid   196.29   89.00  184.41   93.33    sa
+% Arc:   277  256
+/ArrowA     1.00  148.14    1.00 Black Solid   195.41   83.48  216.36   67.42  228.90   59.63  184.41   93.33     a
+% Arc:   277  261
+/ArrowA     1.00  268.36    1.00 Black Solid   184.91  110.71  184.41   93.33    sa
+% Arc:   277  264
+/ArrowA     1.00  132.72    1.00 Black Solid   189.68   85.14  199.43   72.06  206.04   64.91  184.41   93.33     a
+% Arc:   277  269
+/ArrowA     1.00  221.20    1.00 Black Solid   193.61   98.90  208.59  109.52  216.68  116.60  184.41   93.33     a
+% Arc:   277  282
+/ArrowA     1.00  339.75    1.00 Black Solid   145.75  107.60  184.41   93.33    sa
+% Arc:   277  287
+/ArrowA     1.00  176.85    1.00 Black Solid   195.01   90.85  213.39   87.94  224.25   87.34  184.41   93.33     a
+% Arc:   277  288
+/ArrowA     1.00  252.11    1.00 Black Solid   199.81  141.04  184.41   93.33    sa
+% Arc:   278  209
+/ArrowA     1.00  186.45    1.00 Black Solid   226.36  114.83  202.29  112.11    sa
+% Arc:   278  221
+/ArrowA     1.00   49.26    1.00 Black Solid   195.97  106.94  186.34   97.96  181.01   91.77  202.29  112.11     a
+% Arc:   278  240
+/ArrowA     1.00  278.85    1.00 Black Solid   202.58  126.41  201.15  151.85  198.95  165.98  202.29  112.11     a
+% Arc:   278  248
+/ArrowA     1.00  215.37    1.00 Black Solid   203.86  112.86  204.21  112.73  205.62  113.74  202.29  112.11     a
+% Arc:   278  261
+/ArrowA     1.00  339.34    1.00 Black Solid   199.59  113.71  196.96  115.29  194.02  116.40  202.29  112.11     a
+% Arc:   278  269
+/ArrowA     1.00  210.36    1.00 Black Solid   206.50  113.67  211.83  115.89  215.70  118.16  202.29  112.11     a
+% Arc:   278  281
+/ArrowA     1.00  280.87    1.00 Black Solid   202.25  114.70  202.33  116.69  201.84  119.23  202.29  112.11     a
+% Arc:   279  222
+/ArrowA     1.00  109.57    1.00 Black Solid    86.11  196.11   90.77  177.05   94.59  166.33   84.22  207.34     a
+% Arc:   279  238
+/ArrowA     1.00  192.18    1.00 Black Solid   123.21  215.75   84.22  207.34    sa
+% Arc:   279  242
+/ArrowA     1.00  100.04    1.00 Black Solid    84.22  202.60   84.49  196.31   85.32  191.64   84.22  207.34     a
+% Arc:   279  249
+/ArrowA     1.00  135.52    1.00 Black Solid    91.83  196.68  106.58  178.98  115.92  169.81   84.22  207.34     a
+% Arc:   279  270
+/ArrowA     1.00   79.09    1.00 Black Solid    84.16  207.04   84.22  207.34    sa
+% Arc:   280  220
+/ArrowA     1.00   33.50    1.00 Black Solid   121.33  147.52   98.55  135.48   86.50  127.50  134.58  153.29     a
+% Arc:   280  243
+/ArrowA     1.00   65.57    1.00 Black Solid   117.50  115.68  134.58  153.29    sa
+% Arc:   280  250
+/ArrowA     1.00  124.86    1.00 Black Solid   139.00  143.74  147.65  128.10  153.66  119.48  134.58  153.29     a
+% Arc:   280  259
+/ArrowA     1.00   77.67    1.00 Black Solid   133.45  150.54  132.37  148.02  131.73  145.11  134.58  153.29     a
+% Arc:   280  268
+/ArrowA     1.00   77.23    1.00 Black Solid   129.85  132.41  134.58  153.29    sa
+% Arc:   280  273
+/ArrowA     1.00  186.17    1.00 Black Solid   172.65  157.40  134.58  153.29    sa
+% Arc:   280  281
+/ArrowA     1.00  159.60    1.00 Black Solid   191.50  132.11  134.58  153.29    sa
+% Arc:   281  108
+/ArrowA     1.00  234.74    1.00 Black Solid   236.64  179.82  200.56  128.79    sa
+% Arc:   281  209
+/ArrowA     1.00  164.93    1.00 Black Solid   207.65  125.47  219.25  120.93  226.80  118.90  200.56  128.79     a
+% Arc:   281  231
+/ArrowA     1.00  139.57    1.00 Black Solid   209.89  117.49  228.06   98.65  239.21   89.15  200.56  128.79     a
+% Arc:   281  235
+/ArrowA     1.00  141.83    1.00 Black Solid   206.45  122.20  216.84  112.08  223.78  106.62  200.56  128.79     a
+% Arc:   281  240
+/ArrowA     1.00  278.16    1.00 Black Solid   200.89  138.90  200.23  155.96  198.80  165.97  200.56  128.79     a
+% Arc:   281  263
+/ArrowA     1.00  102.87    1.00 Black Solid   212.87   74.92  200.56  128.79    sa
+% Arc:   281  278
+/ArrowA     1.00  100.87    1.00 Black Solid   200.60  126.20  200.52  124.22  201.01  121.67  200.56  128.79     a
+% Arc:   282  213
+/ArrowA     1.00  338.65    1.00 Black Solid   126.63  117.03  108.48  126.34   97.52  130.62  136.69  110.91     a
+% Arc:   282  249
+/ArrowA     1.00  285.56    1.00 Black Solid   124.88  153.32  136.69  110.91    sa
+% Arc:   282  262
+/ArrowA     1.00  293.80    1.00 Black Solid   134.41  120.20  129.53  135.40  125.67  144.15  136.69  110.91     a
+% Arc:   282  273
+/ArrowA     1.00  226.22    1.00 Black Solid   175.55  151.47  136.69  110.91    sa
+% Arc:   284  218
+/ArrowA     1.00  160.61    1.00 Black Solid   108.98   88.65  122.50   82.20  131.05   79.19  101.07   93.10     a
+% Arc:   284  220
+/ArrowA     1.00  312.75    1.00 Black Solid    96.89   99.60   89.59  109.50   84.34  115.18  101.07   93.10     a
+% Arc:   284  259
+/ArrowA     1.00  236.76    1.00 Black Solid   123.79  127.76  101.07   93.10    sa
+% Arc:   284  268
+/ArrowA     1.00  228.40    1.00 Black Solid   121.25  115.82  101.07   93.10    sa
+% Arc:   284  280
+/ArrowA     1.00  240.89    1.00 Black Solid   129.89  144.85  101.07   93.10    sa
+% Arc:   284  285
+/ArrowA     1.00  191.60    1.00 Black Solid   119.28   96.83  101.07   93.10    sa
+% Arc:   285  208
+/ArrowA     1.00  174.21    1.00 Black Solid   147.89   96.87  128.72   98.82    sa
+% Arc:   285  243
+/ArrowA     1.00  332.07    1.00 Black Solid   121.97  102.40  128.72   98.82    sa
+% Arc:   285  259
+/ArrowA     1.00  274.58    1.00 Black Solid   129.45  106.44  129.82  118.58  129.21  126.21  128.72   98.82     a
+% Arc:   285  266
+/ArrowA     1.00   27.40    1.00 Black Solid   120.98   96.39  108.81   91.68  101.61   87.95  128.72   98.82     a
+% Arc:   285  268
+/ArrowA     1.00  272.59    1.00 Black Solid   128.06  113.37  128.72   98.82    sa
+% Arc:   286   42
+/ArrowA     1.00  232.27    1.00 Black Solid   260.78  186.76  236.59  155.51    sa
+% Arc:   286   85
+/ArrowA     1.00  231.52    1.00 Black Solid   271.15  198.99  236.59  155.51    sa
+% Arc:   286  101
+/ArrowA     1.00  219.71    1.00 Black Solid   279.80  191.40  236.59  155.51    sa
+% Arc:   286  140
+/ArrowA     1.00  217.02    1.00 Black Solid   298.84  202.45  236.59  155.51    sa
+% Arc:   286  202
+/ArrowA     1.00  212.58    1.00 Black Solid   251.04  164.74  236.59  155.51    sa
+% Arc:   286  216
+/ArrowA     1.00   19.91    1.00 Black Solid   223.57  153.24  200.98  147.52  188.55  143.02  236.59  155.51     a
+% Arc:   286  228
+/ArrowA     1.00  339.33    1.00 Black Solid   221.31  164.58  192.19  178.89  175.57  185.16  236.59  155.51     a
+% Arc:   286  283
+/ArrowA     1.00  347.45    1.00 Black Solid   124.42  180.49  236.59  155.51    sa
+% Arc:   287  219
+/ArrowA     1.00  230.66    1.00 Black Solid   236.09   88.21  238.21   89.97  240.10   92.27  233.83   86.27     a
+% Arc:   287  239
+/ArrowA     1.00  168.38    1.00 Black Solid   261.60   80.56  233.83   86.27    sa
+% Arc:   287  264
+/ArrowA     1.00   53.06    1.00 Black Solid   217.99   65.19  233.83   86.27    sa
+% Arc:   287  269
+/ArrowA     1.00  284.67    1.00 Black Solid   226.79  113.18  233.83   86.27    sa
+% Arc:   287  277
+/ArrowA     1.00  356.85    1.00 Black Solid   223.24   88.74  204.86   91.66  194.00   92.26  233.83   86.27     a
+% Arc:   287  281
+/ArrowA     1.00  308.05    1.00 Black Solid   206.51  121.19  233.83   86.27    sa
+% Arc:   287  288
+/ArrowA     1.00  300.88    1.00 Black Solid   228.07  101.38  215.56  127.80  207.26  141.68  233.83   86.27     a
+% Arc:   288   82
+/ArrowA     1.00  277.91    1.00 Black Solid   194.10  212.82  202.79  150.22    sa
+% Arc:   288  155
+/ArrowA     1.00  264.37    1.00 Black Solid   206.69  189.83  202.79  150.22    sa
+% Arc:   288  216
+/ArrowA     1.00   23.01    1.00 Black Solid   188.19  144.02  202.79  150.22    sa
+% Arc:   288  219
+/ArrowA     1.00  135.73    1.00 Black Solid   211.65  137.90  229.21  117.08  240.08  106.49  202.79  150.22     a
+% Arc:   288  228
+/ArrowA     1.00  312.78    1.00 Black Solid   173.35  182.05  202.79  150.22    sa
+% Arc:   288  239
+/ArrowA     1.00  133.58    1.00 Black Solid   264.36   85.53  202.79  150.22    sa
+% Arc:   288  261
+/ArrowA     1.00   64.44    1.00 Black Solid   198.68  144.48  192.88  135.20  189.83  128.83  202.79  150.22     a
+% Arc:   288  269
+/ArrowA     1.00  127.78    1.00 Black Solid   218.38  130.12  202.79  150.22    sa
+% Arc:   288  287
+/ArrowA     1.00  120.88    1.00 Black Solid   208.55  135.11  221.06  108.69  229.36   94.81  202.79  150.22     a
+% Arc:   289  131
+/ArrowA     1.00  252.80    1.00 Black Solid   170.46  181.07  154.60  129.83    sa
+% Arc:   289  259
+/ArrowA     1.00  351.66    1.00 Black Solid   149.89  131.39  143.42  133.22  138.51  133.94  154.60  129.83     a
+% Arc:   289  268
+/ArrowA     1.00   14.31    1.00 Black Solid   137.05  125.36  154.60  129.83    sa
+% Arc:   289  281
+/ArrowA     1.00  178.65    1.00 Black Solid   190.91  128.98  154.60  129.83    sa
+% Arc:   291  234
+/ArrowA     1.00   60.49    1.00 Black Solid   221.87  148.28  328.67  336.98    sa
+% Arc:   291  252
+/ArrowA     1.00   72.73    1.00 Black Solid   304.44  289.99  265.18  194.87  249.48  144.38  328.67  336.98     a
+% Arc:   291  254
+/ArrowA     1.00   39.22    1.00 Black Solid   275.11  307.03  175.77  239.82  128.23  201.03  328.67  336.98     a
+% Change to Solid line
+Solid setdash
+/ic { Yellow } def 
+/bc { Black } def 
+/bw {     0.50 } def 
+/r {     0.00 } def 
+/q {     0.00 } def 
+% Vertex:     1
+/ellipse    6.40    6.40    0.00   92.88  103.37 fa
+/ic { LimeGreen } def 
+% Vertex:     2
+/ellipse    6.40    6.40    0.00  125.21  268.11 fa
+% Vertex:     3
+/ellipse    6.40    6.40    0.00  271.64  125.19 fa
+/ic { Yellow } def 
+% Vertex:     4
+/ellipse    6.40    6.40    0.00  148.08  334.41 fa
+% Vertex:     5
+/ellipse    6.40    6.40    0.00  239.29  287.02 fa
+/ic { LimeGreen } def 
+% Vertex:     6
+/ellipse    6.40    6.40    0.00  259.19  272.09 fa
+% Vertex:     7
+/ellipse    6.40    6.40    0.00  305.90  250.58 fa
+% Vertex:     8
+/ellipse    6.40    6.40    0.00  267.14  153.07 fa
+/ic { Yellow } def 
+% Vertex:     9
+/ellipse    6.40    6.40    0.00  220.37  256.41 fa
+/ic { LimeGreen } def 
+% Vertex:    10
+/ellipse    6.40    6.40    0.00  266.27  176.19 fa
+/ic { Yellow } def 
+% Vertex:    11
+/ellipse    6.40    6.40    0.00   79.16  248.77 fa
+/ic { LimeGreen } def 
+% Vertex:    12
+/ellipse    6.40    6.40    0.00  314.16  238.17 fa
+% Vertex:    13
+/ellipse    6.40    6.40    0.00  173.40  222.92 fa
+% Vertex:    14
+/ellipse    6.40    6.40    0.00  128.02  358.20 fa
+% Vertex:    15
+/ellipse    6.40    6.40    0.00  144.62  275.46 fa
+% Vertex:    16
+/ellipse    6.40    6.40    0.00  192.82  233.19 fa
+/ic { Yellow } def 
+% Vertex:    17
+/ellipse    6.40    6.40    0.00  299.89  164.35 fa
+% Vertex:    18
+/ellipse    6.40    6.40    0.00  132.54  299.28 fa
+% Vertex:    19
+/ellipse    6.40    6.40    0.00  295.36  185.40 fa
+% Vertex:    20
+/ellipse    6.40    6.40    0.00  156.23  318.23 fa
+% Vertex:    21
+/ellipse    6.40    6.40    0.00  315.45  264.74 fa
+% Vertex:    22
+/ellipse    6.40    6.40    0.00  318.77  301.12 fa
+% Vertex:    23
+/ellipse    6.40    6.40    0.00   90.95  281.23 fa
+% Vertex:    24
+/ellipse    6.40    6.40    0.00   78.54  308.91 fa
+% Vertex:    25
+/ellipse    6.40    6.40    0.00  235.94  252.77 fa
+% Vertex:    26
+/ellipse    6.40    6.40    0.00  205.62  310.08 fa
+/ic { LimeGreen } def 
+% Vertex:    27
+/ellipse    6.40    6.40    0.00  283.90  249.45 fa
+/ic { Yellow } def 
+% Vertex:    28
+/ellipse    6.40    6.40    0.00  253.25  306.97 fa
+/ic { LimeGreen } def 
+% Vertex:    29
+/ellipse    6.40    6.40    0.00  224.38  234.21 fa
+% Vertex:    30
+/ellipse    6.40    6.40    0.00  202.99  255.30 fa
+% Vertex:    31
+/ellipse    6.40    6.40    0.00  246.90  181.55 fa
+/ic { Yellow } def 
+% Vertex:    32
+/ellipse    6.40    6.40    0.00  236.26  319.33 fa
+% Vertex:    33
+/ellipse    6.40    6.40    0.00  300.51  314.02 fa
+% Vertex:    34
+/ellipse    6.40    6.40    0.00  378.23  165.18 fa
+% Vertex:    35
+/ellipse    6.40    6.40    0.00  264.59  309.59 fa
+/ic { LimeGreen } def 
+% Vertex:    36
+/ellipse    6.40    6.40    0.00  221.81  354.73 fa
+% Vertex:    37
+/ellipse    6.40    6.40    0.00  304.73  237.00 fa
+% Vertex:    38
+/ellipse    6.40    6.40    0.00  235.36  298.66 fa
+% Vertex:    39
+/ellipse    6.40    6.40    0.00  209.40  233.54 fa
+/ic { Yellow } def 
+% Vertex:    40
+/ellipse    6.40    6.40    0.00  273.66  280.74 fa
+% Vertex:    41
+/ellipse    6.40    6.40    0.00  280.36  181.33 fa
+% Vertex:    42
+/ellipse    6.40    6.40    0.00  266.70  194.38 fa
+/ic { LimeGreen } def 
+% Vertex:    43
+/ellipse    6.40    6.40    0.00  219.96  338.40 fa
+/ic { Yellow } def 
+% Vertex:    44
+/ellipse    6.40    6.40    0.00  335.37  181.85 fa
+/ic { LimeGreen } def 
+% Vertex:    45
+/ellipse    6.40    6.40    0.00  346.72  244.07 fa
+/ic { Yellow } def 
+% Vertex:    46
+/ellipse    6.40    6.40    0.00  202.82  347.38 fa
+% Vertex:    47
+/ellipse    6.40    6.40    0.00   38.90  300.80 fa
+/ic { LimeGreen } def 
+% Vertex:    48
+/ellipse    6.40    6.40    0.00  165.71  271.25 fa
+% Vertex:    49
+/ellipse    6.40    6.40    0.00  142.15  335.06 fa
+% Vertex:    50
+/ellipse    6.40    6.40    0.00  381.11  243.89 fa
+% Vertex:    51
+/ellipse    6.40    6.40    0.00  286.81  161.38 fa
+% Vertex:    52
+/ellipse    6.40    6.40    0.00  201.72  324.66 fa
+% Vertex:    53
+/ellipse    6.40    6.40    0.00  261.44  260.98 fa
+% Vertex:    54
+/ellipse    6.40    6.40    0.00  251.72  164.25 fa
+/ic { Yellow } def 
+% Vertex:    55
+/ellipse    6.40    6.40    0.00  317.83  288.73 fa
+% Vertex:    56
+/ellipse    6.40    6.40    0.00  230.57  261.63 fa
+/ic { LimeGreen } def 
+% Vertex:    57
+/ellipse    6.40    6.40    0.00  180.03  309.27 fa
+% Vertex:    58
+/ellipse    6.40    6.40    0.00  156.23  227.55 fa
+/ic { Yellow } def 
+% Vertex:    59
+/ellipse    6.40    6.40    0.00  104.73  253.93 fa
+/ic { LimeGreen } def 
+% Vertex:    60
+/ellipse    6.40    6.40    0.00  360.94  172.18 fa
+/ic { Yellow } def 
+% Vertex:    61
+/ellipse    6.40    6.40    0.00  198.90  184.90 fa
+/ic { LimeGreen } def 
+% Vertex:    62
+/ellipse    6.40    6.40    0.00  373.10  102.99 fa
+% Vertex:    63
+/ellipse    6.40    6.40    0.00  150.14  241.17 fa
+/ic { Yellow } def 
+% Vertex:    64
+/ellipse    6.40    6.40    0.00  255.41  285.25 fa
+/ic { LimeGreen } def 
+% Vertex:    65
+/ellipse    6.40    6.40    0.00  244.17  266.11 fa
+/ic { Yellow } def 
+% Vertex:    66
+/ellipse    6.40    6.40    0.00   88.28  260.59 fa
+% Vertex:    67
+/ellipse    6.40    6.40    0.00  278.33  337.48 fa
+/ic { LimeGreen } def 
+% Vertex:    68
+/ellipse    6.40    6.40    0.00  336.20  368.16 fa
+% Vertex:    69
+/ellipse    6.40    6.40    0.00  272.43  252.73 fa
+% Vertex:    70
+/ellipse    6.40    6.40    0.00  153.60  218.76 fa
+/ic { Yellow } def 
+% Vertex:    71
+/ellipse    6.40    6.40    0.00  301.08  307.06 fa
+% Vertex:    72
+/ellipse    6.40    6.40    0.00  252.31  223.58 fa
+/ic { LimeGreen } def 
+% Vertex:    73
+/ellipse    6.40    6.40    0.00  330.71  175.65 fa
+/ic { Yellow } def 
+% Vertex:    74
+/ellipse    6.40    6.40    0.00  126.10  281.66 fa
+/ic { LimeGreen } def 
+% Vertex:    75
+/ellipse    6.40    6.40    0.00  256.64  351.03 fa
+% Vertex:    76
+/ellipse    6.40    6.40    0.00  207.07  377.70 fa
+/ic { Yellow } def 
+% Vertex:    77
+/ellipse    6.40    6.40    0.00  230.42  326.84 fa
+/ic { LimeGreen } def 
+% Vertex:    78
+/ellipse    6.40    6.40    0.00  231.38  196.82 fa
+/ic { Yellow } def 
+% Vertex:    79
+/ellipse    6.40    6.40    0.00  182.89  266.72 fa
+/ic { LimeGreen } def 
+% Vertex:    80
+/ellipse    6.40    6.40    0.00  288.36  294.94 fa
+/ic { Yellow } def 
+% Vertex:    81
+/ellipse    6.40    6.40    0.00  356.08  321.71 fa
+/ic { LimeGreen } def 
+% Vertex:    82
+/ellipse    6.40    6.40    0.00  192.76  222.38 fa
+/ic { Yellow } def 
+% Vertex:    83
+/ellipse    6.40    6.40    0.00  264.71  206.11 fa
+% Vertex:    84
+/ellipse    6.40    6.40    0.00  185.19  325.14 fa
+/ic { LimeGreen } def 
+% Vertex:    85
+/ellipse    6.40    6.40    0.00  277.11  206.58 fa
+/ic { Yellow } def 
+% Vertex:    86
+/ellipse    6.40    6.40    0.00  181.20  271.09 fa
+% Vertex:    87
+/ellipse    6.40    6.40    0.00  231.23  208.61 fa
+% Vertex:    88
+/ellipse    6.40    6.40    0.00  318.52  131.17 fa
+% Vertex:    89
+/ellipse    6.40    6.40    0.00  334.92  215.53 fa
+% Vertex:    90
+/ellipse    6.40    6.40    0.00  294.23  172.68 fa
+% Vertex:    91
+/ellipse    6.40    6.40    0.00  283.94  310.94 fa
+/ic { LimeGreen } def 
+% Vertex:    92
+/ellipse    6.40    6.40    0.00  157.54  275.99 fa
+/ic { Yellow } def 
+% Vertex:    93
+/ellipse    6.40    6.40    0.00  302.23  274.67 fa
+/ic { LimeGreen } def 
+% Vertex:    94
+/ellipse    6.40    6.40    0.00  159.48  287.59 fa
+% Vertex:    95
+/ellipse    6.40    6.40    0.00  260.03  349.13 fa
+/ic { Yellow } def 
+% Vertex:    96
+/ellipse    6.40    6.40    0.00  378.23  359.28 fa
+% Vertex:    97
+/ellipse    6.40    6.40    0.00  208.57  342.35 fa
+/ic { LimeGreen } def 
+% Vertex:    98
+/ellipse    6.40    6.40    0.00  250.11  202.59 fa
+/ic { Yellow } def 
+% Vertex:    99
+/ellipse    6.40    6.40    0.00  133.36  245.41 fa
+% Vertex:   100
+/ellipse    6.40    6.40    0.00  242.05  348.84 fa
+/ic { LimeGreen } def 
+% Vertex:   101
+/ellipse    6.40    6.40    0.00  287.20  197.59 fa
+/ic { Yellow } def 
+% Vertex:   102
+/ellipse    6.40    6.40    0.00  338.91  269.38 fa
+/ic { LimeGreen } def 
+% Vertex:   103
+/ellipse    6.40    6.40    0.00  261.24  330.32 fa
+/ic { Yellow } def 
+% Vertex:   104
+/ellipse    6.40    6.40    0.00  286.63  332.99 fa
+/ic { LimeGreen } def 
+% Vertex:   105
+/ellipse    6.40    6.40    0.00  204.98  328.10 fa
+/ic { Yellow } def 
+% Vertex:   106
+/ellipse    6.40    6.40    0.00   94.18  321.11 fa
+% Vertex:   107
+/ellipse    6.40    6.40    0.00  188.20  237.58 fa
+/ic { LimeGreen } def 
+% Vertex:   108
+/ellipse    6.40    6.40    0.00  242.19  187.71 fa
+/ic { Yellow } def 
+% Vertex:   109
+/ellipse    6.40    6.40    0.00  263.48  246.60 fa
+/ic { LimeGreen } def 
+% Vertex:   110
+/ellipse    6.40    6.40    0.00  200.64  298.52 fa
+/ic { Yellow } def 
+% Vertex:   111
+/ellipse    6.40    6.40    0.00  239.08  308.94 fa
+/ic { LimeGreen } def 
+% Vertex:   112
+/ellipse    6.40    6.40    0.00  221.38  286.14 fa
+/ic { Yellow } def 
+% Vertex:   113
+/ellipse    6.40    6.40    0.00  178.28  207.56 fa
+/ic { LimeGreen } def 
+% Vertex:   114
+/ellipse    6.40    6.40    0.00  169.51  300.19 fa
+% Vertex:   115
+/ellipse    6.40    6.40    0.00  230.16  176.25 fa
+% Vertex:   116
+/ellipse    6.40    6.40    0.00  230.05  337.97 fa
+/ic { Yellow } def 
+% Vertex:   117
+/ellipse    6.40    6.40    0.00  249.99  252.18 fa
+/ic { LimeGreen } def 
+% Vertex:   118
+/ellipse    6.40    6.40    0.00  327.58  213.68 fa
+/ic { Yellow } def 
+% Vertex:   119
+/ellipse    6.40    6.40    0.00  274.84  230.00 fa
+% Vertex:   120
+/ellipse    6.40    6.40    0.00  278.92  244.08 fa
+% Vertex:   121
+/ellipse    6.40    6.40    0.00  221.71  374.64 fa
+/ic { LimeGreen } def 
+% Vertex:   122
+/ellipse    6.40    6.40    0.00  164.44  239.36 fa
+% Vertex:   123
+/ellipse    6.40    6.40    0.00  107.12  301.26 fa
+% Vertex:   124
+/ellipse    6.40    6.40    0.00  211.64  281.87 fa
+% Vertex:   125
+/ellipse    6.40    6.40    0.00  187.01  198.14 fa
+% Vertex:   126
+/ellipse    6.40    6.40    0.00  323.78  200.22 fa
+% Vertex:   127
+/ellipse    6.40    6.40    0.00  289.61  127.36 fa
+/ic { Yellow } def 
+% Vertex:   128
+/ellipse    6.40    6.40    0.00  278.15  325.04 fa
+/ic { LimeGreen } def 
+% Vertex:   129
+/ellipse    6.40    6.40    0.00  229.31  363.10 fa
+% Vertex:   130
+/ellipse    6.40    6.40    0.00  292.41  148.98 fa
+% Vertex:   131
+/ellipse    6.40    6.40    0.00  173.30  190.30 fa
+/ic { Yellow } def 
+% Vertex:   132
+/ellipse    6.40    6.40    0.00  310.31  145.09 fa
+% Vertex:   133
+/ellipse    6.40    6.40    0.00  319.53  174.05 fa
+% Vertex:   134
+/ellipse    6.40    6.40    0.00  316.13  279.16 fa
+% Vertex:   135
+/ellipse    6.40    6.40    0.00  194.54  270.89 fa
+/ic { LimeGreen } def 
+% Vertex:   136
+/ellipse    6.40    6.40    0.00  226.49  222.73 fa
+% Vertex:   137
+/ellipse    6.40    6.40    0.00  346.14  192.18 fa
+% Vertex:   138
+/ellipse    6.40    6.40    0.00  283.32  282.46 fa
+/ic { Yellow } def 
+% Vertex:   139
+/ellipse    6.40    6.40    0.00  176.12  236.36 fa
+/ic { LimeGreen } def 
+% Vertex:   140
+/ellipse    6.40    6.40    0.00  306.54  208.26 fa
+% Vertex:   141
+/ellipse    6.40    6.40    0.00  239.57  230.87 fa
+% Vertex:   142
+/ellipse    6.40    6.40    0.00  299.05  299.13 fa
+/ic { Yellow } def 
+% Vertex:   143
+/ellipse    6.40    6.40    0.00  151.45  202.10 fa
+/ic { LimeGreen } def 
+% Vertex:   144
+/ellipse    6.40    6.40    0.00  345.31  227.38 fa
+/ic { Yellow } def 
+% Vertex:   145
+/ellipse    6.40    6.40    0.00  254.26  230.54 fa
+/ic { LimeGreen } def 
+% Vertex:   146
+/ellipse    6.40    6.40    0.00  165.89  253.31 fa
+% Vertex:   147
+/ellipse    6.40    6.40    0.00  126.36  242.54 fa
+% Vertex:   148
+/ellipse    6.40    6.40    0.00  317.04  146.39 fa
+% Vertex:   149
+/ellipse    6.40    6.40    0.00  330.32  144.61 fa
+/ic { Yellow } def 
+% Vertex:   150
+/ellipse    6.40    6.40    0.00  313.60  202.54 fa
+% Vertex:   151
+/ellipse    6.40    6.40    0.00  255.13  362.35 fa
+/ic { LimeGreen } def 
+% Vertex:   152
+/ellipse    6.40    6.40    0.00  140.74  305.16 fa
+% Vertex:   153
+/ellipse    6.40    6.40    0.00  229.62  308.19 fa
+% Vertex:   154
+/ellipse    6.40    6.40    0.00  297.01  262.44 fa
+/ic { Yellow } def 
+% Vertex:   155
+/ellipse    6.40    6.40    0.00  207.68  199.43 fa
+% Vertex:   156
+/ellipse    6.40    6.40    0.00  263.41  252.47 fa
+/ic { LimeGreen } def 
+% Vertex:   157
+/ellipse    6.40    6.40    0.00  289.39  337.10 fa
+/ic { Yellow } def 
+% Vertex:   158
+/ellipse    6.40    6.40    0.00  138.44  249.18 fa
+/ic { LimeGreen } def 
+% Vertex:   159
+/ellipse    6.40    6.40    0.00  181.36  341.79 fa
+/ic { Yellow } def 
+% Vertex:   160
+/ellipse    6.40    6.40    0.00  193.63  279.28 fa
+% Vertex:   161
+/ellipse    6.40    6.40    0.00  181.61  292.10 fa
+/ic { LimeGreen } def 
+% Vertex:   162
+/ellipse    6.40    6.40    0.00  271.70  216.98 fa
+/ic { Yellow } def 
+% Vertex:   163
+/ellipse    6.40    6.40    0.00  299.40  283.86 fa
+% Vertex:   164
+/ellipse    6.40    6.40    0.00  311.91  188.10 fa
+/ic { LimeGreen } def 
+% Vertex:   165
+/ellipse    6.40    6.40    0.00  214.65  205.67 fa
+/ic { Yellow } def 
+% Vertex:   166
+/ellipse    6.40    6.40    0.00  257.50  295.26 fa
+/ic { LimeGreen } def 
+% Vertex:   167
+/ellipse    6.40    6.40    0.00  336.56  153.14 fa
+% Vertex:   168
+/ellipse    6.40    6.40    0.00  163.27  306.61 fa
+/ic { Yellow } def 
+% Vertex:   169
+/ellipse    6.40    6.40    0.00  173.00  348.24 fa
+/ic { LimeGreen } def 
+% Vertex:   170
+/ellipse    6.40    6.40    0.00  130.30  330.43 fa
+% Vertex:   171
+/ellipse    6.40    6.40    0.00  178.62  253.15 fa
+% Vertex:   172
+/ellipse    6.40    6.40    0.00  325.60  150.33 fa
+/ic { Yellow } def 
+% Vertex:   173
+/ellipse    6.40    6.40    0.00  133.61  268.70 fa
+% Vertex:   174
+/ellipse    6.40    6.40    0.00  341.54  247.62 fa
+/ic { LimeGreen } def 
+% Vertex:   175
+/ellipse    6.40    6.40    0.00  223.56  209.44 fa
+/ic { Yellow } def 
+% Vertex:   176
+/ellipse    6.40    6.40    0.00  191.13  353.01 fa
+% Vertex:   177
+/ellipse    6.40    6.40    0.00  365.50  230.79 fa
+% Vertex:   178
+/ellipse    6.40    6.40    0.00  315.53  136.22 fa
+/ic { LimeGreen } def 
+% Vertex:   179
+/ellipse    6.40    6.40    0.00  291.61  223.84 fa
+% Vertex:   180
+/ellipse    6.40    6.40    0.00  171.91  412.31 fa
+/ic { Yellow } def 
+% Vertex:   181
+/ellipse    6.40    6.40    0.00  214.13  320.34 fa
+/ic { LimeGreen } def 
+% Vertex:   182
+/ellipse    6.40    6.40    0.00  225.29  167.42 fa
+% Vertex:   183
+/ellipse    6.40    6.40    0.00  290.37  214.58 fa
+% Vertex:   184
+/ellipse    6.40    6.40    0.00  237.57  209.64 fa
+/ic { Yellow } def 
+% Vertex:   185
+/ellipse    6.40    6.40    0.00  274.34  191.70 fa
+% Vertex:   186
+/ellipse    6.40    6.40    0.00  296.14  241.21 fa
+% Vertex:   187
+/ellipse    6.40    6.40    0.00  189.21  254.14 fa
+/ic { LimeGreen } def 
+% Vertex:   188
+/ellipse    6.40    6.40    0.00  327.76  329.27 fa
+% Vertex:   189
+/ellipse    6.40    6.40    0.00  209.60  213.30 fa
+/ic { Yellow } def 
+% Vertex:   190
+/ellipse    6.40    6.40    0.00  290.32  112.43 fa
+% Vertex:   191
+/ellipse    6.40    6.40    0.00  213.80  303.29 fa
+/ic { LimeGreen } def 
+% Vertex:   192
+/ellipse    6.40    6.40    0.00  229.50  184.92 fa
+/ic { Yellow } def 
+% Vertex:   193
+/ellipse    6.40    6.40    0.00  183.77  300.36 fa
+% Vertex:   194
+/ellipse    6.40    6.40    0.00  354.09  218.72 fa
+/ic { LimeGreen } def 
+% Vertex:   195
+/ellipse    6.40    6.40    0.00  213.95  256.98 fa
+% Vertex:   196
+/ellipse    6.40    6.40    0.00  272.72  275.35 fa
+/ic { Yellow } def 
+% Vertex:   197
+/ellipse    6.40    6.40    0.00  228.70  285.84 fa
+/ic { LimeGreen } def 
+% Vertex:   198
+/ellipse    6.40    6.40    0.00  405.06  203.10 fa
+/ic { Yellow } def 
+% Vertex:   199
+/ellipse    6.40    6.40    0.00  324.72  214.23 fa
+% Vertex:   200
+/ellipse    6.40    6.40    0.00  341.08  298.68 fa
+/ic { LimeGreen } def 
+% Vertex:   201
+/ellipse    6.40    6.40    0.00  262.50   96.91 fa
+/ic { Yellow } def 
+% Vertex:   202
+/ellipse    6.40    6.40    0.00  259.14  169.98 fa
+% Vertex:   203
+/ellipse    6.40    6.40    0.00  149.35  293.72 fa
+% Vertex:   204
+/ellipse    6.40    6.40    0.00  210.92  220.20 fa
+/ic { LimeGreen } def 
+% Vertex:   205
+/ellipse    6.40    6.40    0.00  416.16  227.47 fa
+% Vertex:   206
+/ellipse    6.40    6.40    0.00  167.82  332.36 fa
+% Vertex:   207
+/ellipse    6.40    6.40    0.00  135.95  257.29 fa
+/ic { Yellow } def 
+% Vertex:   208
+/ellipse    6.40    6.40    0.00  157.49   95.88 fa
+/ic { LimeGreen } def 
+% Vertex:   209
+/ellipse    6.40    6.40    0.00  235.95  115.87 fa
+/ic { Yellow } def 
+% Vertex:   210
+/ellipse    6.40    6.40    0.00  161.00   76.75 fa
+% Vertex:   211
+/ellipse    6.40    6.40    0.00  189.47  186.43 fa
+% Vertex:   212
+/ellipse    6.40    6.40    0.00  177.78   75.30 fa
+/ic { LimeGreen } def 
+% Vertex:   213
+/ellipse    6.40    6.40    0.00   88.74  134.61 fa
+/ic { Yellow } def 
+% Vertex:   214
+/ellipse    6.40    6.40    0.00  117.68  114.58 fa
+/ic { LimeGreen } def 
+% Vertex:   215
+/ellipse    6.40    6.40    0.00  149.22  141.78 fa
+% Vertex:   216
+/ellipse    6.40    6.40    0.00  179.31  140.25 fa
+/ic { Yellow } def 
+% Vertex:   217
+/ellipse    6.40    6.40    0.00  160.48  146.16 fa
+/ic { LimeGreen } def 
+% Vertex:   218
+/ellipse    6.40    6.40    0.00  139.96   75.51 fa
+% Vertex:   219
+/ellipse    6.40    6.40    0.00  246.60   99.39 fa
+/ic { Yellow } def 
+% Vertex:   220
+/ellipse    6.40    6.40    0.00   78.19  122.61 fa
+/ic { LimeGreen } def 
+% Vertex:   221
+/ellipse    6.40    6.40    0.00  174.29   84.86 fa
+/ic { Yellow } def 
+% Vertex:   222
+/ellipse    6.40    6.40    0.00   97.33  157.08 fa
+/ic { LimeGreen } def 
+% Vertex:   223
+/ellipse    6.40    6.40    0.00   55.56   88.82 fa
+% Vertex:   224
+/ellipse    6.40    6.40    0.00  108.53  141.43 fa
+% Vertex:   225
+/ellipse    6.40    6.40    0.00  205.35   85.69 fa
+% Vertex:   226
+/ellipse    6.40    6.40    0.00  104.02  184.73 fa
+% Vertex:   227
+/ellipse    6.40    6.40    0.00  130.34  178.48 fa
+% Vertex:   228
+/ellipse    6.40    6.40    0.00  166.77  189.11 fa
+/ic { Yellow } def 
+% Vertex:   229
+/ellipse    6.40    6.40    0.00  163.83  156.07 fa
+% Vertex:   230
+/ellipse    6.40    6.40    0.00  175.57   51.40 fa
+% Vertex:   231
+/ellipse    6.40    6.40    0.00  246.21   82.51 fa
+% Vertex:   232
+/ellipse    6.40    6.40    0.00  207.95  141.50 fa
+% Vertex:   233
+/ellipse    6.40    6.40    0.00  206.97  102.33 fa
+% Vertex:   234
+/ellipse    6.40    6.40    0.00  217.06  139.91 fa
+/ic { LimeGreen } def 
+% Vertex:   235
+/ellipse    6.40    6.40    0.00  231.02  100.24 fa
+/ic { Yellow } def 
+% Vertex:   236
+/ellipse    6.40    6.40    0.00  186.52   46.90 fa
+% Vertex:   237
+/ellipse    6.40    6.40    0.00  230.11   67.48 fa
+% Vertex:   238
+/ellipse    6.40    6.40    0.00  132.65  217.77 fa
+/ic { LimeGreen } def 
+% Vertex:   239
+/ellipse    6.40    6.40    0.00  271.05   78.57 fa
+/ic { Yellow } def 
+% Vertex:   240
+/ellipse    6.40    6.40    0.00  198.00  175.58 fa
+% Vertex:   241
+/ellipse    6.40    6.40    0.00  149.80  101.13 fa
+/ic { LimeGreen } def 
+% Vertex:   242
+/ellipse    6.40    6.40    0.00   86.45  182.07 fa
+/ic { Yellow } def 
+% Vertex:   243
+/ellipse    6.40    6.40    0.00  113.45  106.92 fa
+/ic { LimeGreen } def 
+% Vertex:   244
+/ellipse    6.40    6.40    0.00   75.36  162.08 fa
+/ic { Yellow } def 
+% Vertex:   245
+/ellipse    6.40    6.40    0.00   94.24  123.78 fa
+% Vertex:   246
+/ellipse    6.40    6.40    0.00  126.33  171.88 fa
+% Vertex:   247
+/ellipse    6.40    6.40    0.00  181.53  103.26 fa
+/ic { LimeGreen } def 
+% Vertex:   248
+/ellipse    6.40    6.40    0.00  213.81  118.82 fa
+% Vertex:   249
+/ellipse    6.40    6.40    0.00  122.35  162.63 fa
+/ic { Yellow } def 
+% Vertex:   250
+/ellipse    6.40    6.40    0.00  158.72  111.27 fa
+% Vertex:   251
+/ellipse    6.40    6.40    0.00  163.11  172.25 fa
+/ic { LimeGreen } def 
+% Vertex:   252
+/ellipse    6.40    6.40    0.00  246.12  135.34 fa
+% Vertex:   253
+/ellipse    6.40    6.40    0.00  195.49  148.78 fa
+% Vertex:   254
+/ellipse    6.40    6.40    0.00  120.40  195.39 fa
+% Vertex:   255
+/ellipse    6.40    6.40    0.00   31.31  191.45 fa
+/ic { Yellow } def 
+% Vertex:   256
+/ellipse    6.40    6.40    0.00  236.77   54.06 fa
+/ic { LimeGreen } def 
+% Vertex:   257
+/ellipse    6.40    6.40    0.00  143.91  119.05 fa
+/ic { Yellow } def 
+% Vertex:   258
+/ellipse    6.40    6.40    0.00  272.94   50.04 fa
+% Vertex:   259
+/ellipse    6.40    6.40    0.00  129.06  135.85 fa
+/ic { LimeGreen } def 
+% Vertex:   260
+/ellipse    6.40    6.40    0.00  264.20  140.01 fa
+/ic { Yellow } def 
+% Vertex:   261
+/ellipse    6.40    6.40    0.00  185.23  120.35 fa
+% Vertex:   262
+/ellipse    6.40    6.40    0.00  122.28  153.17 fa
+% Vertex:   263
+/ellipse    6.40    6.40    0.00  215.03   65.52 fa
+/ic { LimeGreen } def 
+% Vertex:   264
+/ellipse    6.40    6.40    0.00  212.18   57.48 fa
+/ic { Yellow } def 
+% Vertex:   265
+/ellipse    6.40    6.40    0.00   98.29  152.04 fa
+% Vertex:   266
+/ellipse    6.40    6.40    0.00   92.79   84.06 fa
+% Vertex:   267
+/ellipse    6.40    6.40    0.00  194.33   77.91 fa
+% Vertex:   268
+/ellipse    6.40    6.40    0.00  127.69  123.01 fa
+/ic { LimeGreen } def 
+% Vertex:   269
+/ellipse    6.40    6.40    0.00  224.31  122.50 fa
+/ic { Yellow } def 
+% Vertex:   270
+/ellipse    6.40    6.40    0.00   82.22  197.58 fa
+% Vertex:   271
+/ellipse    6.40    6.40    0.00   89.65  161.70 fa
+% Vertex:   272
+/ellipse    6.40    6.40    0.00   38.39  169.16 fa
+% Vertex:   273
+/ellipse    6.40    6.40    0.00  182.24  158.42 fa
+/ic { LimeGreen } def 
+% Vertex:   274
+/ellipse    6.40    6.40    0.00  104.37  173.42 fa
+% Vertex:   275
+/ellipse    6.40    6.40    0.00  199.12   40.36 fa
+% Vertex:   276
+/ellipse    6.40    6.40    0.00  264.88   91.46 fa
+% Vertex:   277
+/ellipse    6.40    6.40    0.00  184.41   93.33 fa
+% Vertex:   278
+/ellipse    6.40    6.40    0.00  202.29  112.11 fa
+% Vertex:   279
+/ellipse    6.40    6.40    0.00   84.22  207.34 fa
+/ic { Yellow } def 
+% Vertex:   280
+/ellipse    6.40    6.40    0.00  134.58  153.29 fa
+% Vertex:   281
+/ellipse    6.40    6.40    0.00  200.56  128.79 fa
+% Vertex:   282
+/ellipse    6.40    6.40    0.00  136.69  110.91 fa
+/ic { LimeGreen } def 
+% Vertex:   283
+/ellipse    6.40    6.40    0.00  115.01  182.63 fa
+% Vertex:   284
+/ellipse    6.40    6.40    0.00  101.07   93.10 fa
+/ic { Yellow } def 
+% Vertex:   285
+/ellipse    6.40    6.40    0.00  128.72   98.82 fa
+/ic { LimeGreen } def 
+% Vertex:   286
+/ellipse    6.40    6.40    0.00  236.59  155.51 fa
+/ic { Yellow } def 
+% Vertex:   287
+/ellipse    6.40    6.40    0.00  233.83   86.27 fa
+/ic { LimeGreen } def 
+% Vertex:   288
+/ellipse    6.40    6.40    0.00  202.79  150.22 fa
+/ic { Yellow } def 
+% Vertex:   289
+/ellipse    6.40    6.40    0.00  154.60  129.83 fa
+/ic { LimeGreen } def 
+% Vertex:   290
+/ellipse    6.40    6.40    0.00   56.52  180.77 fa
+% Vertex:   291
+/ellipse    6.40    6.40    0.00  328.67  336.98 fa
+/pajkec 0.18 0.18 0 403 12 fa
+showpage end end
